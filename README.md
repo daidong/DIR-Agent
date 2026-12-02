@@ -6,10 +6,10 @@
 Run Claude Code, Codex, and the built-in PIAgent side by side. What you read and decide stays attached to the project, with sources you can check long after the chat is closed.</p>
 
 <p align="center">
-<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.16"><strong>Download 0.8.16</strong></a> ·
+<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.17"><strong>Download 0.8.17</strong></a> ·
 <a href="https://daidong.github.io/DIR-Agent/">Website</a> ·
 <a href="https://youtu.be/RheGeG1U5no">Watch the demo</a> ·
-<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.16">Release notes</a> ·
+<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.17">Release notes</a> ·
 <a href="https://github.com/daidong/DIR-Agent/issues">Report a problem</a>
 </p>
 
@@ -22,16 +22,15 @@ Works with Claude and ChatGPT subscriptions, GitHub Copilot, Anthropic and OpenA
 
 **A new terminal shouldn't mean starting from scratch.** Jump between Claude Code, Codex, and a pile of PDFs, and context scatters fast. Research Pilot connects every agent on a project to the same saved papers, Paper Wiki, and past decisions, with dates and links back to where each note came from.
 
-## New in 0.8.16
+## New in 0.8.17
 
-- **GitHub Copilot's Gemini and Grok models work.** PIAgent can now use the Gemini (for example Gemini 4 Neon) and Grok models of a GitHub Copilot subscription; before, these requests failed with `400 invalid request body`.
-- **Gemini keeps its prompt cache when tools load.** Loading a tool on demand no longer changes the tool list sent to Gemini, so the cached conversation is reused.
-- **Longer sub-agents and steadier Teams.** Sub-agents no longer stop after a fixed 10 minutes. You or PIAgent can change the model of a running team, and new tasks wait when a team's lead stops.
-- **Compile LaTeX from the file view.** A compile bar on `.tex` files builds with `latexmk`, links each error to its source line, and offers to install missing packages.
-- **Phone and desktop.** The phone lists the desktop's PIAgent tabs and supports landscape; a Mac chip beside the single Stop button replaces the desktop-control banner.
-- **From 0.8.13 or later,** click **Update** at the top right. **From 0.8.12 or earlier,** install 0.8.16 once by hand (see [Upgrade](docs/installation.md#upgrade-an-existing-installation)); later versions arrive through the Update button.
+- **GitHub Copilot conversations no longer stop with `413 Request Entity Too Large`.** Copilot refuses a request larger than 5 MB; images the agent had looked at could push a conversation past it. PiPilot now keeps each request under that size, and a conversation that already shows the error continues after the update.
+- **Copilot Gemini models are verified** with a 500K context window and Google's list prices. Enable them in Settings.
+- **A new paper from code and results goes through author checkpoints** (facts, a reviewer's view, the largest gap to close, a blueprint you sign) before any prose is written. Writing teams keep the blueprint you signed.
+- **Steadier start-up.** A data service from another version that holds the lock but cannot serve is offered for a restart.
+- **From 0.8.13 or later,** click **Update** at the top right. **From 0.8.12 or earlier,** install 0.8.17 once by hand (see [Upgrade](docs/installation.md#upgrade-an-existing-installation)); later versions arrive through the Update button.
 
-[Full release notes](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.16)
+[Full release notes](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.17)
 
 ## What it does
 
@@ -115,11 +114,11 @@ A 100-second tour recorded in the actual app.
 
 | Computer | Recommended package | Alternative |
 | --- | --- | --- |
-| macOS · Apple Silicon (M1 or later) | [DMG](https://github.com/daidong/DIR-Agent/releases/download/v0.8.16/Research-Pilot-0.8.16-mac-arm64.dmg) | [ZIP](https://github.com/daidong/DIR-Agent/releases/download/v0.8.16/Research-Pilot-0.8.16-mac-arm64.zip) |
-| Ubuntu/Debian · Intel / AMD 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.16/Research-Pilot-0.8.16-linux-amd64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.16/Research-Pilot-0.8.16-linux-x86_64.AppImage) |
-| Ubuntu/Debian · ARM 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.16/Research-Pilot-0.8.16-linux-arm64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.16/Research-Pilot-0.8.16-linux-arm64.AppImage) |
+| macOS · Apple Silicon (M1 or later) | [DMG](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-mac-arm64.dmg) | [ZIP](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-mac-arm64.zip) |
+| Ubuntu/Debian · Intel / AMD 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-linux-amd64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-linux-x86_64.AppImage) |
+| Ubuntu/Debian · ARM 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-linux-arm64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-linux-arm64.AppImage) |
 
-On macOS, open the DMG and drag Research Pilot into Applications; the app is signed and notarized by Apple. On Ubuntu/Debian, install the downloaded deb with `sudo apt install ./Research-Pilot-0.8.16-linux-amd64.deb` (use the arm64 filename on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
+On macOS, open the DMG and drag Research Pilot into Applications; the app is signed and notarized by Apple. On Ubuntu/Debian, install the downloaded deb with `sudo apt install ./Research-Pilot-0.8.17-linux-amd64.deb` (use the arm64 filename on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
 
 1. **Install** the package for your OS. The runtime is bundled, so you don't need to install Node.js, Docker, or a separate server.
 2. **Connect a model.** Sign in once with the Claude Code or Codex CLI from a terminal (PIAgent shares that login), sign in to GitHub Copilot under **Settings → GitHub Copilot**, add an API key under **Settings → Anthropic API**, **OpenAI API** or **Gemini API**, or connect Vertex AI under **Settings → Google Cloud**. On first launch a built-in setup check points out anything missing; **Settings → Setup** reopens it any time.
@@ -186,7 +185,7 @@ From 0.8.13 on, new versions arrive through the **Update** button at the top rig
 ## Help
 
 - [Installation, configuration and troubleshooting](docs/installation.md)
-- [What changed in 0.8.16](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.16) · [All releases](https://github.com/daidong/DIR-Agent/releases)
+- [What changed in 0.8.17](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.17) · [All releases](https://github.com/daidong/DIR-Agent/releases)
 - [Issues](https://github.com/daidong/DIR-Agent/issues) — include app version, OS, CPU, package type and reproduction steps. Remove credentials and private research from diagnostics before sharing.
 
 This public repository hosts application packages, documentation and community issues. The application source is maintained separately. Claude Code, Codex, ChatGPT, GitHub Copilot, Google Cloud and other names belong to their owners; Research Pilot is not affiliated with Anthropic, OpenAI, Google or GitHub.
