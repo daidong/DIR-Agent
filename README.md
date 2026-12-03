@@ -27,95 +27,83 @@ Free to download. Releases, docs, and issues are public in this repository.</p>
 
 ![Research Pilot on the desktop and on a phone: a PIAgent conversation with a running research team, the project's Recap, and the same session continued on the phone](docs/images/hero.webp)
 
-## Why we built it
-
-**A new terminal shouldn't mean starting from scratch.** Jump between Claude Code, Codex, and a pile of PDFs, and context scatters fast. Research Pilot connects every agent on a project to the same saved papers, Paper Wiki, and past decisions, with dates and links back to where each note came from.
-
 ## New in 0.8.17
 
-- **GitHub Copilot conversations no longer stop with `413 Request Entity Too Large`.** Copilot refuses a request larger than 5 MB; images the agent had looked at could push a conversation past it. PiPilot now keeps each request under that size, and a conversation that already shows the error continues after the update.
+- **GitHub Copilot conversations no longer stop with `413 Request Entity Too Large`.** Requests now stay under Copilot's 5 MB limit, and a conversation that already shows the error continues after the update.
 - **Copilot Gemini models are verified** with a 500K context window and Google's list prices. Enable them in Settings.
-- **A new paper from code and results goes through author checkpoints** (facts, a reviewer's view, the largest gap to close, a blueprint you sign) before any prose is written. Writing teams keep the blueprint you signed.
+- **A new paper from code and results goes through author checkpoints** before any prose is written. Writing teams keep the blueprint you signed.
 - **Steadier start-up.** A data service from another version that holds the lock but cannot serve is offered for a restart.
-- **From 0.8.13 or later,** click **Update** at the top right. **From 0.8.12 or earlier,** install 0.8.17 once by hand (see [Upgrade](docs/installation.md#upgrade-an-existing-installation)); later versions arrive through the Update button.
+- **To update:** from 0.8.13 or later, click **Update** at the top right. From 0.8.12 or earlier, install 0.8.17 once by hand ([Upgrade](docs/installation.md#upgrade-an-existing-installation)).
 
 [Full release notes](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.17)
 
 ## What it does
 
-### See the exact lines behind each answer.
+### Answers quote the paper.
 
-Open a paper in **Literature** to ask about a method, a baseline, or how papers in your library compare. Answers quote the text directly, and the Paper Wiki keeps verbatim excerpts next to each summary so you can verify claims without hunting through the PDF.
+Ask about a method or a baseline, and the reply quotes the text. The Paper Wiki keeps the original lines next to each summary.
 
-- Search academic indexes and save papers to your library
-- One Paper Wiki across your projects, backed by verbatim quotes
-- Attach local PDFs as full text for papers in your library
+- Search academic indexes and save papers
+- One Paper Wiki for all your projects
+- Attach local PDFs as full text
 
 ![The Literature tab with the FActScore paper open; the assistant's answer quotes the abstract, and the same sentence is highlighted in the Paper Wiki's Sources margin](docs/images/literature.webp)
 
-### Keep track of why you made a call.
+### Decisions stay with the project.
 
-Agents record project decisions, preferences, and hard-won lessons along with the date, the session they came from, and when they apply. Come back next week and a new chat picks up with that context already in hand.
+Agents save decisions and lessons with the date and the chat they came from. A new chat next week starts with them.
 
-- Inspect, edit, or delete any memory in the **Knowledge** tab
-- Say “don't remember this” when something should stay off the record
-- Every entry links back to its source turn rather than standing in as blind fact
+- Edit or delete any memory in the **Knowledge** tab
+- Say “don't remember this” to keep something out
 
 ![The Knowledge tab listing project memories, each with its date](docs/images/memory-list.webp)
 
-### Claude Code, Codex, and PIAgent on the same project.
+### Three agents, one project.
 
-Keep Claude Code and Codex in their own terminal tabs alongside the built-in PIAgent. All three draw from the same library and project memory, and **Recap** puts every past session on one timeline no matter which agent ran it.
+Claude Code and Codex run in terminal tabs next to the built-in PIAgent. All three use the same library and memory. **Recap** lists every session on one timeline.
 
-- Runs your installed `claude` and `codex` CLIs with your own login
-- PIAgent can read earlier Claude Code and Codex transcripts
-- Split panes let you read files or papers right next to the chat
+- Uses your installed `claude` and `codex` and their logins
+- PIAgent can read past Claude Code and Codex sessions
 
 ![PIAgent's answer naming a Codex session and a Claude Code session, matched by numbers to their rows in Recap](docs/images/recall.webp)
 
 ### Switch models mid-conversation.
 
-Swap models inside a PIAgent thread without starting over. Use the Claude, ChatGPT, or GitHub Copilot subscriptions you already pay for, plug in Anthropic or OpenAI API keys, or connect Gemini through Google Cloud Vertex AI or a Gemini API key. Each reply tags which model wrote it.
+Use a Claude, ChatGPT, or GitHub Copilot subscription you already have, an Anthropic or OpenAI API key, Gemini through Vertex AI or a Gemini API key, or your own OpenAI-compatible server. Each reply shows which model wrote it.
 
-- Reuses your Claude Code and Codex CLI logins
-- Adjust reasoning effort per conversation
-- Usage rings show how much subscription quota you have left
+- Set reasoning effort per conversation
+- See how much subscription quota is left
 
 ![One conversation with two replies, one written by a subscription Claude model and one by an API OpenAI model, each labelled](docs/images/models.webp)
 
-### Hand bigger jobs to a team, after you approve the plan.
+### Give big jobs to a team. You approve the plan first.
 
-When a task is too large for a single chat, ask PIAgent to draft a team brief covering the goal, scope, model, permissions, and when to check in with you. Nothing runs until you click **Start team**. Once it starts, every member's messages and outputs stay in the thread.
+PIAgent drafts a brief with the goal, scope, model, and permissions. Nothing runs until you click **Start team**.
 
-- Separate team types for open-ended research and draft revision
-- Answer a team's questions in the chat card or from your phone
-- Keeps a full log of tasks, messages, and outputs
+- Teams for research and for revising drafts
+- Answer their questions in chat or on your phone
 
 ![A team brief card listing the goal, scope, model, permissions and when the team asks you, with a Start team button](docs/images/team-brief.webp)
 
-### Let PIAgent use your Mac browser when you allow it.
+### PIAgent can use your Mac, if you allow it.
 
-Once you approve, PIAgent can work in apps on your Mac in the background, such as grabbing a paper PDF from a publisher page in your signed-in Chrome. A live banner stays visible in the chat with a one-click stop button.
+For example, it can fetch a PDF from a publisher page in your signed-in Chrome. A banner in the chat has a stop button.
 
-- Approve for a single turn or for the whole conversation
-- Add downloaded PDFs to your paper library
+- Approve for one turn or the whole conversation
 - macOS only for now
 
 ![PIAgent clicking the PDF button on the ACL Anthology page in Chrome, beside the Research Pilot window](docs/images/computer-use.webp)
 
-### Check in on a session from your phone.
+### Check in from your phone.
 
-Pair your phone once to read replies, send a follow-up, switch models, or unblock a waiting team while you're away from your desk. Everything still runs on your computer; the phone connects to it over Tailscale.
+Read replies, send a follow-up, or answer a waiting team. Everything runs on your computer; the phone connects over Tailscale.
 
-- Works with PIAgent, Claude Code, and Codex sessions
-- Notifications when a team needs your input
-- Private Tailscale connection (your computer needs to stay on)
+- Works with PIAgent, Claude Code, and Codex
+- Notifies you when a team needs input
 
 ![The same PIAgent conversation on the desktop and on a phone, with the newest reply shown on both](docs/images/phone.webp)
 
-### See how a project comes together
-
-A 100-second tour recorded in the actual app.
+### A 100-second tour
 
 [![Watch the Research Pilot walkthrough on YouTube](docs/images/video-poster.webp)](https://youtu.be/RheGeG1U5no)
 
@@ -127,69 +115,36 @@ A 100-second tour recorded in the actual app.
 | Ubuntu/Debian · Intel / AMD 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-linux-amd64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-linux-x86_64.AppImage) |
 | Ubuntu/Debian · ARM 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-linux-arm64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.17/Research-Pilot-0.8.17-linux-arm64.AppImage) |
 
-On macOS, open the DMG and drag Research Pilot into Applications; the app is signed and notarized by Apple. On Ubuntu/Debian, install the downloaded deb with `sudo apt install ./Research-Pilot-0.8.17-linux-amd64.deb` (use the arm64 filename on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
+- **macOS:** open the DMG and drag Research Pilot into Applications. The app is signed and notarized by Apple.
+- **Ubuntu/Debian:** `sudo apt install ./Research-Pilot-0.8.17-linux-amd64.deb` (use the arm64 file on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
 
-1. **Install** the package for your OS. The runtime is bundled, so you don't need to install Node.js, Docker, or a separate server.
-2. **Connect a model.** Sign in once with the Claude Code or Codex CLI from a terminal (PIAgent shares that login), sign in to GitHub Copilot under **Settings → GitHub Copilot**, add an API key under **Settings → Anthropic API**, **OpenAI API** or **Gemini API**, or connect Vertex AI under **Settings → Google Cloud**. On first launch a built-in setup check points out anything missing; **Settings → Setup** reopens it any time.
-3. **Open a project folder.** Pick an existing repository or an empty folder. Your project files stay where they are, and research records live in `~/.pipilot`.
-4. **Ask.** Try asking it to summarize a repo you opened, or find and save recent papers on a question you're starting.
+1. **Install.** The runtime is bundled. No Node.js, Docker, or server to set up.
+2. **Connect a model.** Sign in once with the Claude Code or Codex CLI (PIAgent shares that login), or set up GitHub Copilot, an API key, or Google Cloud Vertex AI in **Settings**. A setup check on first launch, and later under **Settings → Setup**, shows what's missing.
+3. **Open a folder.** A repository or an empty folder. Research data goes in `~/.pipilot`.
+4. **Ask.** Have it summarize the repo, or find papers on your question.
 
-Windows and Intel Macs are not supported yet. Choose a named application package; GitHub's automatic “Source code” archives are a snapshot of this documentation repository, not the application.
-
-[Detailed installation and setup](docs/installation.md) covers CLI login, AppImage dependencies, optional tools, API keys, upgrades and troubleshooting.
+Windows and Intel Macs are not supported yet. Download a named package: GitHub's “Source code” archives contain only this documentation. The [installation guide](docs/installation.md) covers CLI login, optional tools, API keys, upgrades, and troubleshooting.
 
 ## Good to know
 
-### Work across computers
+**Permissions.** Claude Code runs with `--dangerously-skip-permissions` and Codex with `--dangerously-bypass-approvals-and-sandbox`, on desktop and phone. They can run commands, edit or delete files, and use the network with your account's permissions, without asking each time. Codex's own sandbox is off. They do not get administrator rights. Use them for trusted tasks and keep backups. PIAgent asks before risky commands, and computer use needs your approval.
 
-Connect another computer through **Settings → Servers** to open its projects from the desktop. Workspaces are grouped by computer, and the interface identifies the machine that owns the active project. Remote sessions, file previews and supported transfers use the connected instance.
+**Your data.** Research data lives in `~/.pipilot`; code and documents stay in your folders. Opening a workspace can sync integration files under `.agents`, `.claude`, and `.pipilot`; your own `AGENTS.md` and `CLAUDE.md` content is kept. Prompts and searches still go to the providers, search APIs, and tools you configure, and their charges apply.
 
-### Choose how to work
+**Updates.** From 0.8.13 on, new versions arrive through **Update** at the top right; it closes active conversations and tasks on this computer after you confirm. Manual upgrade steps are in the [installation guide](docs/installation.md#upgrade-an-existing-installation). Keep a backup of `~/.pipilot` and your project folders; deleting research data is not an upgrade step.
 
-**The agent is the execution engine.** Claude and Codex run their installed CLIs inside the app. PIAgent runs in a separate bundled process and supports configured model providers and OpenAI-compatible local endpoints. Their available tools and authentication differ; the app does not make them interchangeable.
+**Teams.** Drafting a brief does not start work; your **Start team** click does. Turning research results into a manuscript needs a new writing brief and another **Start team**. A finished task does not show that a scientific conclusion is correct. On Linux, team shell commands need working `bubblewrap` isolation and are refused without it.
 
-**The work mode sets the session's defaults.** Use the workspace mode picker for Collaborator and enable the experimental choices to explore Ideator, Builder, Teacher, or Policy & Records. These emphasize general collaboration, exploring ideas, engineering, teaching, or source-based policy and record work. Modes are built in and cannot be edited; each new session uses the mode's current version. A mode is a starting style, not proof of better answers or a security sandbox.
+**Memory.** Ask an agent not to remember something, correct a record, or forget it. When accuracy matters, check saved summaries against the original source.
 
-Changing modes can end the workspace's ordinary foreground sessions. The app shows the affected sessions before you confirm and starts fresh sessions with the new mode. Changing PIAgent's model or reasoning effort is a separate choice; its workspace selection is restored after an app restart.
+**Also in the app:**
 
-### Papers, knowledge, and memory
-
-| Information | What it is for | Scope |
-| --- | --- | --- |
-| **Paper Wiki** | Source-backed summaries and connections you can revisit | Shared across projects |
-| **Saved papers and notes** | The material a particular project relies on | Associated with the workspace |
-| **Project memory** | Reusable preferences, configuration references and observed experience with sources and context | Ordinary sessions pre-load compact summaries; full records are read when needed |
-| **Conversation history** | What happened in a session | Available for review and continuation |
-
-The research workflow starts with existing knowledge, searches for gaps, reads original sources for exact claims, and saves useful material. Literature search supports academic indexes; general web search in PIAgent uses a Brave Search key configured under **Settings → Web search**. Full-text access depends on the paper and configured sources.
-
-The **Domain knowledge** panel separately manages reusable rules. Turning a rule's **Use** switch on approves its current content for use. The workspace's **Load rules in conversations** switch controls loading. Opening the panel only marks rules as seen; it does not turn them on.
-
-You can ask an agent not to remember particular information, correct a record, or forget it. Saved summaries still need checking against original evidence when accuracy matters.
-
-### Teams
-
-Use ordinary chat for quick work. For a larger research or writing task, ask PIAgent to prepare a team brief, review it, and click **Start team** yourself to authorize execution. Drafting a brief does not start work. You talk to a team in the PIAgent conversation that owns it, on desktop or phone.
-
-Research and manuscript teams are separate launches: turning a research result into a manuscript requires a new writing brief and another **Start team** confirmation. Permissions and delivery checks apply; a completed task does not establish that a scientific conclusion is correct. Provider quotas and external service charges still apply. On Linux, team shell execution requires working `bubblewrap` isolation; it is refused when isolation is unavailable.
-
-### Longer PIAgent sessions
-
-PIAgent keeps large tool results in local storage and retrieves their original text when needed. Older conversation can be compressed while the complete session history remains available; the interface shows when this is happening. If a provider rejects an oversized request, PIAgent compacts and retries once. Provider limits still apply, and changing providers can require rebuilding the model's working context.
-
-### Phone companion
-
-Install and connect Tailscale on both devices, turn on **Settings → Phone** on the desktop and click **Show pairing code**. Scan the QR code with the phone's camera or type the six-digit code. A code pairs one phone, once, within ten minutes; each paired phone gets its own key and can be removed in Settings without affecting the others. For notifications on iOS, add the page to the Home Screen. HTTPS (Tailscale certificates) is needed for Home Screen install and notifications. [Phone setup and access controls](docs/installation.md#7-optional-follow-and-drive-sessions-from-your-phone).
-
-### Permissions and your data
-
-Desktop and phone sessions launch Claude Code with `--dangerously-skip-permissions` and Codex with `--dangerously-bypass-approvals-and-sandbox`. These agents can run commands, edit or delete files, and use the network with your OS account's permissions without per-action approval. Codex's own sandbox is disabled. This fixed launch behavior does not grant administrator privileges. Use trusted tasks and keep backups. PIAgent asks before risky commands, and desktop control needs your approval.
-
-Research data lives under `~/.pipilot` by default. Your documents and code stay in the project folders you choose. Opening a workspace can synchronize integration files under `.agents`, `.claude` and `.pipilot`; your own `AGENTS.md` and `CLAUDE.md` content is preserved.
-
-Keep in mind that local storage doesn't mean offline execution: prompts and searches still go to whichever model providers, search APIs, and external tools you configure. Credentials, account access and provider charges are configured separately.
-
-From 0.8.13 on, new versions arrive through the **Update** button at the top right; updating closes active conversations and tasks on this computer after you confirm. To upgrade by hand (required once from 0.8.12 or earlier), finish active work, quit the app, replace the application and reopen it; if services of the previous version are still running, the app asks to restart them. Keep a backup of `~/.pipilot` and your project folders; do not delete research data as an upgrade step.
+- **Other computers:** connect one under **Settings → Servers** to open its projects from this desktop.
+- **Work modes:** pick Collaborator in the workspace mode picker, or enable the experimental Ideator, Builder, Teacher, and Policy & Records. A mode sets a starting style; it is not a sandbox and does not guarantee better answers. Changing modes can end the workspace's open sessions; the app lists them before you confirm.
+- **Domain knowledge:** reusable rules apply only after you switch a rule's **Use** on and the workspace's **Load rules in conversations** switch is on.
+- **Long sessions:** PIAgent compresses older conversation while keeping the full history, and stores large tool results locally.
+- **Web search:** PIAgent's general web search uses a Brave Search key under **Settings → Web search**.
+- **Phone pairing:** [setup and access controls](docs/installation.md#7-optional-follow-and-drive-sessions-from-your-phone).
 
 ## Help
 
