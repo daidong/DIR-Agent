@@ -16,6 +16,8 @@ Run Claude Code, Codex, and the built-in PIAgent side by side. What you read and
 <p align="center">macOS (Apple Silicon) · Ubuntu / Debian (x86-64 and ARM64)<br>
 Works with Claude and ChatGPT subscriptions, GitHub Copilot, Anthropic and OpenAI API keys, or Gemini through Google Cloud Vertex AI or a Gemini API key.</p>
 
+<p align="center"><sub>Developed at <a href="https://sites.google.com/udel.edu/dirlab">DIRLab</a>, University of Delaware · Free to download</sub></p>
+
 ![Research Pilot on the desktop and on a phone: a PIAgent conversation with a running research team, the project's Recap, and the same session continued on the phone](docs/images/hero.webp)
 
 ## Why we built it
@@ -181,6 +183,16 @@ Research data lives under `~/.pipilot` by default. Your documents and code stay 
 Keep in mind that local storage doesn't mean offline execution: prompts and searches still go to whichever model providers, search APIs, and external tools you configure. Credentials, account access and provider charges are configured separately.
 
 From 0.8.13 on, new versions arrive through the **Update** button at the top right; updating closes active conversations and tasks on this computer after you confirm. To upgrade by hand (required once from 0.8.12 or earlier), finish active work, quit the app, replace the application and reopen it; if services of the previous version are still running, the app asks to restart them. Keep a backup of `~/.pipilot` and your project folders; do not delete research data as an upgrade step.
+
+## Who makes it
+
+**Made by researchers, for research.** Research Pilot is developed at the [Data Intelligence Research Lab (DIRLab)](https://sites.google.com/udel.edu/dirlab) in the Department of Computer and Information Sciences at the [University of Delaware](https://www.udel.edu/). It is free to download, and its releases, documentation, and issue tracker are public in this repository.
+
+<p align="center">
+<a href="https://www.udel.edu/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/ud-logo-white.svg"><img src="docs/images/ud-logo.svg" height="52" alt="University of Delaware"></picture></a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://sites.google.com/udel.edu/dirlab"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/dirlab-logo-white.png"><img src="docs/images/dirlab-logo.png" height="60" alt="DIRLab, Data Intelligence Research Lab"></picture></a>
+</p>
 
 ## Help
 
