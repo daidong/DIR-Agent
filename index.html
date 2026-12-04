@@ -155,20 +155,23 @@
     </article>
 
     <article class="fork-strip" id="conversation-forks" aria-labelledby="fork-title">
-      <div class="feature-copy">
-        <p class="kicker">Conversation forks</p>
-        <h3 id="fork-title">One conversation, two ways forward.</h3>
-        <p>Hover over a finished reply in desktop PIAgent and choose <strong>Fork</strong>. Try another approach in a new tab, or carry on in the original. Both see the same workspace files.</p>
-        <a class="fork-detail" href="assets/img/fork-in-app.webp">See the fork in PIAgent <span aria-hidden="true">↗</span></a>
-      </div>
-      <figure class="fork-story">
-        <figcaption>How should we evaluate retrieval?</figcaption>
-        <img class="fork-reply" src="assets/img/fork-reply.webp" width="724" height="116" loading="lazy" alt="PIAgent replies: Use the same queries for both baselines. The Fork icon is beside the reply.">
-        <div class="fork-paths">
-          <div><span>Original tab</span><img src="assets/img/fork-original.webp" width="296" height="120" loading="lazy" alt="Try BM25 first."></div>
-          <div><span>Forked tab</span><img src="assets/img/fork-fork.webp" width="474" height="120" loading="lazy" alt="Try dense retrieval instead."></div>
+      <div class="fork-copy">
+        <div>
+          <p class="kicker">Conversation forks</p>
+          <h3 id="fork-title">One conversation, two ways forward.</h3>
         </div>
-      </figure>
+        <p>Hover over a finished reply in desktop PIAgent and choose <strong>Fork</strong>. The new tab keeps the conversation up to that reply, so you can try another approach without setting it up again. Both conversations keep going and see the same workspace files.</p>
+      </div>
+      <div class="fork-compare">
+        <figure>
+          <figcaption><span>Original</span> continues with BM25</figcaption>
+          <img src="assets/img/fork-chat-original.webp" width="1152" height="1624" loading="lazy" alt="The original PIAgent conversation. After agreeing on a 300-question test split, PIAgent offers BM25 or dense retrieval; the Fork button is beside that reply. The conversation continues with BM25 and PIAgent reads eval/bm25.py.">
+        </figure>
+        <figure>
+          <figcaption><span>Fork</span> tries dense retrieval</figcaption>
+          <img src="assets/img/fork-chat-fork.webp" width="1152" height="1624" loading="lazy" alt="The forked PIAgent conversation in its own tab. It keeps the same history, shows Forked from Plan a retrieval evaluation for our QA set, then continues with dense retrieval and PIAgent reads eval/dense.py.">
+        </figure>
+      </div>
     </article>
 
     <article class="feature">
