@@ -6,10 +6,10 @@
 Run Claude Code, Codex, and the built-in PIAgent on the same papers and project notes. Answers point back to their sources.</p>
 
 <p align="center">
-<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.18"><strong>Download 0.8.18</strong></a> ·
+<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.19"><strong>Download 0.8.19</strong></a> ·
 <a href="https://daidong.github.io/DIR-Agent/">Website</a> ·
 <a href="https://youtu.be/RheGeG1U5no">Watch the demo</a> ·
-<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.18">Release notes</a> ·
+<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.19">Release notes</a> ·
 <a href="https://github.com/daidong/DIR-Agent/issues">Report a problem</a>
 </p>
 
@@ -27,14 +27,14 @@ Free to download. Releases, docs, and issues are public in this repository.</p>
 
 ![Research Pilot on the desktop and on a phone: a PIAgent conversation with a running research team, the project's Recap, and the same session continued on the phone](docs/images/hero.webp)
 
-## New in 0.8.18
+## New in 0.8.19
 
-- **Try a different approach without losing the original conversation.** In desktop PIAgent, hover over a finished reply and choose **Fork conversation from this reply**. A new tab opens with the conversation up to that reply. The original stays available.
-- A fork copies the conversation, **not the workspace**. Both tabs see the current files; running teams and background tasks stay with the original. Older replies without a recorded fork point do not show the button.
-- Consecutive background-task notices now share one line in chat, and code blocks in the Markdown editor are easier to read in the light theme.
-- **To update:** from 0.8.13 or later, click **Update** at the top right. From 0.8.12 or earlier, install 0.8.18 once by hand ([Upgrade](docs/installation.md#upgrade-an-existing-installation)).
+- Ask a **Side question** on a desktop PIAgent reply. The read-only conversation stays separate from your main thread.
+- Read Office files and text-based PDFs with the bundled document reader on Mac and Linux. No separate converter is needed. Image-only scans still need OCR.
+- Use **Settings → Custom endpoints** for an OpenAI-compatible server and **Model Overview** to choose your default model.
+- **To update:** from 0.8.13 or later, click **Update** at the top right. From 0.8.12 or earlier, install 0.8.19 once by hand ([Upgrade](docs/installation.md#upgrade-an-existing-installation)).
 
-[Full release notes](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.18)
+[Full release notes](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.19)
 
 ## What it does
 
@@ -75,6 +75,14 @@ Use a Claude, ChatGPT, or GitHub Copilot subscription you already have, an Anthr
 
 ![One conversation with two replies, one written by a subscription Claude model and one by an API OpenAI model, each labelled](docs/images/models.webp)
 
+### Take a conversation in two directions.
+
+Hover over a finished desktop PIAgent reply and choose **Fork conversation from this reply**. Both tabs keep the history up to that point and see the same workspace files. Running teams and background tasks stay with the original. Here the original conversation continues with BM25; the fork tries dense retrieval instead.
+
+| Original conversation | Forked conversation |
+| --- | --- |
+| ![Original thread continuing with BM25](docs/images/fork-chat-original.webp) | ![Fork trying dense retrieval](docs/images/fork-chat-fork.webp) |
+
 ### Give big jobs to a team. You approve the plan first.
 
 PIAgent drafts a brief with the goal, scope, model, and permissions. Nothing runs until you click **Start team**.
@@ -110,12 +118,12 @@ Read replies, send a follow-up, or answer a waiting team. Everything runs on you
 
 | Computer | Recommended package | Alternative |
 | --- | --- | --- |
-| macOS · Apple Silicon (M1 or later) | [DMG](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-mac-arm64.dmg) | [ZIP](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-mac-arm64.zip) |
-| Ubuntu/Debian · Intel / AMD 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-linux-amd64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-linux-x86_64.AppImage) |
-| Ubuntu/Debian · ARM 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-linux-arm64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-linux-arm64.AppImage) |
+| macOS · Apple Silicon (M1 or later) | [DMG](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-mac-arm64.dmg) | [ZIP](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-mac-arm64.zip) |
+| Ubuntu/Debian · Intel / AMD 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-linux-amd64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-linux-x86_64.AppImage) |
+| Ubuntu/Debian · ARM 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-linux-arm64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-linux-arm64.AppImage) |
 
 - **macOS:** open the DMG and drag Research Pilot into Applications. The app is signed and notarized by Apple.
-- **Ubuntu/Debian:** `sudo apt install ./Research-Pilot-0.8.18-linux-amd64.deb` (use the arm64 file on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
+- **Ubuntu/Debian:** `sudo apt install ./Research-Pilot-0.8.19-linux-amd64.deb` (use the arm64 file on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
 
 1. **Install.** The runtime is bundled. No Node.js, Docker, or server to set up.
 2. **Connect a model.** Sign in once with the Claude Code or Codex CLI (PIAgent shares that login), or set up GitHub Copilot, an API key, or Google Cloud Vertex AI in **Settings**. A setup check on first launch, and later under **Settings → Setup**, shows what's missing.
@@ -148,7 +156,7 @@ Windows and Intel Macs are not supported yet. Download a named package: GitHub's
 ## Help
 
 - [Installation, configuration and troubleshooting](docs/installation.md)
-- [What changed in 0.8.18](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.18) · [All releases](https://github.com/daidong/DIR-Agent/releases)
+- [What changed in 0.8.19](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.19) · [All releases](https://github.com/daidong/DIR-Agent/releases)
 - [Issues](https://github.com/daidong/DIR-Agent/issues) — include app version, OS, CPU, package type and reproduction steps. Remove credentials and private research from diagnostics before sharing.
 
 This public repository hosts application packages, documentation and community issues. The application source is maintained separately. Claude Code, Codex, ChatGPT, GitHub Copilot, Google Cloud and other names belong to their owners; Research Pilot is not affiliated with Anthropic, OpenAI, Google or GitHub.

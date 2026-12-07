@@ -1,4 +1,4 @@
-# Install and configure Research Pilot 0.8.18
+# Install and configure Research Pilot 0.8.19
 
 [Back to the product overview](../README.md)
 
@@ -6,13 +6,13 @@ Use only the sections relevant to your setup. PI Agent, Claude Code and Codex ar
 
 ## 1. Choose the right download
 
-The filenames and direct links below are for **0.8.18**. For later releases, use the [latest release page](https://github.com/daidong/DIR-Agent/releases/latest) and substitute that version in the commands.
+The filenames and direct links below are for **0.8.19**. For later releases, use the [latest release page](https://github.com/daidong/DIR-Agent/releases/latest) and substitute that version in the commands.
 
 | Your computer | Recommended download | Alternative |
 |---|---|---|
-| macOS, Apple Silicon (M-series) | [mac-arm64.dmg](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-mac-arm64.dmg) | [mac-arm64.zip](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-mac-arm64.zip) |
-| Ubuntu/Debian, Intel or AMD 64-bit | [linux-amd64.deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-linux-amd64.deb) | [linux-x86_64.AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-linux-x86_64.AppImage) |
-| Ubuntu/Debian, ARM 64-bit | [linux-arm64.deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-linux-arm64.deb) | [linux-arm64.AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.18/Research-Pilot-0.8.18-linux-arm64.AppImage) |
+| macOS, Apple Silicon (M-series) | [mac-arm64.dmg](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-mac-arm64.dmg) | [mac-arm64.zip](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-mac-arm64.zip) |
+| Ubuntu/Debian, Intel or AMD 64-bit | [linux-amd64.deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-linux-amd64.deb) | [linux-x86_64.AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-linux-x86_64.AppImage) |
+| Ubuntu/Debian, ARM 64-bit | [linux-arm64.deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-linux-arm64.deb) | [linux-arm64.AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.19/Research-Pilot-0.8.19-linux-arm64.AppImage) |
 
 **Not sure about your CPU?** On macOS, open **Apple menu → About This Mac** and look at **Chip**. On Linux, run:
 
@@ -23,15 +23,15 @@ uname -m
 - `x86_64`: use the **amd64 deb** or **x86_64 AppImage**. These names describe the same CPU architecture.
 - `aarch64` or `arm64`: use **arm64**.
 
-**Windows is not supported.** Version 0.8.18 also does not include an Intel Mac installer. Linux installation checks were performed on Ubuntu 24.04; other distributions may need different system packages. A Linux graphical desktop session is needed for the desktop UI.
+**Windows is not supported.** Version 0.8.19 also does not include an Intel Mac installer. Linux installation checks were performed on Ubuntu 24.04; other distributions may need different system packages. A Linux graphical desktop session is needed for the desktop UI.
 
-On the release page, choose one of the six **`Research-Pilot-0.8.18-…`** assets listed above. GitHub's automatic **Source code (zip)** and **Source code (tar.gz)** entries contain the public documentation snapshot for this release; they do not contain the application source or an installer.
+On the release page, choose one of the six **`Research-Pilot-0.8.19-…`** assets listed above. GitHub's automatic **Source code (zip)** and **Source code (tar.gz)** entries contain the public documentation snapshot for this release; they do not contain the application source or an installer.
 
 ## 2. Install Research Pilot
 
 ### macOS: Apple Silicon
 
-1. Download `Research-Pilot-0.8.18-mac-arm64.dmg`.
+1. Download `Research-Pilot-0.8.19-mac-arm64.dmg`.
 2. Double-click the dmg to open it.
 3. Drag **Research Pilot** into **Applications**.
 4. Eject the mounted disk image.
@@ -50,7 +50,7 @@ For **x86_64 / amd64**:
 ```bash
 cd ~/Downloads
 sudo apt update
-sudo apt install ./Research-Pilot-0.8.18-linux-amd64.deb
+sudo apt install ./Research-Pilot-0.8.19-linux-amd64.deb
 ```
 
 For **arm64**:
@@ -58,7 +58,7 @@ For **arm64**:
 ```bash
 cd ~/Downloads
 sudo apt update
-sudo apt install ./Research-Pilot-0.8.18-linux-arm64.deb
+sudo apt install ./Research-Pilot-0.8.19-linux-arm64.deb
 ```
 
 Use **one** of these blocks. Keep the `./` before the filename: it tells apt to install the downloaded local file. Using apt also resolves the declared system dependencies.
@@ -91,22 +91,22 @@ sudo apt update
 sudo apt install libfuse2t64 zlib1g-dev
 ```
 
-On older Ubuntu releases, the FUSE package is named `libfuse2` rather than `libfuse2t64`. The 0.8.18 arm64 AppImage additionally requires `zlib1g-dev` because its bundled runtime looks for `libz.so`; installing `zlib1g` alone does not provide that filename.
+On older Ubuntu releases, the FUSE package is named `libfuse2` rather than `libfuse2t64`. The 0.8.19 arm64 AppImage additionally requires `zlib1g-dev` because its bundled runtime looks for `libz.so`; installing `zlib1g` alone does not provide that filename.
 
 Then make the downloaded file executable and run it. For **x86_64**:
 
 ```bash
 cd ~/Downloads
-chmod +x Research-Pilot-0.8.18-linux-x86_64.AppImage
-./Research-Pilot-0.8.18-linux-x86_64.AppImage
+chmod +x Research-Pilot-0.8.19-linux-x86_64.AppImage
+./Research-Pilot-0.8.19-linux-x86_64.AppImage
 ```
 
 For **arm64**:
 
 ```bash
 cd ~/Downloads
-chmod +x Research-Pilot-0.8.18-linux-arm64.AppImage
-./Research-Pilot-0.8.18-linux-arm64.AppImage
+chmod +x Research-Pilot-0.8.19-linux-arm64.AppImage
+./Research-Pilot-0.8.19-linux-arm64.AppImage
 ```
 
 If startup fails specifically because of Chromium's sandbox on Ubuntu 24.04, prefer the deb. An AppImage fallback is to append `--no-sandbox` to the launch command; this disables Chromium's sandbox for that launch.
@@ -114,7 +114,7 @@ If startup fails specifically because of Chromium's sandbox on Ubuntu 24.04, pre
 If FUSE is unavailable, you can extract the AppImage and run its contents. For example, in a directory where you want to keep the application:
 
 ```bash
-/path/to/Research-Pilot-0.8.18-linux-arm64.AppImage --appimage-extract
+/path/to/Research-Pilot-0.8.19-linux-arm64.AppImage --appimage-extract
 ./squashfs-root/research-pilot
 ```
 
@@ -154,7 +154,7 @@ Choose a sign-in method offered by the CLI and finish authentication. Once it wo
 
 ### Built-in PI agent
 
-The **PIAgent** tab uses a runtime bundled with Research Pilot, so it does not need a separate PI executable. PIAgent can use a supported local Claude/Codex login or GitHub Copilot (**Settings → Claude**, **ChatGPT** or **GitHub Copilot**), an Anthropic, OpenAI or Gemini API key (**Settings → Anthropic API**, **OpenAI API** or **Gemini API**), or Gemini models on your Google Cloud project (**Settings → Google Cloud**). Each of these pages lists the models it offers; the ones you tick appear in the model pickers. Choose the default model under **Settings → Models**. Available models depend on your configuration and account access.
+The **PIAgent** tab uses a runtime bundled with Research Pilot, so it does not need a separate PI executable. PIAgent can use a supported local Claude/Codex login or GitHub Copilot (**Settings → Claude**, **ChatGPT** or **GitHub Copilot**), an Anthropic, OpenAI or Gemini API key (**Settings → Anthropic API**, **OpenAI API** or **Gemini API**), or Gemini models on your Google Cloud project (**Settings → Google Cloud**). Each of these pages lists the models it offers; the ones you tick appear in the model pickers. For a self-hosted or third-party OpenAI-compatible server, open **Settings → Custom endpoints**. Choose the default model under **Settings → Model Overview**. Available models depend on your configuration and account access.
 
 **Settings → Claude** and **Settings → ChatGPT** also provide Claude Code and Codex CLI installation, update and sign-in actions.
 
@@ -183,24 +183,9 @@ Opening a workspace can create or update integration files under `.claude/`, `.a
 
 ## 5. Optional research tools and data sources
 
-### MarkItDown for document conversion
+### Reading Office files and PDFs
 
-PI's document conversion tool can use **MarkItDown** for formats such as PDF, Word, PowerPoint, and Excel. This is optional and separate from launching the desktop app. [MarkItDown requires Python 3.10 or newer](https://github.com/microsoft/markitdown#prerequisites).
-
-With [uv installed](https://docs.astral.sh/uv/getting-started/installation/), install the converter in an isolated tool environment:
-
-```bash
-uv tool install "markitdown[all]"
-uv tool update-shell
-```
-
-Open a new terminal and check:
-
-```bash
-markitdown --help
-```
-
-Then restart Research Pilot and reopen Settings → Setup. The [uv tools guide](https://docs.astral.sh/uv/guides/tools/) explains tool isolation and executable paths; avoid modifying your system Python with `sudo pip install`.
+The Mac and Linux installers include the document reader. PIAgent can read supported Office files and extract text from PDFs locally without a separate converter. Image-only scans need optical character recognition (OCR) first.
 
 ### Recommended API setup
 
@@ -224,7 +209,7 @@ Enter these values in **Settings → Literature**, then click **Save**. The name
 
 Leave **Paperclip endpoint** (`PIPILOT_PAPERCLIP_URL`) blank to use the default `https://paperclip.gxl.ai/mcp`. Change it only when you have a specific alternative Paperclip endpoint.
 
-These services help discover and retrieve available research material; credentials do not guarantee that every paper has accessible full text. PDF retrieval may still need the optional converter described above.
+These services help discover and retrieve available research material; credentials do not guarantee that every paper has accessible full text. Downloaded text-based PDFs use the bundled reader.
 
 #### General web search for PI Agent
 
@@ -236,7 +221,7 @@ Without this key, PI's `web_search` reports that general web search is unavailab
 
 #### Model-provider credentials for PI Agent
 
-PI Agent also needs access to a language model. If **Settings → Claude**, **ChatGPT** or **GitHub Copilot** shows a supported local Claude/Codex login or GitHub Copilot sign-in that works with your selected model, you can use that authentication. Otherwise, configure **one** of the options below and choose an available model under **Settings → Models**.
+PI Agent also needs access to a language model. If **Settings → Claude**, **ChatGPT** or **GitHub Copilot** shows a supported local Claude/Codex login or GitHub Copilot sign-in that works with your selected model, you can use that authentication. Otherwise, configure **one** of the options below and choose an available model under **Settings → Model Overview**.
 
 | Model family | Where to configure | Get access |
 | --- | --- | --- |
@@ -342,7 +327,7 @@ Pairing is per computer. Repeat these steps if you install Research Pilot on ano
 | Phone settings report `no Tailscale` | Confirm Tailscale is installed and connected on your computer, then toggle **Share sessions to your phone** off and on. Without it, only LAN mode can serve the phone. |
 | Phone settings report `HTTP` instead of `HTTPS` | In the [Tailscale admin DNS page](https://login.tailscale.com/admin/dns), enable **MagicDNS** and **HTTPS Certificates**, then toggle the phone switch again. Reading sessions works over HTTP; Add to Home Screen and push notifications need HTTPS. |
 | Phone shows a pairing screen again | The device may have been revoked or its browser storage cleared. Reopen Settings → Phone, generate a new pairing code, and pair the device again. |
-| Python or MarkItDown is missing | These affect the optional features described above. Install the tool you need, reopen the app, and click **Recheck**. |
+| A scanned PDF has no readable text | Apply OCR to the scan and import the searchable copy. Installing a separate converter is not required. |
 | Literature search fails or returns limited results | Inspect the provider error and its credentials/rate limits in **Settings → Literature**. Full-text availability varies by paper. |
 
 For a reproducible problem, use **Export diagnostics** in Settings → Setup and open an [issue](https://github.com/daidong/DIR-Agent/issues). Include your Research Pilot version, operating system, CPU architecture, package type, exact error, and the steps that triggered it. Review diagnostic files before posting publicly and omit credentials or private research content.
