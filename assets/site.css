@@ -98,6 +98,10 @@ section .center > p:not(.kicker) { font-size: 19px; color: var(--muted); margin-
 .ticks li { position: relative; padding-left: 28px; font-size: 16px; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--teal-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%23146a60' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
 .shot { margin: 0; }
+.shot > a { display: block; cursor: zoom-in; }
+@media (min-width: 1001px) {
+  .feature.flip:has(.shot > a) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr); }
+}
 .shot.bare img { border: 0; box-shadow: none; background: none; border-radius: 10px; }
 
 /* Fork: two real PIAgent chat panes from one desktop session, after the fork. */

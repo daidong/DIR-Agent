@@ -103,6 +103,37 @@
 <section id="features" class="features">
   <div class="wrap">
 
+    <article class="feature" id="waiting-for-you">
+      <div class="feature-copy">
+        <p class="kicker">macOS · Live menu bar icon</p>
+        <h3>Which chats need you?</h3>
+        <p>Click the menu bar icon to see PIAgent conversations across workspaces. Here, one approval and two unread replies make <strong>3</strong>. The two running chats don’t add to the count.</p>
+        <ul class="ticks">
+          <li>The dot blinks while work runs, unless Reduce Motion is on.</li>
+          <li>Hover to preview a reply. Click to open its tab.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <a href="assets/img/waiting.webp"><picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/waiting.webp">
+          <img src="assets/img/waiting-live.webp" width="1560" height="1040" loading="lazy" alt="Example: the menu bar shows 3. Waiting for you previews a reply comparing two papers, alongside approvals, unread replies, running chats and recent tabs.">
+        </picture></a>
+      </figure>
+    </article>
+
+    <article class="feature flip" id="tab-overview">
+      <div class="feature-copy">
+        <p class="kicker">Tab overview</p>
+        <h3>Find the tab you left open.</h3>
+        <p>Press <strong>Cmd+Shift+T</strong> on Mac or <strong>Ctrl+Shift+T</strong> on Linux to see the current workspace’s chats and files side by side.</p>
+        <ul class="ticks">
+          <li>Filter by name, file path or conversation text.</li>
+          <li>Open a card or close a tab right from the grid.</li>
+        </ul>
+      </div>
+      <figure class="shot"><a href="assets/img/tab-overview.webp"><img src="assets/img/tab-overview.webp" width="2080" height="1264" loading="lazy" alt="All tabs shows two files and four conversations, including a running task, an approval request and a new reply."></a></figure>
+    </article>
+
     <article class="feature">
       <div class="feature-copy">
         <p class="kicker">Literature</p>
@@ -119,15 +150,15 @@
 
     <article class="feature flip">
       <div class="feature-copy">
-        <p class="kicker">Memory</p>
+        <p class="kicker">Knowledge</p>
         <h3>Decisions stay with the project.</h3>
-        <p>Agents save decisions and lessons with the date and the chat they came from. A new chat next week starts with them.</p>
+        <p>Browse notes and memories by how you use them. Ask the Knowledge assistant, “Is this a duplicate?” or “File this as a resource.”</p>
         <ul class="ticks">
-          <li>Edit or delete any memory in the Knowledge tab</li>
-          <li>Say “don’t remember this” to keep something out</li>
+          <li>Review each proposed change before you confirm it.</li>
+          <li>Say “don’t remember this” to keep something out.</li>
         </ul>
       </div>
-      <figure class="shot"><img src="assets/img/memory-list.webp" width="2000" height="1251" loading="lazy" alt="The Knowledge tab listing five project memories, each with its date"></figure>
+      <figure class="shot"><a href="assets/img/knowledge-review.webp"><img src="assets/img/knowledge-review.webp" width="2520" height="1596" loading="lazy" alt="The Knowledge assistant shows the changed sample count and proposes filing the note under Resources. Choose Apply change or Not now."></a></figure>
     </article>
 
     <article class="feature">
@@ -136,7 +167,7 @@
         <h3>Three agents, one project.</h3>
         <p>Claude Code and Codex run in terminal tabs next to the built-in PIAgent. All three use the same library and memory. Recap lists every session on one timeline.</p>
         <ul class="ticks">
-          <li>Uses your installed <code>claude</code> and <code>codex</code> and their logins</li>
+          <li>Claude and Codex tabs appear when you install and sign in to their CLIs.</li>
           <li>PIAgent can read past Claude Code and Codex sessions</li>
         </ul>
       </div>
@@ -147,10 +178,11 @@
       <div class="feature-copy">
         <p class="kicker">Models</p>
         <h3>Switch models mid-conversation.</h3>
-        <p>Use a Claude, ChatGPT, or GitHub Copilot subscription you already have, an Anthropic or OpenAI API key, Gemini on Vertex AI, or your own server. Each reply shows which model wrote it.</p>
+        <p>Use a Claude, ChatGPT, or GitHub Copilot subscription you already have, an Anthropic or OpenAI API key, Gemini via Vertex AI or an API key, or your own OpenAI-compatible server. Each reply shows which model wrote it.</p>
         <ul class="ticks">
           <li>Set reasoning effort per conversation</li>
           <li>See how much subscription quota is left</li>
+          <li>PIAgent uses the context limit reported by your connection when available.</li>
         </ul>
       </div>
       <figure class="shot"><img src="assets/img/models.webp" width="2000" height="1251" loading="lazy" alt="One conversation with two replies, one labelled sub: claude-opus-5-5 and one labelled api: gpt-6.2-sol"></figure>
@@ -300,7 +332,7 @@
     </div>
     <ol class="steps">
       <li><span class="n">1</span><h3>Install</h3><p>The runtime is bundled. No Node.js, Docker, or server to set up.</p></li>
-      <li><span class="n">2</span><h3>Connect a model</h3><p>Sign in with the Claude Code or Codex CLI, or add a key. The setup check shows what’s missing.</p></li>
+      <li><span class="n">2</span><h3>Connect a model</h3><p>On first launch, connect a subscription, enter an API key or add your own server. Then choose a folder.</p></li>
       <li><span class="n">3</span><h3>Open a folder</h3><p>A repository or an empty folder. Research data goes in <code>~/.pipilot</code>.</p></li>
       <li><span class="n">4</span><h3>Ask</h3><p>Have it summarize the repo, or find papers on your question.</p></li>
     </ol>
@@ -323,6 +355,10 @@
       <p>Yes. PIAgent can use an OpenAI-compatible server you run, such as Ollama or vLLM. Claude Code and Codex keep their own model settings.</p></details>
     <details><summary>Does it work on Windows or Intel Macs?</summary>
       <p>Not yet.</p></details>
+    <details><summary>How do I open the menu bar panel from another app?</summary>
+      <p>On macOS, press Control+Option+Command+Space. Change or disable the shortcut under <em>Settings → General → Menu bar</em>. A steady dot means a conversation is waiting when nothing is running. With Reduce Motion on, the dot stays steady during work too. The number counts conversations with a pending approval or an unread reply, once each.</p></details>
+    <details><summary>How do I read a large file?</summary>
+      <p>Open text files up to 10 MiB. For Markdown over 500,000 characters, edit the source instead of using the visual editor. In the image viewer, scroll to pan and pinch to zoom.</p></details>
     <details><summary>How does the phone companion connect?</summary>
       <p>Install Tailscale on both, turn on <em>Settings → Phone</em>, and scan the code. Each phone gets its own key you can revoke. The computer must stay on.</p></details>
     <details><summary>Where do I report a problem or ask for a feature?</summary>
