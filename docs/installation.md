@@ -120,7 +120,9 @@ If FUSE is unavailable, you can extract the AppImage and run its contents. For e
 
 Replace the example path and architecture with your downloaded file. Extraction does not remove the arm64 runtime's `libz.so` requirement. Keep the entire extracted directory together.
 
-## 3. Install an agent CLI and sign in
+## 3. Choose an agent and connect a model
+
+You can start with **PIAgent** without installing either command-line tool. To use the separate **Claude** or **Codex** terminal tab, install and sign in to that CLI. To keep both tabs visible during setup, enable **Settings → General → Always show the Claude and Codex tabs** and click **Save**.
 
 Research Pilot's **Claude** and **Codex** tabs launch the `claude` and `codex` commands installed on your computer. Installing a chat website, browser extension, or separate desktop app does not by itself verify that these commands are available.
 
@@ -156,7 +158,7 @@ Choose a sign-in method offered by the CLI and finish authentication. Once it wo
 
 The **PIAgent** tab uses a runtime bundled with Research Pilot, so it does not need a separate PI executable. PIAgent can use a supported local Claude/Codex login or GitHub Copilot (**Settings → Claude**, **ChatGPT** or **GitHub Copilot**), an Anthropic, OpenAI or Gemini API key (**Settings → Anthropic API**, **OpenAI API** or **Gemini API**), or Gemini models on your Google Cloud project (**Settings → Google Cloud**). Each of these pages lists the models it offers; the ones you tick appear in the model pickers. For a self-hosted or third-party OpenAI-compatible server, open **Settings → Custom endpoints**. Choose the default model under **Settings → Model Overview**. Available models depend on your configuration and account access.
 
-**Settings → Claude** and **Settings → ChatGPT** also provide Claude Code and Codex CLI installation, update and sign-in actions.
+**Settings → Claude** and **Settings → ChatGPT** also provide Claude Code and Codex CLI installation, update and sign-in actions. Research Pilot looks in `CLAUDE_CONFIG_DIR` and `CODEX_HOME` if you use custom configuration folders. If Codex works in the terminal but PIAgent cannot use your subscription, check **Settings → ChatGPT**: PIAgent cannot read a Codex login stored only in the system keychain.
 
 For teams on Linux, install `bubblewrap` (`sudo apt install bubblewrap` on Ubuntu/Debian). Team shell execution requires working OS isolation; it is refused when isolation cannot be established. Installing the package alone may not satisfy restrictions imposed by your distribution or container.
 
@@ -170,12 +172,13 @@ This is the application's fixed launch behavior; there is no permission-mode sel
 
 ## 4. First launch and your first workspace
 
-1. Open Research Pilot. The welcome panel identifies missing authentication and tools. You can reopen the checklist from **Settings → Setup**.
-2. Review the required components for the agent you want to use. The packaged app includes its data service and terminal engine. Optional tools are grouped separately; configure them when a task needs them.
-3. Confirm that the agent you intend to use is available. A missing CLI for an agent you do not use does not require installing that agent.
-4. Click **Open Folder…** and choose a project folder. You can create an empty folder for a new research project; it does not need to be this GitHub repository or an existing Git repository.
-5. Open **Claude**, **Codex**, or **PIAgent** to start a session. Complete any setup or workspace-trust prompts shown by that agent.
-6. Try a small request, such as: “Explain what research material is already saved for this workspace.” Use **Literature** to search for papers, **Knowledge** to browse saved material and prior work, and **Research** to inspect research runs.
+1. On the welcome screen, connect a subscription, API key or model endpoint. If you see **Connected**, continue to **Next: choose a folder**. For diagnostics, expand **Show system check details** or open **Settings → Setup** later.
+2. Click **Open Folder…** and choose a project folder. An empty folder works. You don't need a Git repository.
+3. In **PIAgent**, try “Explain what research material is already saved for this workspace.” Use **Literature** to find papers and **Knowledge** to review notes and memories. For a larger task, ask PIAgent for a team brief. Review it before clicking **Start team**. The old Research Run workflow has been retired.
+
+**Switch tabs.** In PIAgent, press **Cmd+Shift+T** on macOS or **Ctrl+Shift+T** on Linux. Type a tab name, file path or phrase from a conversation. Use the arrow keys and Enter to open a card.
+
+**Check other workspaces on macOS.** Click the Research Pilot menu bar icon or press **Control+Option+Command+Space**. The number counts PIAgent conversations with pending approvals or unread replies, once per conversation. The dot blinks while work runs and stays steady if only waiting items remain. With Reduce Motion enabled, it stays steady during work too. Hover over a row to preview it; click it to open the tab. Change or disable the global shortcut under **Settings → General → Menu bar**.
 
 The application prepares its bundled research skills and tool configuration for the selected workspace. Normal packaged use does not require running repository setup scripts or manually launching an MCP server.
 
@@ -242,7 +245,7 @@ For authentication errors, check the key and selected provider. For rate-limit o
 
 ### Upgrade an existing installation
 
-**From 0.8.13 on, Research Pilot updates itself.** It checks for a new release, downloads and verifies the installer in the background, and then shows an **Update** button at the top right, next to the theme button. Click it, check the list of conversations and tasks that will close, and confirm: the app installs the new version, restarts its background services and reopens. The deb asks for your password to install the package. A copy that cannot be replaced in place (for example one started from the disk image, or installed where your account may not write) shows **New version** instead, which opens the download page. Set the environment variable `PIPILOT_UPDATE_CHECK=off` to turn the check off.
+**From 0.8.13 on, Research Pilot updates itself.** It checks for a new release, downloads and verifies the installer in the background, and then shows an **Update** button at the top right, next to the theme button. Click it, review any work that will be interrupted, and confirm: the app installs the new version, restarts its background services and reopens. The deb asks for your password to install the package. A copy that cannot be replaced in place (for example one started from the disk image, or installed where your account may not write) shows **New version** instead, which opens the download page. Set the environment variable `PIPILOT_UPDATE_CHECK=off` to turn the check off.
 
 **Upgrading by hand** is needed once from 0.8.12 or earlier, and whenever the button offers only the download page. Finish active tasks and quit Research Pilot before replacing the application. Download the new version for the **same operating system and CPU architecture** from [Releases](https://github.com/daidong/DIR-Agent/releases).
 

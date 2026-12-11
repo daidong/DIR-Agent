@@ -29,17 +29,34 @@ Free to download. Releases, docs, and issues are public in this repository.</p>
 
 ## New in 0.8.20
 
-- Press **Cmd+Shift+T** (Ctrl+Shift+T on Linux) for the **tab overview**. It previews conversation and file tabs, shows where you left each file, and closes tabs from the cards.
-- On macOS, a **menu-bar queue** lists the PIAgent conversations waiting for you. Preview the text and jump to its tab.
-- The **Knowledge** tab is organized by use. A new assistant proposes how to file and tidy your notes and applies a change only after you confirm.
-- Model context windows are now discovered separately for each provider and connection.
-- First launch starts with **Connect a model**. The Claude and Codex tabs appear once their CLI is installed and signed in. Sign-ins kept under `CLAUDE_CONFIG_DIR` or `CODEX_HOME` are found.
-- In the image viewer, scrolling pans and pinch zooms. Text files up to 10 MiB open; rendered Markdown editing is limited for very large files.
+- **Find your place.** Check the live macOS menu bar icon across workspaces, or open the tab overview on Mac and Linux.
+- **Review changes to Knowledge.** Ask the assistant to update a note or memory, then check the proposed edit before saving it.
+- **Read larger files.** Open text files up to 10 MiB. Edit Markdown over 500,000 characters in source mode. Scroll to pan an image and pinch to zoom.
+- **Start with a model.** Connect a subscription, API key or endpoint, then choose a folder. PIAgent uses context limits reported by that connection when available.
+- **Teams:** the legacy Research Run workflow is retired. Ask PIAgent for a team brief instead.
 - **To update:** from 0.8.13 or later, click **Update** at the top right. From 0.8.12 or earlier, install 0.8.20 once by hand ([Upgrade](docs/installation.md#upgrade-an-existing-installation)).
 
 [Full release notes](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.20)
 
 ## What it does
+
+### Which chats need you?
+
+Click the **macOS menu bar icon** or press **Control+Option+Command+Space** to see PIAgent conversations across workspaces. Here, one approval and two unread replies make **3**. The two running chats don’t add to the count.
+
+- The dot blinks while work runs, unless Reduce Motion is on. It stays steady if only waiting items remain.
+- Hover to preview a reply. Click to open its tab. Change the shortcut in **Settings → General → Menu bar**.
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/waiting.webp"><img src="docs/images/waiting-live.webp" width="780" alt="Waiting for you previews a reply comparing two papers alongside conversations in three workspaces."></picture>
+
+### Find the tab you left open.
+
+Press **Cmd+Shift+T** on Mac or **Ctrl+Shift+T** on Linux to see the current workspace’s chats and files side by side.
+
+- Filter by name, file path or conversation text.
+- Open a card or close a tab right from the grid.
+
+![All tabs shows two files and four conversations, including a running task, an approval request and a new reply.](docs/images/tab-overview.webp)
 
 ### Answers quote the paper.
 
@@ -53,18 +70,18 @@ Ask about a method or a baseline, and the reply quotes the text. The Paper Wiki 
 
 ### Decisions stay with the project.
 
-Agents save decisions and lessons with the date and the chat they came from. A new chat next week starts with them.
+Browse notes and memories by how you use them. Ask the **Knowledge** assistant, “Is this a duplicate?” or “File this as a resource.”
 
-- Edit or delete any memory in the **Knowledge** tab
+- Review each proposed change before you confirm it.
 - Say “don't remember this” to keep something out
 
-![The Knowledge tab listing project memories, each with its date](docs/images/memory-list.webp)
+![The Knowledge assistant shows the changed sample count and proposes filing the note under Resources. Choose Apply change or Not now.](docs/images/knowledge-review.webp)
 
 ### Three agents, one project.
 
 Claude Code and Codex run in terminal tabs next to the built-in PIAgent. All three use the same library and memory. **Recap** lists every session on one timeline.
 
-- Uses your installed `claude` and `codex` and their logins
+- Claude and Codex tabs appear when you install and sign in to their CLIs. To show them earlier, use **Settings → General → Always show the Claude and Codex tabs** and save.
 - PIAgent can read past Claude Code and Codex sessions
 
 ![PIAgent's answer naming a Codex session and a Claude Code session, matched by numbers to their rows in Recap](docs/images/recall.webp)
@@ -129,7 +146,7 @@ Read replies, send a follow-up, or answer a waiting team. Everything runs on you
 - **Ubuntu/Debian:** `sudo apt install ./Research-Pilot-0.8.20-linux-amd64.deb` (use the arm64 file on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
 
 1. **Install.** The runtime is bundled. No Node.js, Docker, or server to set up.
-2. **Connect a model.** Sign in once with the Claude Code or Codex CLI (PIAgent shares that login), or set up GitHub Copilot, an API key, or Google Cloud Vertex AI in **Settings**. A setup check on first launch, and later under **Settings → Setup**, shows what's missing.
+2. **Connect a model.** Use a supported Claude Code or Codex sign-in, GitHub Copilot, an API key, Google Cloud Vertex AI or an OpenAI-compatible endpoint. PIAgent cannot read a Codex sign-in stored only in the system keychain. For diagnostics, open **Settings → Setup**.
 3. **Open a folder.** A repository or an empty folder. Research data goes in `~/.pipilot`.
 4. **Ask.** Have it summarize the repo, or find papers on your question.
 
@@ -141,7 +158,7 @@ Windows and Intel Macs are not supported yet. Download a named package: GitHub's
 
 **Your data.** Research data lives in `~/.pipilot`; code and documents stay in your folders. Opening a workspace can sync integration files under `.agents`, `.claude`, and `.pipilot`; your own `AGENTS.md` and `CLAUDE.md` content is kept. Prompts and searches still go to the providers, search APIs, and tools you configure, and their charges apply.
 
-**Updates.** From 0.8.13 on, new versions arrive through **Update** at the top right; it closes active conversations and tasks on this computer after you confirm. Manual upgrade steps are in the [installation guide](docs/installation.md#upgrade-an-existing-installation). Keep a backup of `~/.pipilot` and your project folders; deleting research data is not an upgrade step.
+**Updates.** From 0.8.13 on, new versions arrive through **Update** at the top right; it interrupts active work on this computer after you confirm. Saved chats remain available. Manual upgrade steps are in the [installation guide](docs/installation.md#upgrade-an-existing-installation). Keep a backup of `~/.pipilot` and your project folders; deleting research data is not an upgrade step.
 
 **Teams.** Drafting a brief does not start work; your **Start team** click does. Turning research results into a manuscript needs a new writing brief and another **Start team**. A finished task does not show that a scientific conclusion is correct. On Linux, team shell commands need working `bubblewrap` isolation and are refused without it.
 
