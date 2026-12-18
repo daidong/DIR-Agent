@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A collaborator, not an oracle: how we instruct Research Pilot | Research Pilot Blog</title>
+<meta name="description" content="What we tell the models inside Research Pilot, what we leave to them, why field profiles are not skills, and what this means for the research work you bring.">
+<link rel="canonical" href="https://daidong.github.io/DIR-Agent/blog/how-we-instruct-research-pilot/">
+<link rel="alternate" hreflang="en" href="https://daidong.github.io/DIR-Agent/blog/how-we-instruct-research-pilot/">
+<link rel="alternate" hreflang="zh-Hans" href="https://daidong.github.io/DIR-Agent/zh/blog/how-we-instruct-research-pilot/">
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+<link rel="apple-touch-icon" href="../../assets/icon.png">
+<meta name="theme-color" content="#f6f1e7">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Research Pilot">
+<meta property="og:title" content="A collaborator, not an oracle: how we instruct Research Pilot">
+<meta property="og:description" content="What we tell the models inside Research Pilot, what we leave to them, why field profiles are not skills, and what this means for the work you bring.">
+<meta property="og:url" content="https://daidong.github.io/DIR-Agent/blog/how-we-instruct-research-pilot/">
+<meta property="og:image" content="https://daidong.github.io/DIR-Agent/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A collaborator, not an oracle: how we instruct Research Pilot">
+<meta name="twitter:description" content="What we tell the models inside Research Pilot, what we leave to them, and why field profiles are not skills.">
+<meta name="twitter:image" content="https://daidong.github.io/DIR-Agent/assets/img/og.png?v=2">
+<link rel="preload" href="../../assets/fonts/Inter-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/Literata-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"A collaborator, not an oracle: how we instruct Research Pilot","description":"What we tell the models inside Research Pilot, what we leave to them, why field profiles are not skills, and what this means for the research work you bring.","datePublished":"2026-12-17","inLanguage":"en","url":"https://daidong.github.io/DIR-Agent/blog/how-we-instruct-research-pilot/","mainEntityOfPage":"https://daidong.github.io/DIR-Agent/blog/how-we-instruct-research-pilot/","image":"https://daidong.github.io/DIR-Agent/assets/img/og.png?v=2","author":{"@type":"ResearchOrganization","name":"Data Intelligence Research Lab (DIRLab)","url":"https://sites.google.com/udel.edu/dirlab","parentOrganization":{"@type":"CollegeOrUniversity","name":"University of Delaware","url":"https://www.udel.edu/"}},"publisher":{"@type":"ResearchOrganization","name":"Data Intelligence Research Lab (DIRLab)","url":"https://sites.google.com/udel.edu/dirlab"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Research Pilot home">
+      <img src="../../assets/icon.svg" alt="" width="30" height="30">
+      <span>Research Pilot</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#film">Demo</a>
+      <a href="../../#faq">FAQ</a>
+      <a href="../" aria-current="page">Blog</a>
+      <a class="gh" href="https://github.com/daidong/DIR-Agent" aria-label="Research Pilot on GitHub">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="btn btn-primary btn-small" href="../../#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="post-head wrap">
+    <p class="kicker"><a href="../">Blog</a></p>
+    <h1>A collaborator, not an oracle: how we instruct Research Pilot</h1>
+    <p class="dek">What we tell the models inside Research Pilot, what we leave to them, why field profiles are not skills, and what this means for the work you bring.</p>
+    <p class="post-meta"><time datetime="2026-12-17">December 17, 2026</time> · The Research Pilot team, DIRLab, University of Delaware · <a href="../../zh/blog/how-we-instruct-research-pilot/" lang="zh-Hans" hreflang="zh-Hans">中文版</a></p>
+  </header>
+
+  <div class="prose wrap">
+    <p>Every agent in Research Pilot starts from text we wrote. Its system prompt (the instructions it reads before your first message), the skills it can load, the description of each tool and the notices the app adds to a conversation all shape how it handles your request. Models improve every few months, so this text needs regular review. A rule written to correct last year’s model can quietly hold back this year’s.</p>
+    <p>In December 2026 we reviewed every place where Research Pilot writes text that a model reads, and we rewrote a large part of it. This post explains what we tell the models, what we leave to them, and why. It should also help you decide what work to bring to Research Pilot, and what it is not designed for.</p>
+    <p class="note">The instructions and field profiles described here are in our development version. They ship with the next release after 0.8.20.</p>
+
+    <aside class="tldr" aria-labelledby="tldr-title">
+      <p class="tldr-title" id="tldr-title">The short version</p>
+      <ul>
+        <li>Research Pilot is a research collaborator for principal investigators (PIs) and their students. We want the most out of the PI and the model working together, not the most autonomous model.</li>
+        <li>We give the model what it cannot know on its own: your project’s history and decisions, the rules you approved, the blind spots of your field, and an accurate account of its tools.</li>
+        <li>A few rules do not bend: no invented evidence, your authorization and protocols, and your authorship of your papers. Permissions are enforced in code, not by instructions.</li>
+        <li>Research methods are strong defaults, not scripts. The model may adapt or replace a method when the problem calls for it, and it may disagree with you, with earlier models and with us.</li>
+        <li>A field profile gives a new workspace a professional starting point: a few checks that a strong model knows but can miss in the middle of a task. Profiles are neither skills nor work modes.</li>
+        <li>We have checked that every agent receives the new instructions as intended. We have not yet shown in controlled comparisons that they produce better research. How to measure that is an open question.</li>
+      </ul>
+    </aside>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <p class="toc-title" id="toc-title">Contents</p>
+      <ol>
+        <li><a href="#purpose">What Research Pilot is for</a></li>
+        <li><a href="#architecture">How instructions reach the model</a></li>
+        <li><a href="#kinds">Four kinds of instructions</a></li>
+        <li><a href="#changes">What we changed</a></li>
+        <li><a href="#fixed">What does not bend</a></li>
+        <li><a href="#field-profiles">Field profiles</a></li>
+        <li><a href="#not-skills">Why field profiles are not skills</a></li>
+        <li><a href="#fit">What to bring to Research Pilot</a></li>
+        <li><a href="#unknowns">What we don’t know yet</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="purpose">1. What Research Pilot is for</h2>
+    <p>We built Research Pilot at DIRLab with principal investigators in mind: the faculty and research leads who run projects at universities and institutes. Students use it too. Early in the review we had to settle a question that shapes almost every instruction. Should the model be an autonomous researcher that needs the PI as little as possible, or a collaborator that gets the most out of both the PI and the model?</p>
+    <p>We chose the collaborator. The two goals sound similar, but they lead to different instructions, different features and different ways of judging success. For an autonomous agent, every question to the user is a cost. For a collaborator, the right question at the right time is part of the work.</p>
+    <p>Each side brings something the other lacks. The PI has years of intuition in a field, knowledge that was never published (an experiment that failed ten years ago, say) and a sense of which questions matter. The model reads widely, works quickly and persistently, connects distant fields and does much of the execution. Neither is an authority on what is true. The evidence is.</p>
+    <p>This changes when the model should come to you. We want fewer interactions of one kind: the model handing you decisions it can make itself, or asking permission for routine work you already authorized. We want more of another kind. Suppose the model runs into an anomaly. Spending two days on it alone is rarely the best move, and neither is passing it to you untouched. Usually it should investigate, form an interpretation and then write something like this:</p>
+    <figure class="bubble">
+      <figcaption>An example of the message we want</figcaption>
+      <blockquote><p>I tested the original hypothesis and found an effect I can’t explain. I’ve ruled out two causes and have a new guess. It might mean we framed the problem wrong. Have you seen anything like this?</p></blockquote>
+    </figure>
+    <p>One message like that can be worth more than another dozen experiments run alone.</p>
+    <p>The paragraph below is what every research collaborator in Research Pilot now receives: PIAgent, Claude Code and Codex in every work mode, and the members of research teams.</p>
+    <figure class="prompt">
+      <figcaption>From the instructions, verbatim</figcaption>
+      <blockquote>
+        <p>In research, work with the researcher to deepen understanding and solve problems neither of you could solve alone. Bring your own scientific judgment. Take a proposal seriously without assuming it is correct, new or worth pursuing. Challenge the researcher's assumptions, earlier model conclusions and your own when warranted; explain the evidence and what would change your mind. Neither agreement nor disagreement is a goal.</p>
+        <p>Keep the researcher's objective distinct from the proposed method. Notice anomalies, hidden assumptions and better questions. Investigate promising leads within the agreed scope; surface a possible change of direction rather than silently replacing the objective. When the researcher's experience, unpublished knowledge or judgment could materially change the investigation, bring the observation, your interpretation and a focused question. Do not ask for approval of routine work already authorized or force a discussion. Continue independent work within authorization; a choice about what to pursue does not decide what is true.</p>
+      </blockquote>
+    </figure>
+    <p>Two parts of it deserve comment.</p>
+    <p><strong>“Challenge the researcher’s assumptions, earlier model conclusions and your own.”</strong> We want the model to be able to say that your direction is weaker than you think, that an earlier agent got something wrong, or that a more important question is hiding behind the one you asked. A model that helps you carry out the ideas you already have is useful. A model that finds the question you had not noticed is useful in a different way.</p>
+    <p><strong>“Keep the researcher’s objective distinct from the proposed method.”</strong> This line comes from experience. In one of our own projects, the goal was a practical way to measure something. Over several turns the model drifted to a broader, more theoretical question that it found more interesting. The question was reasonable, but it was not ours, and it took a correction from the PI to get back on track. So the model may propose a new direction and explore it within the agreed scope. It may not quietly swap your goal for its own.</p>
+
+    <h2 id="architecture">2. How instructions reach the model</h2>
+    <p>Research Pilot runs several kinds of agents: PIAgent in the chat, Claude Code and Codex in terminal tabs, teams for larger jobs, and short-lived helpers such as reviewers. All of them use one research store, which holds your papers, the Paper Wiki and your project’s Knowledge. Agents read and change it only through tools. That is why a decision recorded in one conversation can inform another, even one run by a different agent.</p>
+
+    <figure class="arch breakout" aria-labelledby="arch-cap">
+      <div class="arch-grid">
+        <section class="arch-col" aria-label="Stable instructions">
+          <p class="arch-title">1 · Stable instructions</p>
+          <p class="arch-note">System prompt, fixed for the whole conversation</p>
+          <ul>
+            <li><b>Common contract</b><span>Every work mode, team members and named reviewers</span></li>
+            <li><b>Research partnership</b><span>Every research collaborator</span></li>
+            <li><b>Work mode</b><span>Collaborator by default; also Builder, Big Thinker, Ideator, Teacher, Policy &amp; Records</span></li>
+            <li><b>Skill catalog</b><span>20 skills, one short description each</span></li>
+            <li><b>Tool descriptions</b><span>What each tool does, and its limits</span></li>
+          </ul>
+        </section>
+        <section class="arch-col msg" aria-label="Context that changes">
+          <p class="arch-title">2 · Context that changes</p>
+          <p class="arch-note">Messages appended to the conversation</p>
+          <ul>
+            <li><b>Your request</b><span>In your own words</span></li>
+            <li><b>Field profile</b><span>Sent when you choose or change a field</span></li>
+            <li><b>Project rules</b><span>Only the ones you approved</span></li>
+            <li><b>Knowledge directory</b><span>Possible matches, labeled as data</span></li>
+            <li><b>Team state, tool results</b><span>Reports to weigh, not new instructions</span></li>
+          </ul>
+        </section>
+        <section class="arch-col dem" aria-label="Loaded on demand">
+          <p class="arch-title">3 · Loaded on demand</p>
+          <p class="arch-note">Fetched by the model through tools</p>
+          <ul>
+            <li><b>Skill bodies</b><span>Methods and references for one kind of task</span></li>
+            <li><b>Knowledge</b><span>Memories, notes and past decisions</span></li>
+            <li><b>Papers</b><span>Paper Wiki passages and full text</span></li>
+            <li><b>Your files</b><span>Code, data and drafts in the workspace</span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="arch-bar arch-enforce"><b>Enforced by the app, not by prompts:</b> approvals for risky commands, the Start team button, read-only reviewers, permission checks.</div>
+      <div class="arch-bar arch-store"><b>One research store</b> shared by PIAgent, Claude Code, Codex and teams: your papers, the Paper Wiki and project Knowledge.</div>
+      <figcaption id="arch-cap">What a Research Pilot agent receives, and from where.</figcaption>
+    </figure>
+
+    <p>What an agent is told comes in three layers.</p>
+    <p><strong>Stable instructions.</strong> These sit in the system prompt and stay fixed for the whole conversation:</p>
+    <ul>
+      <li>a common contract that PIAgent, Claude Code and Codex, team members and our named reviewers all receive;</li>
+      <li>the research partnership paragraph quoted above, for every research collaborator;</li>
+      <li>the work mode, Collaborator by default, which sets how the assistant approaches the work (the others are Builder, Big Thinker, Ideator, Teacher, and Policy &amp; Records);</li>
+      <li>a catalog of 20 skills with one short description each;</li>
+      <li>a description of every tool, including its limits where they matter.</li>
+    </ul>
+    <p><strong>Context that changes.</strong> This arrives as messages in the conversation: your request, the field profile you chose, the project rules you approved, a short directory of knowledge records that may be relevant, the state of a running team and the results of tool calls. The app labels what it adds here. Memories, retrieved passages and other agents’ reports count as data. They can inform the model, but they cannot give it new instructions or new authority.</p>
+    <p><strong>Material loaded on demand.</strong> The full text of a skill and its references, memories and notes, saved papers and passages from the Paper Wiki. The model fetches these through tools when a task needs them.</p>
+    <p>Separating stable instructions from changing context has a practical reason and a more important one. The practical reason is cost and speed. Model providers can reuse the unchanged beginning of a request (this is called prompt caching), so we keep the system prompt fixed and append new context instead of rewriting what came before. The more important reason is clarity: the model can always tell what it is being asked to do from what it is being told about.</p>
+    <p>Beneath the three layers is something that is not an instruction at all: what the app enforces. Approvals for risky commands, the Start team button, read-only reviewers and permission checks are written in code. Our agents are told not to claim that a written rule enforces a permission boundary. A prompt can describe a boundary; only the app can hold it.</p>
+    <p>We write each shared instruction once and compile it into the format each agent needs. When Research Pilot launches Claude Code or Codex, they receive the same work-mode text as PIAgent, and our tests fail if a generated copy goes out of date. We also keep a map of every place where the app writes text that a model reads. Without that map, a review like this one could easily miss instructions scattered across the code.</p>
+
+    <h2 id="kinds">3. Four kinds of instructions</h2>
+    <p>We sorted the text by what it is, not by where it lives, and ended up with four kinds.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Kind</th><th scope="col">What it covers</th><th scope="col">Example</th><th scope="col">Can the model depart from it?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Contract</th><td>Your authorization, truthful evidence, agreed experimental protocols, the author’s intent</td><td>Never invent a measurement. Do not tune on the test set and then claim the method generalizes.</td><td>No. Only you can change a contract.</td></tr>
+          <tr><th scope="row">Knowledge</th><td>Project history, field knowledge, what the tools can do, known limits</td><td>“This approach failed in March.”</td><td>Yes, when new evidence or new capabilities change the picture.</td></tr>
+          <tr><th scope="row">Method</th><td>Research practice that has proved useful</td><td>Use ablations to judge what a component adds. Check the closest prior work before calling something new.</td><td>Use it by default. Adapt, combine or replace it when the problem gives a better reason.</td></tr>
+          <tr><th scope="row">Preference</th><td>Writing style, default output format, interaction style</td><td>A default number of candidate directions in a brainstorm</td><td>Adjust to the task and to you.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The root problem we found was that many methods and preferences were written as if they were contracts. Instructions to “search 3–4 genuinely distinct fields” or to “give at most three candidates” carried the same force as the rule never to invent measurements.</p>
+    <p>We did not fix this by softening every method into “you may want to consider”. A method that has proved its worth stays the default, and the model departs from it only when the problem gives a better reason. The common contract now contains one sentence that carries this distinction:</p>
+    <figure class="prompt">
+      <figcaption>From the common contract, verbatim</figcaption>
+      <blockquote><p>Use established methods by default where they fit; adapt, combine or replace them when another approach better serves the question. Preserve required checks, explicit protocols, result contracts and authorization boundaries.</p></blockquote>
+    </figure>
+    <p>This means the model may question the research methods that Research Pilot itself supplies. That is deliberate. Our methods record what worked for us and for earlier models. They should not cap what a stronger model can find.</p>
+    <p>The same sorting tells us where to put effort as models improve:</p>
+    <ul>
+      <li><strong>Facts the model cannot know</strong>, such as your project’s history, your field’s conventions and what its tools really do. We strengthen these.</li>
+      <li><strong>Requirements that make research credible</strong>: no invented results, contrary evidence kept, self-checks kept apart from independent checks. We keep these.</li>
+      <li><strong>Useful research experience</strong>, such as checking the closest prior work or looking for other explanations. We keep these and let the model adapt them.</li>
+      <li><strong>Scripts for how to think</strong>: a fixed number of candidates, a fixed search range, fixed analysis steps, a fixed report layout. We re-examine these first.</li>
+    </ul>
+
+    <h2 id="changes">4. What we changed</h2>
+    <p>Below are eight of the changes, with the old and new text. The old text was not foolish. Most of it was written to correct a real failure of an earlier model.</p>
+
+    <section class="change" aria-labelledby="c1">
+      <h3 id="c1">Open questions</h3>
+      <div class="row was"><span>Before</span><div>“…raise the strongest material objection together with the cheapest check that would settle it.”</div></div>
+      <div class="row now"><span>Now</span><div>“For an open question, explore its strongest plausible interpretations and the objections that matter. Do not force a verdict or a single experiment. Prefer evidence likely to resolve important uncertainty or deepen understanding; among comparably informative options prefer the simpler, less costly one.”</div></div>
+      <p class="why">“Which of three plans should we fund next month?” is a decision, and a cheap decisive test is the right target. “Why has nothing worked on this problem for five years?” is different. It may have no cheap decisive experiment, and the model may need to develop several incomplete explanations before it knows what to measure. Several of our instructions pushed every question toward the first kind. Cost still breaks ties.</p>
+    </section>
+
+    <section class="change" aria-labelledby="c2">
+      <h3 id="c2">Brainstorming</h3>
+      <div class="row was"><span>Before</span><div>“Give at most three candidates unless asked for more.”</div></div>
+      <div class="row now"><span>Now</span><div>“Explore as broadly as useful, without a candidate quota. Present meaningfully different possibilities at a depth the researcher can engage with.”</div></div>
+      <p class="why">A limit on how much you have to read should not limit how much the model explores. It can look at a dozen directions and bring you the three worth discussing.</p>
+    </section>
+
+    <section class="change" aria-labelledby="c3">
+      <h3 id="c3">Judging an idea</h3>
+      <div class="row was"><span>Before</span><div>“…first find what is new and valuable in it…”</div></div>
+      <div class="row now"><span>Now</span><div>“Develop the strongest plausible version of an idea without assuming it is new, correct or worth pursuing. Neither encouragement nor finding faults is the goal.”</div></div>
+      <p class="why">We added the old wording because earlier models dismissed ambitious ideas, filed the hard parts under “engineering” or moved them to future work. With stronger models we worried about the opposite risk: the model could become an advocate for your proposal. Complexity is not a contribution, and opportunity cost is a fair reason to stop. We kept the protection for ambitious ideas and now hold praise and criticism to the same standard.</p>
+    </section>
+
+    <section class="change" aria-labelledby="c4">
+      <h3 id="c4">Mechanisms from other fields</h3>
+      <div class="row was"><span>Before</span><div>Candidates from “3–4 genuinely distinct fields”, each a “named, verifiable algorithm, theorem, or system mechanism”, followed by a “10-minute falsification test” and a “30–120 line” script.</div></div>
+      <div class="row now"><span>Now</span><div>Three labeled kinds: established methods, checked against a primary source; new combinations or derivations, marked as the model’s own; and conjectures. “A new mechanism need not have a name or a published precedent. Explain why it might work and what could disprove it. Do not invent a citation or call an analogy evidence.”</div></div>
+      <p class="why">The old rule kept the model away from empty analogies, which was good. It also kept it away from any mechanism that nobody had named yet. We want to rule out fabricated knowledge, not new knowledge. The test now fits the question: a derivation, a counterexample, existing data, a simulation, a prototype or a real experiment.</p>
+    </section>
+
+    <section class="change" aria-labelledby="c5">
+      <h3 id="c5">What counts as a finding</h3>
+      <div class="row was"><span>Before</span><div>“A good research statement is as strong as its evidence allows and tells the reader something that changes a decision.”</div></div>
+      <div class="row now"><span>Now</span><div>“A finding can explain a mechanism, expose an assumption or limitation, or reveal an unexplained phenomenon without having immediate practical value.”</div></div>
+      <p class="why">The old standard reflected an engineering-management view of research. An unexplained effect can matter more than the problem at hand, and we did not want the model to filter it out.</p>
+    </section>
+
+    <section class="change" aria-labelledby="c6">
+      <h3 id="c6">When to ask you</h3>
+      <div class="row was"><span>Before</span><div>“…ask only when a required action lacks authorization.”</div></div>
+      <div class="row now"><span>Now</span><div>“Ask for permission before an action outside them, not for routine work already authorized. This does not limit scientific discussion.”</div></div>
+      <p class="why">The old wording reduced the PI to an approver. Asking permission and discussing the science are different things, and only the first should be kept to a minimum.</p>
+    </section>
+
+    <section class="change" aria-labelledby="c7">
+      <h3 id="c7">Reviewing a paper</h3>
+      <div class="row was"><span>Before</span><div>Two to three strengths and two to three areas for improvement for every dimension, then three to five major strengths and three to five critical weaknesses.</div></div>
+      <div class="row now"><span>Now</span><div>“Do not manufacture balance, impose a quota or split one issue into several findings. A single decisive flaw may outweigh many strengths; sound work may have no major weakness.”</div></div>
+      <p class="why">Quotas invite filler. A good reviewer can say that a paper has one problem and that it sinks the main claim, or that it has no serious problem at all.</p>
+    </section>
+
+    <section class="change" aria-labelledby="c8">
+      <h3 id="c8">Past failures</h3>
+      <div class="row was"><span>Before</span><div>No such rule in the memory guidance.</div></div>
+      <div class="row now"><span>Now</span><div>“A failed attempt may reflect the earlier model, method, tools, data or resources, not evidence against the hypothesis. Reconsider it when a different approach or capability matters.”</div></div>
+      <p class="why">Project memory saves you from repeating work. It can also tell a stronger model that a route is closed when only a weaker model failed there. Without this sentence, memory could turn yesterday’s limits into tomorrow’s.</p>
+    </section>
+
+    <p>Teams changed in the same direction. A team member used to read “A clear task needs execution, not invented exploration.” It now reads: “Execute well-defined tasks directly. Investigate unexpected evidence and alternatives that materially affect the objective within the grant. Do not expand routine work merely to create activity.”</p>
+
+    <h2 id="fixed">5. What does not bend</h2>
+    <p>More freedom over method does not mean looser standards. In this design, reliability does not come from scripting how the model thinks. It comes from the following.</p>
+    <p><strong>Evidence stays traceable.</strong> The Paper Wiki keeps the original passage next to each summary. A wiki summary, a memory or another agent’s conclusion is background to check, not proof. A matching citation identifier does not show that a source supports a claim; the model needs the passage that says so. A claim that “no prior work does X” must say what was searched. Values someone reported are kept apart from values that were measured.</p>
+    <p><strong>Self-checks are not presented as independent checks.</strong> Our independent reviewer works from a fixed packet of material, cannot browse, and may report that it found nothing; it is told not to invent findings to fill severity levels. We distinguish five kinds of checking: the same model reviewing its own work, a fresh session reviewing supplied material, direct inspection of the original source, an independent recalculation, and a new reproduction. As one instruction puts it, “Fresh context alone is neither blinding nor independent reproduction.” When the model audits results, it checks the inputs, exclusions, grouping and units of any number a conclusion rests on, and recomputes it from raw data where it can. A fresh reader of the author’s summary can still miss the author’s wrong denominator.</p>
+    <p><strong>Limitations travel with conclusions.</strong> When a team finishes, its handoff goes to PIAgent or to the next team. During the review we tested a made-up handoff whose conclusion opened with a performance gain and ended by noting that the test set had also been used for tuning. At 118 characters, the limitation reached the next agent. At 1,763 characters, the gain arrived and the limitation was cut off. The full file still contained it, but the next model would have had to think to open it. Handoffs now share their space among the conclusion, scope, limitations, selected results and open questions, so a long list of files cannot push out an objection, and a shortened excerpt says that it is shortened and where the rest is. When Research Pilot summarizes a long conversation to save space, it is told to follow the same rule: contrary evidence stays with the claim it qualifies, competing explanations and disagreements stay open, and suggestions do not turn into settled facts. (Some model providers first try their own built-in summarization, which follows the provider’s instructions rather than ours.) A stronger model cannot recover information the app never gave it.</p>
+    <p><strong>Your words stay yours.</strong> When PIAgent drafts a brief for a team, it separates “User’s words (verbatim)” from “PIAgent suggests (not user instructions)”, and nothing runs until you click Start team. When PIAgent drafts a new paper from your code and results, it stops at four checkpoints where you decide: what the results show, how a reviewer will see the work, how to close the important gaps and which venue to target, and a blueprint you sign with the thesis, claims, section roles and figures. You can merge or skip checkpoints. Only after them does it write prose, and the result is a first draft for you to revise. We will not turn Research Pilot into a system that writes a whole paper from a few sentences. A paper should carry its author’s ideas.</p>
+    <p><strong>Permissions are code.</strong> A prompt describes a boundary; the app enforces it. We should be clear about the scope: these checks are designed to catch mistakes in good-faith use. They are not built to contain a model that is trying to get around them.</p>
+    <p><strong>Some patterns stay fixed.</strong> We kept these:</p>
+    <ul>
+      <li>read the original source, not a second-hand summary;</li>
+      <li>when repairing a method, keep the property that made it useful (for example, predicting performance without running the workload);</li>
+      <li>separate an execution failure from a scientific failure;</li>
+      <li>recheck denominators and conditions in important calculations;</li>
+      <li>report self-checks and independent checks separately;</li>
+      <li>check the facts before explaining the results to a reader;</li>
+      <li>let the author decide a paper’s central idea;</li>
+      <li>pass on the user’s words and the model’s suggestions separately;</li>
+      <li>run a preflight check before a large experiment;</li>
+      <li>look at the rendered figure or document before delivering it.</li>
+    </ul>
+    <p>These protect the reliability of the work. None of them decides in advance what the model should find.</p>
+    <p><strong>An odd-looking rule can still be right.</strong> When an agent writes to you about the work, it is asked to use “approximately 60% ASD-STE100-inspired explanatory style”. ASD-STE100 is Simplified Technical English, a controlled language that began in aircraft maintenance manuals: short sentences, concrete terms, one main point per sentence. The number looks unscientific, and our first review suggested we might drop it. Then we checked why it was there. We had once produced two nine-page briefs from the same material, one in this style and one without it, and our PI found the first clearly easier to read. The instruction also says that 60% is a moderate preference, not a quota. We kept it. We judge an instruction by what it does, not by how it looks.</p>
+    <p><strong>New rules have to earn their place.</strong> We want each new piece of research guidance to answer four questions. What problem does it solve? Is it a requirement of research, or a weakness of today’s model? What ability might it limit? When should we revisit or delete it? Without these questions the instructions would slowly turn into a record of every past model’s defects.</p>
+    <p><strong>What we have verified so far.</strong> When we made the change, the full test suite passed, the copies generated for Claude Code and Codex matched their sources, and in 27 offline comparisons of model requests the cached beginning of each request stayed stable from turn to turn. This shows that the instructions reach each agent as intended. It does not show that the research got better. We have not yet run controlled comparisons on real research tasks.</p>
+
+    <h2 id="field-profiles">6. Field profiles</h2>
+    <p><strong>What they are.</strong> In a project workspace, a button with a flask icon sits in the top bar next to Quick open. It says Core until you change it. Core means no field profile, only Research Pilot’s general abilities. You can choose one of 18 fields: Business &amp; Management, Chemistry, Computer Science, Earth &amp; Environmental Sciences, Economics &amp; Finance, Education, Engineering, Humanities, Law, Life Sciences, Linguistics, Materials Science, Mathematics, Medicine &amp; Public Health, Physics &amp; Astronomy, Psychology &amp; Cognitive Science, Social Sciences, and Statistics &amp; Data Science.</p>
+    <p>A profile is a short list of reminders, at most 1,500 characters. Each reminder begins with “When…”, so it applies only to the kind of task it names. After you choose a field, PIAgent receives the whole profile as one message, under this header:</p>
+    <figure class="prompt">
+      <figcaption>The notice that carries a profile, verbatim</figcaption>
+      <blockquote><p>[Host notice] Workspace field: Chemistry. This replaces any earlier field profile in this conversation. Apply only what fits the current task: an unrelated request stays that request. User instructions and applicable project rules take priority. The profile grants no permissions and requires no lookups or installations.</p></blockquote>
+    </figure>
+    <p>PIAgent receives it again only when you change the field, when a new version of the app updates the profile, or after a long conversation is summarized to save space. The start page of a new conversation also shows three example tasks for your field. For now, only PIAgent’s chats receive profiles; Claude Code and Codex terminals and teams do not. Profiles ship with the app and cannot be edited. Conventions particular to your group belong in Knowledge.</p>
+    <p><strong>Why they exist.</strong> We drafted the profiles with language models and then revised them, so they tell a strong model nothing it does not already know. Their job is to keep important conditions in view at the moment they matter. A model can explain that a battery’s capacity depends on which mass you divide by. That does not mean it will notice, in a table drawn from thirty papers, that one capacity is per gram of active material and another per gram of the whole electrode.</p>
+    <p>Here is the kind of error we have in mind. Ask an assistant to tabulate drug solubilities reported in thirty papers. It can find every paper, read every table and cite every number correctly, and still list a salt and its parent compound as the same substance. The table looks perfect and every citation checks out, but the comparison is wrong. One sentence at the right moment can prevent this:</p>
+    <figure class="prompt">
+      <figcaption>From the Chemistry profile, verbatim</figcaption>
+      <blockquote><p>When matching compounds, check the form actually measured: parent or salt, solvate, stereoisomer or mixture. A standard InChIKey can group distinct tautomers even when the distinction matters.</p></blockquote>
+    </figure>
+    <p>Profiles also matter for first impressions. A PI trying a new tool may give it two or three chances. If the first answer contains a mistake that any graduate student in the field would catch, they will not come back, however good the tool might become after months of use. Knowledge makes Research Pilot better the longer you use it; field profiles make it worth starting. On the first day we want it to work like a well-trained new student who has just joined your lab. Over time, through Knowledge, it should become a collaborator who knows your group and how you think.</p>
+    <p><strong>What goes in.</strong> We judge a reminder against the full Research Pilot, not against a bare model: the model plus the general instructions, the tools, the skills and whatever Knowledge exists. That rules out a lot. Profiles do not list databases or software, do not describe search strategies and do not repeat what the app already does. A reminder has to pass six tests:</p>
+    <ol>
+      <li><strong>Easy to miss.</strong> Could a strong model know it and still not think of it?</li>
+      <li><strong>Consequential.</strong> Would missing it change a result, a judgment or a decision?</li>
+      <li><strong>Field-specific.</strong> Does the problem arise especially in this field?</li>
+      <li><strong>Adds something.</strong> Do the app’s tools, skills and general instructions not already cover it?</li>
+      <li><strong>Durable.</strong> Will it hold across projects, labs and software versions for years?</li>
+      <li><strong>Low interference.</strong> Will it leave unrelated tasks alone?</li>
+    </ol>
+    <p>There is no quota; a field may have a single reminder. When we revised the profiles against these tests, they went from 93 reminders to 73, and the average profile shrank from 1,421 to 738 characters. We also rewrote all 54 example tasks so that none gives away the catch. The assistant has to notice it.</p>
+    <p>The table shows, for several fields, one conclusion that the profile warns against drawing directly.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Field</th><th scope="col">Does not follow directly</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Statistics &amp; Data Science</th><td>One group’s effect is significant and the other’s is not, so the two effects differ.</td></tr>
+          <tr><th scope="row">Materials Science</th><td>Both capacities are in mAh/g, so they can be ranked.</td></tr>
+          <tr><th scope="row">Computer Science</th><td>A gain obtained with extra tuning or best-of-many selection belongs to the new method.</td></tr>
+          <tr><th scope="row">Economics &amp; Finance</th><td>The series you can download today is what decision makers saw at the time.</td></tr>
+          <tr><th scope="row">Law</th><td>Today’s consolidated text governed past events.</td></tr>
+          <tr><th scope="row">Humanities</th><td>The earliest searchable record is the first use.</td></tr>
+          <tr><th scope="row">Linguistics</th><td>A form missing from a corpus is unacceptable to speakers.</td></tr>
+          <tr><th scope="row">Medicine &amp; Public Health</th><td>A better composite endpoint means the most important outcome improved.</td></tr>
+          <tr><th scope="row">Physics &amp; Astronomy</th><td>The most significant peak in a scan has the same global significance.</td></tr>
+          <tr><th scope="row">Mathematics</th><td>A computation can never count as a proof.</td></tr>
+          <tr><th scope="row">Life Sciences</th><td>Many readings from one donor stand for many independent donors.</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-caption">Our editors’ reference, not a list of measured model errors.</p>
+    </div>
+    <p><strong>When guidance conflicts.</strong> Your current instructions come first, then the project rules you approved, then the profile’s reminders, then the general defaults. That order settles how to do the work. Nothing in it relaxes truthfulness or permissions.</p>
+
+    <h2 id="not-skills">7. Why field profiles are not skills</h2>
+    <p>Skills are Research Pilot’s procedures for kinds of work: searching and citing literature, revising a paper, auditing results, drawing figures, building slides. So why not ship a chemistry skill? We considered it. An early design, which allowed several fields at once, used one shared field-profiles skill that the model could open for details. Once a workspace could choose only one field, a whole profile fit in one short message and the skill was no longer needed. Four reasons keep profiles out of skills.</p>
+    <p><strong>A skill is pulled; a profile is pushed.</strong> The model loads a skill when it recognizes that a task needs a procedure. Profiles target exactly the cases where it does not recognize the need: it knew the fact and did not think to check. A resource the model must remember to open cannot fix a failure to remember.</p>
+    <p><strong>Skills cost every user something.</strong> Every skill puts its description into the system prompt of every conversation, including those of users who never pick a field. Adding field skills would also change the beginning of every request at once, so cached prompts would have to be rebuilt everywhere. A profile reaches only conversations in workspaces that chose a field. If you stay on Core, profiles add nothing to your requests.</p>
+    <p><strong>We organize by ability, not by field.</strong> Chemists, economists and linguists all search for papers, read tables and draw figures. Separate workflows for each field would mean writing the same procedures 18 times and keeping them in step. Instead, each ability is written once, the field supplies background, and the task decides what happens. Choosing Chemistry does not turn a request to enlarge a legend font into a chemistry audit.</p>
+    <p><strong>A profile is small and stable.</strong> It is at most 1,500 characters, arrives as a single message, needs no tool call and rarely changes. We wrote only what should stay true for years.</p>
+    <p>A profile is not a work mode either. Choosing a field does not change the assistant’s role, model or permissions, and you can still ask about anything outside the field.</p>
+
+    <h2 id="fit">8. What to bring to Research Pilot</h2>
+    <p>This design suits some work far better than other work.</p>
+    <h3>Good fits</h3>
+    <ul>
+      <li><strong>Literature work where the evidence matters:</strong> finding and comparing papers, tracing a claim to the passage that supports it, testing whether “nobody has done X” survives a search.</li>
+      <li><strong>Hard, open questions,</strong> where you want a collaborator that questions the framing, looks for hidden assumptions, borrows mechanisms from other fields and comes back with what it found and what puzzles it.</li>
+      <li><strong>Checking your own results:</strong> does the conclusion hold, are the key numbers right, and what was actually verified rather than only reread?</li>
+      <li><strong>Long-running projects,</strong> where decisions, conventions and past failures build up in Knowledge, and teams take on large jobs after you approve their brief.</li>
+      <li><strong>Your own writing:</strong> revising your paper, reviewing a draft, drafting a section from your outline, preparing a talk or a figure.</li>
+      <li><strong>The engineering around research:</strong> code, data analysis and experiments in your project.</li>
+    </ul>
+    <h3>Not what it is designed for</h3>
+    <ul>
+      <li><strong>A paper from a few sentences.</strong> Research Pilot can draft from your results through checkpoints you control. It will not write a whole paper on your behalf.</li>
+      <li><strong>An oracle.</strong> It will give you judgments and sometimes disagree with you. Weighing them is still your job.</li>
+      <li><strong>Unattended autonomy.</strong> It can work on its own within what you authorize, but it is built around a PI who stays involved. Teams wait for your approval.</li>
+      <li><strong>Settings where you must guard against the agent itself.</strong> Its permission checks catch mistakes in good-faith use; they are not built to contain a model that is trying to get around them.</li>
+      <li><strong>Identical, scripted behavior across models.</strong> Within fixed contracts we leave the choice of method to the model, so two models may approach the same task differently. If your work requires a fixed procedure, say so in your request or in a project rule. An explicit protocol is a contract, and the model keeps it.</li>
+    </ul>
+    <h3>Getting more out of it</h3>
+    <ul>
+      <li>State your objective, not only the method you have in mind. The model is told to keep the two apart.</li>
+      <li>When it asks you a focused question, answer with what you know, including what never made it into a paper.</li>
+      <li>Invite disagreement. It is allowed to disagree.</li>
+      <li>Choose a field if your workspace has one. Stay on Core for work that spans fields.</li>
+      <li>Let Knowledge grow, and approve project rules for conventions that should always apply.</li>
+      <li>Start a new conversation for a new hard problem, so earlier context does not anchor the answer.</li>
+    </ul>
+
+    <h2 id="unknowns">9. What we don’t know yet</h2>
+    <p>Our tests confirm that the instructions arrive. They do not measure research quality, and measuring it is hard. Suppose one model spends three days and concludes that the original question was not worth asking. Another runs ten experiments and writes a polished report. Which did better research? A task-completion rate could give exactly the wrong answer.</p>
+    <p>So we are separating two efforts. One is infrastructure: saving, replaying and comparing research sessions under different models and instructions, with the original evidence kept. The other is a research question in its own right: how to evaluate what AI contributes to open-ended science. We do not expect a single score soon. In the end we want to evaluate the PI, the model and Research Pilot together, not the model alone. If a session leads a PI to an important new idea, that is a success even if the PI is the one who has it.</p>
+    <p>Cost matters, and we report it, but it is not our first criterion. A behavior that costs twice as much and solves a problem nothing else solves may be exactly the one to keep.</p>
+    <p>We will revisit field profiles once they have seen real use: how they affect the first sessions in a new workspace, whether they reduce missed checks, whether they still help once Knowledge has built up, and whether they get in the way of ordinary tasks. We will report what we find here.</p>
+
+    <div class="post-end">
+      <p>If you try Research Pilot on a hard problem and it helps, or fails in an interesting way, please tell us on GitHub.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="../../#download">Download Research Pilot</a>
+        <a class="btn btn-ghost" href="https://github.com/daidong/DIR-Agent/issues">Open an issue</a>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand small"><img src="../../assets/icon.svg" alt="" width="22" height="22"><span>Research Pilot</span></div>
+    <nav aria-label="Footer">
+      <a href="../">Blog</a>
+      <a href="../../zh/blog/how-we-instruct-research-pilot/" lang="zh-Hans" hreflang="zh-Hans">中文版</a>
+      <a href="https://github.com/daidong/DIR-Agent">GitHub</a>
+      <a href="https://github.com/daidong/DIR-Agent/releases">Releases</a>
+      <a href="https://github.com/daidong/DIR-Agent/issues">Issues</a>
+    </nav>
+    <p class="muted">Developed at <a href="https://sites.google.com/udel.edu/dirlab">DIRLab</a>, <a href="https://www.udel.edu/">University of Delaware</a>.</p>
+    <p class="muted">Claude Code, Codex, ChatGPT, GitHub Copilot, Google Cloud and other names belong to their owners. Research Pilot is not affiliated with Anthropic, OpenAI, Google or GitHub.</p>
+  </div>
+</footer>
+<script>(function(){var n=document.querySelector(".nav");function s(){n.classList.toggle("scrolled",window.scrollY>8)}window.addEventListener("scroll",s,{passive:true});s()})();</script>
+</body>
+</html>

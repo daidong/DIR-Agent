@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>是研究合作者，不是神谕：我们如何给 Research Pilot 写指令 | Research Pilot 博客</title>
+<meta name="description" content="Research Pilot 里的模型收到了哪些指令，哪些事情交给模型自己判断，学科档案为什么不是 skill，以及这些设计对你选择用它做什么意味着什么。">
+<link rel="canonical" href="https://daidong.github.io/DIR-Agent/zh/blog/how-we-instruct-research-pilot/">
+<link rel="alternate" hreflang="en" href="https://daidong.github.io/DIR-Agent/blog/how-we-instruct-research-pilot/">
+<link rel="alternate" hreflang="zh-Hans" href="https://daidong.github.io/DIR-Agent/zh/blog/how-we-instruct-research-pilot/">
+<link rel="icon" type="image/svg+xml" href="../../../assets/icon.svg">
+<link rel="apple-touch-icon" href="../../../assets/icon.png">
+<meta name="theme-color" content="#f6f1e7">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Research Pilot">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="是研究合作者，不是神谕：我们如何给 Research Pilot 写指令">
+<meta property="og:description" content="Research Pilot 里的模型收到了哪些指令，哪些事情交给模型自己判断，学科档案为什么不是 skill。">
+<meta property="og:url" content="https://daidong.github.io/DIR-Agent/zh/blog/how-we-instruct-research-pilot/">
+<meta property="og:image" content="https://daidong.github.io/DIR-Agent/assets/img/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="是研究合作者，不是神谕：我们如何给 Research Pilot 写指令">
+<meta name="twitter:description" content="Research Pilot 里的模型收到了哪些指令，哪些事情交给模型自己判断，学科档案为什么不是 skill。">
+<meta name="twitter:image" content="https://daidong.github.io/DIR-Agent/assets/img/og.png?v=2">
+<link rel="preload" href="../../../assets/fonts/Inter-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"是研究合作者，不是神谕：我们如何给 Research Pilot 写指令","description":"Research Pilot 里的模型收到了哪些指令，哪些事情交给模型自己判断，学科档案为什么不是 skill，以及这些设计对你选择用它做什么意味着什么。","datePublished":"2026-12-17","inLanguage":"zh-Hans","url":"https://daidong.github.io/DIR-Agent/zh/blog/how-we-instruct-research-pilot/","mainEntityOfPage":"https://daidong.github.io/DIR-Agent/zh/blog/how-we-instruct-research-pilot/","image":"https://daidong.github.io/DIR-Agent/assets/img/og.png?v=2","author":{"@type":"ResearchOrganization","name":"Data Intelligence Research Lab (DIRLab)","url":"https://sites.google.com/udel.edu/dirlab","parentOrganization":{"@type":"CollegeOrUniversity","name":"University of Delaware","url":"https://www.udel.edu/"}},"publisher":{"@type":"ResearchOrganization","name":"Data Intelligence Research Lab (DIRLab)","url":"https://sites.google.com/udel.edu/dirlab"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../../" aria-label="Research Pilot 中文主页">
+      <img src="../../../assets/icon.svg" alt="" width="30" height="30">
+      <span>Research Pilot</span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="../../">中文主页</a>
+      <a class="keep-mobile" href="../" aria-current="page">博客</a>
+      <a class="keep-mobile" href="../../../blog/how-we-instruct-research-pilot/" lang="en" hreflang="en">English</a>
+      <a class="btn btn-primary btn-small hide-mobile" href="https://github.com/daidong/DIR-Agent/releases/latest">下载</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <header class="post-head wrap">
+    <p class="kicker"><a href="../">博客</a></p>
+    <h1>是研究合作者，不是神谕：我们如何给 Research Pilot 写指令</h1>
+    <p class="dek">Research Pilot 里的模型收到了哪些指令，哪些事情交给模型自己判断，学科档案为什么不是 skill，以及这些设计对你选择用它做什么意味着什么。</p>
+    <p class="post-meta"><time datetime="2026-12-17">2026 年 12 月 17 日</time> · Research Pilot 团队，特拉华大学 DIRLab · <a href="../../../blog/how-we-instruct-research-pilot/" lang="en" hreflang="en">English</a></p>
+  </header>
+
+  <div class="prose wrap">
+    <p>Research Pilot 里的每一个智能体（agent），都从我们写下的文字开始工作。系统提示（模型在读到你的第一条消息之前收到的指令）、它能加载的 skill、每个工具的说明、软件在对话中追加的通知，都会影响它怎样处理你的请求。模型每隔几个月就会进步一次，这些文字也需要定期审查。为纠正去年的模型而写的一条规则，可能会悄悄拖住今年的模型。</p>
+    <p>2026 年 12 月，我们审查了 Research Pilot 中所有写给模型读的文字，并重写了其中相当大的一部分。这篇文章说明我们告诉模型什么、哪些事情交给模型自己判断，以及为什么这样做。我们也希望它能帮你判断：哪些工作适合交给 Research Pilot，哪些不是它的设计目标。</p>
+    <p class="note">本文介绍的指令和学科档案已在开发版本中完成，将随 0.8.20 之后的下一个版本发布。</p>
+
+    <aside class="tldr" aria-labelledby="tldr-title">
+      <p class="tldr-title" id="tldr-title">简要版</p>
+      <ul>
+        <li>Research Pilot 是为 PI（课题负责人）和学生设计的研究合作者。我们追求的是 PI 和模型合作时的最大能力，而不是一个尽可能自主的模型。</li>
+        <li>我们向模型提供它自己无从得知的东西：项目的历史和决定、你批准的规则、你所在学科容易忽略的问题，以及对它可用工具的准确描述。</li>
+        <li>少数规则不能变通：不编造证据，遵守你的授权和实验协议，论文的思想属于作者。权限由软件代码执行，不靠指令约束。</li>
+        <li>研究方法是强默认，不是剧本。问题需要时，模型可以调整或替换方法；它也可以反对你、反对以前的模型，甚至反对我们。</li>
+        <li>学科档案为新工作区提供专业的起点：几条强模型其实知道、却可能在任务进行到一半时想不起来的检查。它既不是 skill，也不是工作模式。</li>
+        <li>我们已经确认，每个智能体都按预期收到了新的指令。但我们还没有通过对照实验证明这些指令让研究变得更好。怎样衡量这一点，本身就是一个开放问题。</li>
+      </ul>
+    </aside>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <p class="toc-title" id="toc-title">目录</p>
+      <ol>
+        <li><a href="#purpose">Research Pilot 是做什么的</a></li>
+        <li><a href="#architecture">指令怎样到达模型</a></li>
+        <li><a href="#kinds">四类指令</a></li>
+        <li><a href="#changes">我们改了什么</a></li>
+        <li><a href="#fixed">哪些不能变通</a></li>
+        <li><a href="#field-profiles">学科档案</a></li>
+        <li><a href="#not-skills">学科档案为什么不是 skill</a></li>
+        <li><a href="#fit">适合交给 Research Pilot 的工作</a></li>
+        <li><a href="#unknowns">我们还不知道的事</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="purpose">1. Research Pilot 是做什么的</h2>
+    <p>我们在 DIRLab 开发 Research Pilot，主要面向大学和研究机构里负责课题的 PI，帮助他们开展研究；学生也可以使用。审查一开始，我们就必须回答一个几乎影响每一条指令的问题：我们希望模型成为一个尽可能不需要 PI 的自主研究者，还是一个能让 PI 和模型都发挥最大作用的合作者？</p>
+    <p>我们选择了后者。这两个目标听起来相近，却会带来不同的指令、不同的功能和不同的评判标准。对自主智能体来说，每次向用户提问都是成本；对合作者来说，在合适的时候提出合适的问题，本身就是工作的一部分。</p>
+    <p>双方各有对方没有的东西。PI 有在一个领域多年积累的直觉，有从未发表的知识（比如十年前一次失败的实验），也知道哪些问题真正重要。模型阅读面广，工作迅速且不知疲倦，能把相距很远的领域联系起来，也能承担大量执行工作。双方都不是真理的权威，最终由证据决定。</p>
+    <p>这也改变了模型什么时候应该来找你。有一类交互我们希望减少：把模型自己能做的决定推给你，或者为你已经授权的常规工作请求许可。另一类交互我们希望增加。假设模型遇到了一个反常现象，最好的做法通常既不是自己埋头研究两天，也不是原封不动地交给你，而是先调查、形成自己的解释，再带着类似下面的内容来找你：</p>
+    <figure class="bubble">
+      <figcaption>我们希望看到的一条消息（示例）</figcaption>
+      <blockquote><p>我按原来的假设做了验证，但发现了一个无法解释的现象。我排除了两个可能的原因，现在有一个新的猜想。这可能说明我们一开始对问题的理解有偏差。你以前见过类似的情况吗？</p></blockquote>
+    </figure>
+    <p>这样一次交流，可能比模型独自再跑十几个实验更有价值。</p>
+    <p>下面这段是 Research Pilot 中每个研究合作者现在都会收到的原文：各种工作模式下的 PIAgent、Claude Code 和 Codex，以及研究团队的成员。</p>
+    <figure class="prompt">
+      <figcaption>指令原文</figcaption>
+      <blockquote lang="en">
+        <p>In research, work with the researcher to deepen understanding and solve problems neither of you could solve alone. Bring your own scientific judgment. Take a proposal seriously without assuming it is correct, new or worth pursuing. Challenge the researcher's assumptions, earlier model conclusions and your own when warranted; explain the evidence and what would change your mind. Neither agreement nor disagreement is a goal.</p>
+        <p>Keep the researcher's objective distinct from the proposed method. Notice anomalies, hidden assumptions and better questions. Investigate promising leads within the agreed scope; surface a possible change of direction rather than silently replacing the objective. When the researcher's experience, unpublished knowledge or judgment could materially change the investigation, bring the observation, your interpretation and a focused question. Do not ask for approval of routine work already authorized or force a discussion. Continue independent work within authorization; a choice about what to pursue does not decide what is true.</p>
+      </blockquote>
+      <p class="gloss">大意：在研究中，和研究者一起加深理解，解决双方单独都解决不了的问题。带上你自己的科学判断。认真对待一个提议，但不预设它正确、新颖或值得做。必要时质疑研究者的假设、以前模型的结论和你自己的结论，说明证据，以及什么会改变你的判断。同意或反对本身都不是目标。区分研究者的目标和所提出的方法；留意反常现象、隐含假设和更好的问题；在约定范围内追查有希望的线索；可能需要改变方向时提出来，而不是悄悄替换目标。当研究者的经验、未发表的知识或判断可能实质改变调查时，带着观察、你的解释和一个具体问题去找他。不要为已经授权的常规工作请求批准，也不要强行讨论。在授权范围内继续独立工作；选择追查什么，并不决定什么是真的。</p>
+    </figure>
+    <p>其中两处值得说明。</p>
+    <p><strong>“质疑研究者的假设、以前模型的结论和你自己的结论。”</strong>我们希望模型能够告诉你：你的方向没有你想的那么强，之前某个智能体的结论有错，或者你提出的问题背后还藏着一个更重要的问题。一个帮你实现已有想法的模型很有用；一个能发现你没注意到的问题的模型，是另一种层次的有用。</p>
+    <p><strong>“区分研究者的目标和所提出的方法。”</strong>这句话来自实际经历。在我们自己的一个项目里，目标是一种实用的测量方法。几轮对话之后，模型逐渐转向了一个它觉得更有意思、更偏理论的问题。那个问题本身合理，但不是我们要解决的问题，最后靠 PI 纠正才回到正轨。所以，模型可以提出新方向，也可以在约定范围内探索它，但不能悄悄用自己的目标替换你的目标。</p>
+
+    <h2 id="architecture">2. 指令怎样到达模型</h2>
+    <p>Research Pilot 运行几类智能体：聊天里的 PIAgent，终端标签页里的 Claude Code 和 Codex，承担较大任务的团队，以及审稿人这类临时助手。它们共用同一个研究数据库，里面是你的论文、Paper Wiki 和项目的 Knowledge。智能体只能通过工具读写它。所以一次对话里记录下的决定，可以帮助另一次对话，即使那次对话由另一个智能体执行。</p>
+
+    <figure class="arch breakout" aria-labelledby="arch-cap">
+      <div class="arch-grid">
+        <section class="arch-col" aria-label="稳定的指令">
+          <p class="arch-title">1 · 稳定的指令</p>
+          <p class="arch-note">系统提示，整个对话期间不变</p>
+          <ul>
+            <li><b>基本约定</b><span>所有工作模式、团队成员和指定的审稿助手</span></li>
+            <li><b>研究合作</b><span>所有研究合作者</span></li>
+            <li><b>工作模式</b><span>默认 Collaborator；另有 Builder、Big Thinker、Ideator、Teacher、Policy &amp; Records</span></li>
+            <li><b>Skill 目录</b><span>20 个 skill，每个一段简短说明</span></li>
+            <li><b>工具说明</b><span>每个工具能做什么，以及它的局限</span></li>
+          </ul>
+        </section>
+        <section class="arch-col msg" aria-label="会变化的上下文">
+          <p class="arch-title">2 · 会变化的上下文</p>
+          <p class="arch-note">以消息形式追加到对话中</p>
+          <ul>
+            <li><b>你的请求</b><span>你自己的原话</span></li>
+            <li><b>学科档案</b><span>在你选择或更换学科时发送</span></li>
+            <li><b>项目规则</b><span>只包括你批准的规则</span></li>
+            <li><b>知识目录</b><span>可能相关的记录，标注为数据</span></li>
+            <li><b>团队状态、工具结果</b><span>需要权衡的报告，不是新指令</span></li>
+          </ul>
+        </section>
+        <section class="arch-col dem" aria-label="按需加载">
+          <p class="arch-title">3 · 按需加载</p>
+          <p class="arch-note">模型通过工具读取</p>
+          <ul>
+            <li><b>Skill 正文</b><span>某一类任务的方法和参考材料</span></li>
+            <li><b>Knowledge</b><span>记忆、笔记和过去的决定</span></li>
+            <li><b>论文</b><span>Paper Wiki 原文段落和全文</span></li>
+            <li><b>你的文件</b><span>工作区里的代码、数据和草稿</span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="arch-bar arch-enforce"><b>由软件执行，而不是靠提示：</b>危险命令前的批准、Start team 按钮、只读的审稿助手、权限检查。</div>
+      <div class="arch-bar arch-store"><b>同一个研究数据库</b>由 PIAgent、Claude Code、Codex 和团队共用：你的论文、Paper Wiki 和项目 Knowledge。</div>
+      <figcaption id="arch-cap">Research Pilot 的智能体收到什么，以及来自哪里。</figcaption>
+    </figure>
+
+    <p>智能体收到的内容分三层。</p>
+    <p><strong>稳定的指令。</strong>放在系统提示里，整个对话期间保持不变：</p>
+    <ul>
+      <li>基本约定，PIAgent、Claude Code、Codex、团队成员和我们指定的审稿助手都会收到；</li>
+      <li>上面引用的研究合作段落，所有研究合作者都会收到；</li>
+      <li>工作模式，默认是 Collaborator（协作），它决定助手怎样处理工作（另外五种是 Builder、Big Thinker、Ideator、Teacher 和 Policy &amp; Records）；</li>
+      <li>20 个 skill 的目录，每个只有一段简短说明；</li>
+      <li>每个工具的说明，在要紧的地方写明它的局限。</li>
+    </ul>
+    <p><strong>会变化的上下文。</strong>以消息的形式进入对话：你的请求、你选择的学科档案、你批准的项目规则、一份可能相关的知识记录目录、正在运行的团队的状态，以及工具调用的结果。软件会给它在这一层添加的内容打上标签：记忆、检索到的段落和其他智能体的报告都只是数据，可以为模型提供信息，但不能给它新的指令或新的权限。</p>
+    <p><strong>按需加载的材料。</strong>skill 的正文和参考文件、记忆和笔记、已保存的论文，以及 Paper Wiki 中的原文段落。任务需要时，模型通过工具读取。</p>
+    <p>把稳定的指令和变化的上下文分开，有一个现实的原因和一个更重要的原因。现实的原因是成本和速度：模型服务商可以复用请求中没有变化的开头部分（这叫提示缓存），所以我们让系统提示保持不变，把新的上下文追加在后面，而不是改写前面的内容。更重要的原因是清晰：模型始终能分清哪些是要它做的事，哪些只是告诉它的情况。</p>
+    <p>三层之下还有一样东西，它根本不是指令：软件自己执行的规则。危险命令前的批准、Start team 按钮、只读的审稿助手和权限检查，都写在代码里。我们告诉智能体：不要声称一条文字规则能够保证权限边界。提示可以描述边界，只有软件能守住边界。</p>
+    <p>每条共享指令我们只写一次，再编译成各个智能体需要的格式。Research Pilot 启动 Claude Code 和 Codex 时，它们收到的工作模式说明和 PIAgent 相同；如果某份生成的副本过时，测试就会失败。我们还维护一份清单，列出软件中所有写给模型读的文字。没有这份清单，像这样的审查很容易漏掉散落在代码各处的指令。</p>
+
+    <h2 id="kinds">3. 四类指令</h2>
+    <p>我们按指令的性质分类，而不是按它放在哪里分类，最后得到四类。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">类型</th><th scope="col">包括什么</th><th scope="col">例子</th><th scope="col">模型能否偏离</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">约定</th><td>你的授权、证据的真实性、约定的实验协议、作者的意图</td><td>不编造测量结果。不能在测试集上调参，再声称方法可以泛化。</td><td>不能。只有你可以修改约定。</td></tr>
+          <tr><th scope="row">知识</th><td>项目历史、学科知识、工具能做什么、已知的局限</td><td>“这个方法三月份失败过。”</td><td>可以，在新证据或新能力改变判断时。</td></tr>
+          <tr><th scope="row">方法</th><td>被证明有用的研究实践</td><td>用消融实验判断一个组件的贡献；声称新颖之前，先检查最接近的已有工作。</td><td>默认使用。问题给出更好的理由时，可以调整、组合或替换。</td></tr>
+          <tr><th scope="row">偏好</th><td>写作风格、默认的输出格式、交互方式</td><td>头脑风暴时默认给几个候选方向</td><td>根据任务和你的要求调整。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>我们发现的根本问题是：很多方法和偏好被写得像约定一样。“search 3–4 genuinely distinct fields”（搜索三到四个真正不同的领域）、“give at most three candidates”（最多给三个候选）这类要求，用的是和“不得编造测量结果”同样强的语气。</p>
+    <p>我们没有因此把每个方法都改成软弱的“你可以考虑……”。已经证明有效的方法仍然是默认做法，只有当问题本身给出更好的理由时，模型才偏离它。现在的基本约定里有这样一句话，专门表达这个区别：</p>
+    <figure class="prompt">
+      <figcaption>基本约定原文</figcaption>
+      <blockquote lang="en"><p>Use established methods by default where they fit; adapt, combine or replace them when another approach better serves the question. Preserve required checks, explicit protocols, result contracts and authorization boundaries.</p></blockquote>
+      <p class="gloss">大意：适用时默认采用成熟的方法；当另一种做法更能回答问题时，可以调整、组合或替换它们。必须保留要求的检查、明确的实验协议、结果格式约定和授权边界。</p>
+    </figure>
+    <p>这意味着，模型可以质疑 Research Pilot 自己提供的研究方法。这是有意的。我们的方法记录的是对我们和以前的模型有效的经验，不应该成为更强模型的上限。</p>
+    <p>同样的分类也告诉我们，随着模型进步，力气该花在哪里：</p>
+    <ul>
+      <li><strong>模型无从得知的事实</strong>，例如你的项目历史、你所在学科的惯例、工具的真实行为。我们加强这一类。</li>
+      <li><strong>让研究可信的要求</strong>：不编造结果、保留反证、区分自查和独立核查。我们保留这一类。</li>
+      <li><strong>有用的研究经验</strong>，例如检查最接近的已有工作、寻找其他解释。我们保留这一类，并允许模型按问题调整。</li>
+      <li><strong>规定怎样思考的剧本</strong>：固定的候选数量、固定的搜索范围、固定的分析步骤、固定的报告格式。我们最先重新审视这一类。</li>
+    </ul>
+
+    <h2 id="changes">4. 我们改了什么</h2>
+    <p>下面是八处改动，附上原来和现在的文字（保留模型实际读到的英文原文）。原来的文字并不愚蠢，大部分都是为了纠正以前模型的真实问题而写的。</p>
+
+    <section class="change" aria-labelledby="c1">
+      <h3 id="c1">开放问题</h3>
+      <div class="row was"><span>原来</span><div lang="en">“…raise the strongest material objection together with the cheapest check that would settle it.”</div></div>
+      <div class="row now"><span>现在</span><div lang="en">“For an open question, explore its strongest plausible interpretations and the objections that matter. Do not force a verdict or a single experiment. Prefer evidence likely to resolve important uncertainty or deepen understanding; among comparably informative options prefer the simpler, less costly one.”</div></div>
+      <p class="why">“下个月三个方案该投哪一个？”是一个决策问题，找一个便宜的决定性检验是对的。“为什么过去五年的方案都解决不了这个问题？”则不同。它可能根本没有便宜而决定性的实验，模型可能要先发展几种不完整的解释，才知道该测量什么。我们有好几处指令，把所有问题都推向前一种。现在信息价值优先；信息量相当时，仍然选择更简单、更便宜的做法。</p>
+    </section>
+
+    <section class="change" aria-labelledby="c2">
+      <h3 id="c2">头脑风暴</h3>
+      <div class="row was"><span>原来</span><div lang="en">“Give at most three candidates unless asked for more.”</div></div>
+      <div class="row now"><span>现在</span><div lang="en">“Explore as broadly as useful, without a candidate quota. Present meaningfully different possibilities at a depth the researcher can engage with.”</div></div>
+      <p class="why">限制你需要读多少内容，不应该变成限制模型探索多少。模型可以看十几个方向，最后只带三个值得讨论的来找你。</p>
+    </section>
+
+    <section class="change" aria-labelledby="c3">
+      <h3 id="c3">评价一个想法</h3>
+      <div class="row was"><span>原来</span><div lang="en">“…first find what is new and valuable in it…”</div></div>
+      <div class="row now"><span>现在</span><div lang="en">“Develop the strongest plausible version of an idea without assuming it is new, correct or worth pursuing. Neither encouragement nor finding faults is the goal.”</div></div>
+      <p class="why">我们当初加上原来的说法，是因为以前的模型容易否定有野心的想法，把困难部分归为“工程问题”，或者推到 future work。模型变强之后，我们开始担心相反的风险：模型可能成为你提案的辩护人。复杂性本身不是贡献，机会成本也可以是停止的正当理由。我们保留了对有野心想法的保护，同时让支持和批评接受同样的标准。</p>
+    </section>
+
+    <section class="change" aria-labelledby="c4">
+      <h3 id="c4">借鉴其他领域的机制</h3>
+      <div class="row was"><span>原来</span><div>从“3–4 genuinely distinct fields”中找候选，每个必须是“named, verifiable algorithm, theorem, or system mechanism”（有名字、可验证的算法、定理或系统机制），再做“10-minute falsification test”（10 分钟证伪测试），写一个“30–120 line”的脚本。</div></div>
+      <div class="row now"><span>现在</span><div>分三类并明确标注：已有方法（对照原始文献核实）、新的组合或推导（标明是模型自己的）、猜想。<span lang="en">“A new mechanism need not have a name or a published precedent. Explain why it might work and what could disprove it. Do not invent a citation or call an analogy evidence.”</span></div></div>
+      <p class="why">原来的规则让模型远离空洞的类比，这是好事；但它也让模型远离了所有还没人命名的机制。我们要禁止的是伪造已有知识，不是创造新知识。检验方式现在也按问题选择：推导、反例、已有数据、模拟、原型或真实实验。</p>
+    </section>
+
+    <section class="change" aria-labelledby="c5">
+      <h3 id="c5">什么算研究发现</h3>
+      <div class="row was"><span>原来</span><div lang="en">“A good research statement is as strong as its evidence allows and tells the reader something that changes a decision.”</div></div>
+      <div class="row now"><span>现在</span><div lang="en">“A finding can explain a mechanism, expose an assumption or limitation, or reveal an unexplained phenomenon without having immediate practical value.”</div></div>
+      <p class="why">原来的标准偏向工程管理的科研观：一个发现必须能改变某个决定。一个无法解释的现象，可能比眼前的问题更重要，我们不希望模型把它过滤掉。</p>
+    </section>
+
+    <section class="change" aria-labelledby="c6">
+      <h3 id="c6">什么时候问你</h3>
+      <div class="row was"><span>原来</span><div lang="en">“…ask only when a required action lacks authorization.”</div></div>
+      <div class="row now"><span>现在</span><div lang="en">“Ask for permission before an action outside them, not for routine work already authorized. This does not limit scientific discussion.”</div></div>
+      <p class="why">原来的说法把 PI 缩小成了审批人。请求许可和讨论科学问题是两回事，需要尽量减少的只是前者。</p>
+    </section>
+
+    <section class="change" aria-labelledby="c7">
+      <h3 id="c7">评审论文</h3>
+      <div class="row was"><span>原来</span><div>每个维度给 2–3 个优点和 2–3 个改进点，最后再给 3–5 个主要优点和 3–5 个关键缺点。</div></div>
+      <div class="row now"><span>现在</span><div lang="en">“Do not manufacture balance, impose a quota or split one issue into several findings. A single decisive flaw may outweigh many strengths; sound work may have no major weakness.”</div></div>
+      <p class="why">配额容易催生凑数的内容。好的审稿人可以说：这篇论文只有一个问题，但它足以推翻核心结论；也可以说：没有发现严重问题。</p>
+    </section>
+
+    <section class="change" aria-labelledby="c8">
+      <h3 id="c8">过去的失败</h3>
+      <div class="row was"><span>原来</span><div>记忆指导里没有这条。</div></div>
+      <div class="row now"><span>现在</span><div lang="en">“A failed attempt may reflect the earlier model, method, tools, data or resources, not evidence against the hypothesis. Reconsider it when a different approach or capability matters.”</div></div>
+      <p class="why">项目记忆让你不必重复做过的工作，但它也可能告诉一个更强的模型“这条路走不通”，而实际上只是一个较弱的模型没走通。没有这句话，记忆可能把昨天的局限变成明天的局限。</p>
+    </section>
+
+    <p>团队成员的指令也朝同一方向调整。原来是 <span lang="en">“A clear task needs execution, not invented exploration.”</span>（明确的任务需要执行，不需要编造探索。）现在是 <span lang="en">“Execute well-defined tasks directly. Investigate unexpected evidence and alternatives that materially affect the objective within the grant. Do not expand routine work merely to create activity.”</span>（明确的任务直接执行；在授权范围内调查会实质影响目标的意外证据和其他可能；不要为了显得忙碌而扩大常规工作。）</p>
+
+    <h2 id="fixed">5. 哪些不能变通</h2>
+    <p>方法上的自由，不等于标准的放松。在这个设计里，可靠性不来自规定模型怎样思考，而来自下面这些。</p>
+    <p><strong>证据可以追溯。</strong>Paper Wiki 在每段总结旁边保留原文段落。Wiki 的总结、一条记忆或另一个智能体的结论，都只是需要核实的背景，不是证据。引用编号对得上，不代表文献支持这个说法，模型需要找到原文中说明这一点的段落。声称“没有已有工作做过 X”，必须说明检索了什么。别人报告的数值和实际测得的数值分开记录。</p>
+    <p><strong>自查不冒充独立核查。</strong>我们的独立审稿助手只读取一份固定的材料，不能上网检索，也可以报告“没有发现问题”；我们明确告诉它，不要为了填满严重程度的等级而制造问题。我们区分五种检查：同一个模型检查自己的工作、新会话审阅提供的材料、直接查看原始来源、独立重新计算，以及重新复现。正如一条指令所说：<span lang="en">“Fresh context alone is neither blinding nor independent reproduction.”</span>（新的上下文本身既不等于盲审，也不等于独立复现。）模型核查研究结果时，会检查结论所依赖的每个数字的输入、排除条件、分组和单位，并在可行时从原始数据重新计算。只读作者汇总结果的新读者，仍然可能错过作者用错的分母。</p>
+    <p><strong>局限和结论一起传递。</strong>团队完成工作后，交接内容会传给 PIAgent 或下一个团队。审查时，我们用一份虚构的交接做了测试：结论开头报告性能提升，结尾说明测试集也被用来调参。结论长 118 个字符时，这条局限传到了下一个智能体；长 1,763 个字符时，性能提升传到了，局限却被截掉了。完整文件里仍然有它，但下一个模型得想到去打开文件才能看到。现在，交接内容在结论、范围、局限、选定结果和未解决的问题之间分配篇幅，冗长的文件列表不会挤掉反对意见；被缩短的摘录会注明已经缩短，以及完整内容在哪里。Research Pilot 为节省空间把长对话压缩成摘要时，也被要求遵循同样的规则：反证和它限定的结论放在一起，相互竞争的解释和未解决的分歧保持开放，建议不会变成已定的事实。（有些模型服务商会先使用自己内置的压缩方式，那时遵循的是服务商的指令，而不是我们的。）模型再强，也找不回软件从未提供给它的信息。</p>
+    <p><strong>你的话就是你的话。</strong>PIAgent 为团队起草任务简报时，会把 “User's words (verbatim)”（用户原话）和 “PIAgent suggests (not user instructions)”（PIAgent 的建议，不是用户指令）分开；你点击 Start team 之前，什么都不会运行。PIAgent 根据你的代码和结果起草一篇新论文时，会在四个检查点停下来，由你决定：结果到底说明了什么；审稿人会怎样看这项工作；怎样补上重要的缺口、投向哪个会议或期刊；以及一份由你确认的蓝图，包括论点、主张、各节的作用和图表。你可以合并或跳过检查点。过了这些检查点它才开始写正文，写出的是供你修改的初稿。我们不会把 Research Pilot 做成根据几句话就写出整篇论文的系统。论文应该体现作者自己的思想。</p>
+    <p><strong>权限写在代码里。</strong>提示描述边界，软件执行边界。需要说明适用范围：这些检查的设计目标是在善意使用中拦住失误，而不是防住一个蓄意绕过它们的模型。</p>
+    <p><strong>有些做法保持固定。</strong>我们保留了这些：</p>
+    <ul>
+      <li>读原始来源，而不是二手总结；</li>
+      <li>修复一个方法时，保留让它有用的那个性质（例如不运行工作负载就能预测性能）；</li>
+      <li>区分执行失败和科学上的失败；</li>
+      <li>在重要计算中重新核对分母和条件；</li>
+      <li>分别报告自查和独立核查；</li>
+      <li>先核实事实，再向读者解释结果；</li>
+      <li>论文的核心思想由作者决定；</li>
+      <li>用户原话和模型建议分开传递；</li>
+      <li>大规模实验之前先做预检；</li>
+      <li>交付之前查看渲染后的图表或文档。</li>
+    </ul>
+    <p>它们保护的是工作的可靠性，没有一条预先决定模型应该得出什么结果。</p>
+    <p><strong>看起来武断的规则也可能是对的。</strong>智能体向你汇报工作时，被要求采用 <span lang="en">“approximately 60% ASD-STE100-inspired explanatory style”</span>。ASD-STE100 是简化技术英语（Simplified Technical English），最早用于飞机维修手册：短句、具体的词、一句话一个要点。这个百分比看起来不科学，我们第一轮审查时也建议考虑去掉它。然后我们回头查了它为什么存在：我们曾用同一批材料做过两份九页的简报，一份采用这种风格，一份没有，我们的 PI 认为前者明显更好读。指令里也写明 60% 只是适度的偏好，不是配额。我们保留了它。判断一条指令看的是它起什么作用，而不是它看起来怎样。</p>
+    <p><strong>新规则必须说明自己存在的理由。</strong>我们希望每一条新的研究指导都能回答四个问题：它要解决什么问题？这是研究本身的要求，还是当前模型的弱点？它可能限制模型的什么能力？什么时候应该重新审视甚至删除它？不问这些问题，指令会慢慢变成历代模型缺陷的记录。</p>
+    <p><strong>目前验证到了哪一步。</strong>完成这次修改时，全部测试通过；为 Claude Code 和 Codex 生成的副本与源文件一致；在 27 组离线的模型请求对照中，每个请求被缓存的开头部分在各轮之间保持稳定。这些说明指令按预期到达了每个智能体，但不说明研究变得更好了。我们还没有在真实研究任务上做对照实验。</p>
+
+    <h2 id="field-profiles">6. 学科档案（Field profiles）</h2>
+    <p><strong>它是什么。</strong>在项目工作区的顶栏上，Quick open 旁边有一个带烧瓶图标的按钮，默认显示 Core。Core 表示不使用学科档案，只用 Research Pilot 的通用能力。你可以从 18 个学科中选一个：Business &amp; Management、Chemistry、Computer Science、Earth &amp; Environmental Sciences、Economics &amp; Finance、Education、Engineering、Humanities、Law、Life Sciences、Linguistics、Materials Science、Mathematics、Medicine &amp; Public Health、Physics &amp; Astronomy、Psychology &amp; Cognitive Science、Social Sciences、Statistics &amp; Data Science。</p>
+    <p>一份档案是一小段提醒，最多 1,500 个字符。每条提醒都以 “When…”（当……时）开头，只适用于它点明的那类任务。选择学科后，PIAgent 会以一条消息的形式收到完整的档案，开头是：</p>
+    <figure class="prompt">
+      <figcaption>传递档案的通知原文</figcaption>
+      <blockquote lang="en"><p>[Host notice] Workspace field: Chemistry. This replaces any earlier field profile in this conversation. Apply only what fits the current task: an unrelated request stays that request. User instructions and applicable project rules take priority. The profile grants no permissions and requires no lookups or installations.</p></blockquote>
+      <p class="gloss">大意：工作区学科为化学，替换本对话中之前的任何学科档案。只采用适合当前任务的内容，无关的请求仍按原请求处理。用户的指令和适用的项目规则优先。档案不授予任何权限，也不要求查询或安装任何东西。</p>
+    </figure>
+    <p>只有在你更换学科、新版本更新了档案，或者长对话被压缩成摘要之后，PIAgent 才会再次收到它。新对话的起始页也会显示这个学科的三个示例任务。目前只有 PIAgent 的对话会收到档案，Claude Code、Codex 终端和团队不会。档案随软件发布，不能修改；你们课题组特有的惯例，应该放在 Knowledge 里。</p>
+    <p><strong>为什么需要它。</strong>这些档案由语言模型起草，再经过修改，所以它们没有告诉强模型任何它原本不知道的东西。它的作用是在关键时刻，让重要的条件留在模型的视野里。模型能解释电池容量取决于除以哪部分质量，但这不代表它在整理三十篇论文的表格时，会注意到一篇按活性材料计算、另一篇按整个电极计算。</p>
+    <p>我们想防止的是这样一类错误：让助手把三十篇论文报告的药物溶解度整理成表。它能找到每一篇论文，读对每一张表，正确引用每一个数字，却仍然把一种盐和它的母体化合物当成同一种物质。表格看起来完美，每条引用都经得起核对，比较却是错的。在恰当的时候出现一句话，就可能避免这个错误：</p>
+    <figure class="prompt">
+      <figcaption>化学档案原文</figcaption>
+      <blockquote lang="en"><p>When matching compounds, check the form actually measured: parent or salt, solvate, stereoisomer or mixture. A standard InChIKey can group distinct tautomers even when the distinction matters.</p></blockquote>
+      <p class="gloss">大意：比对化合物时，检查实际测量的是哪种形态：母体还是盐、溶剂化物、立体异构体还是混合物。即使区分很重要，标准 InChIKey 也可能把不同的互变异构体归为一个。</p>
+    </figure>
+    <p>档案也关系到第一印象。PI 试用一个新工具时，可能只给它两三次机会。如果第一次回答就犯了本领域研究生都不该犯的错误，他们就不会再回来，不管这个工具用上几个月之后会变得多好。Knowledge 让 Research Pilot 越用越好，学科档案让人愿意开始用它。我们希望它在第一天就像一个受过良好训练、刚加入课题组的学生；随着 Knowledge 的积累，它逐渐成为熟悉你们课题组和你的思路的合作者。</p>
+    <p><strong>写什么进去。</strong>评判一条提醒时，我们的比较对象是完整的 Research Pilot，而不是一个什么都没有的模型：模型加上通用指令、工具、skill 和已有的 Knowledge。这样会排除很多内容。档案不列数据库和软件，不描述检索策略，也不重复软件已有的能力。一条提醒必须通过六个检验：</p>
+    <ol>
+      <li><strong>容易遗漏。</strong>强模型是否可能知道它，却想不到它？</li>
+      <li><strong>后果严重。</strong>遗漏它是否会改变结果、判断或决定？</li>
+      <li><strong>学科特有。</strong>这个问题是否在这个学科尤其常见？</li>
+      <li><strong>有增量。</strong>软件的工具、skill 和通用指令是否还没有覆盖它？</li>
+      <li><strong>长期有效。</strong>换一个课题、实验室或软件版本，几年后是否仍然成立？</li>
+      <li><strong>干扰小。</strong>遇到无关的任务时，它是否不会添乱？</li>
+    </ol>
+    <p>没有条数要求，一个学科只有一条提醒也可以。按这些检验修订后，提醒从 93 条减少到 73 条，每份档案的平均长度从 1,421 个字符降到 738 个字符。我们还重写了全部 54 个示例任务，没有一个把需要注意的问题直接写进题目，助手必须自己发现。</p>
+    <p>下表列出部分学科的档案提醒模型不要直接得出的一个结论。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">学科</th><th scope="col">不能直接得出的结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">统计与数据科学</th><td>一组显著、另一组不显著，所以两组效应不同。</td></tr>
+          <tr><th scope="row">材料科学</th><td>两个容量都是 mAh/g，所以可以直接排名。</td></tr>
+          <tr><th scope="row">计算机科学</th><td>额外调参和多次择优带来的提升，都属于新方法。</td></tr>
+          <tr><th scope="row">经济与金融</th><td>今天能下载的历史数据，就是当时决策者看到的数据。</td></tr>
+          <tr><th scope="row">法律</th><td>今天的合并文本，适用于过去发生的事件。</td></tr>
+          <tr><th scope="row">人文学科</th><td>最早能检索到的记录，就是第一次使用。</td></tr>
+          <tr><th scope="row">语言学</th><td>语料库里没有出现的形式，说话人就不接受。</td></tr>
+          <tr><th scope="row">医学与公共卫生</th><td>复合终点改善了，说明其中最重要的结局也改善了。</td></tr>
+          <tr><th scope="row">物理与天文</th><td>扫描中最显著的峰，具有同样的全局显著性。</td></tr>
+          <tr><th scope="row">数学</th><td>计算永远不能构成证明。</td></tr>
+          <tr><th scope="row">生命科学</th><td>同一个供体的许多次读数，代表许多个独立供体。</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-caption">这是我们编辑档案时的参考，不是测出来的模型错误率。</p>
+    </div>
+    <p><strong>指导冲突时怎么办。</strong>你当前的要求优先，其次是你批准的项目规则，然后是档案中的提醒，最后是通用的默认做法。这个顺序只决定怎样做事，不会放松真实性要求或权限。</p>
+
+    <h2 id="not-skills">7. 学科档案为什么不是 skill</h2>
+    <p>Skill 是 Research Pilot 处理各类工作的方法：检索和引用文献、修改论文、核查结果、画图、做幻灯片。那为什么不直接做一个“化学 skill”？我们考虑过。早期设计允许同时选多个学科，用一个所有学科共用的 field-profiles skill，让模型按需读取细节。改成每个工作区只选一个学科之后，一份完整的档案用一条短消息就能放下，这个 skill 也就没有必要了。档案不放进 skill，有四个原因。</p>
+    <p><strong>Skill 要模型主动去拿，档案直接送到模型面前。</strong>模型在意识到任务需要某种方法时才会加载 skill。而档案针对的恰恰是模型没有意识到需要的情况：它知道这个事实，只是没想到要检查。一个需要模型记得去打开的资源，解决不了“没想到”的问题。</p>
+    <p><strong>Skill 会给每个用户都增加负担。</strong>每个 skill 都会把自己的说明放进每一次对话的系统提示里，包括那些从不选学科的用户。加入学科 skill 还会让所有请求的开头同时改变，各处的提示缓存都要重建。档案只会进入选择了学科的工作区里的对话。如果你保持 Core，档案不会给你的请求增加任何内容。</p>
+    <p><strong>按能力组织，而不是按学科组织。</strong>化学家、经济学家和语言学家都要查论文、读表格、画图。如果每个学科各有一套工作流程，同样的步骤就要写 18 遍，还要保持同步。我们的做法是：每种能力只写一次，学科提供背景，任务决定行为。选择 Chemistry 不会把“把图例字体调大”变成一次化学核查。</p>
+    <p><strong>档案短小而稳定。</strong>最多 1,500 个字符，作为一条消息送达，不需要调用工具，也很少修改。我们只写那些几年之内都应该成立的内容。</p>
+    <p>学科档案也不是工作模式。选择学科不会改变助手的角色、模型或权限，你仍然可以问学科之外的任何问题。</p>
+
+    <h2 id="fit">8. 适合交给 Research Pilot 的工作</h2>
+    <p>这样的设计，对某些工作比对另一些工作合适得多。</p>
+    <h3>适合的工作</h3>
+    <ul>
+      <li><strong>证据很重要的文献工作：</strong>查找和比较论文，把一个说法追溯到支持它的原文段落，检验“没有人做过 X”能否经得起检索。</li>
+      <li><strong>困难的开放问题：</strong>你需要一个会质疑问题框架、寻找隐含假设、借鉴其他领域机制，并带着发现和疑问回来找你的合作者。</li>
+      <li><strong>检查你自己的结果：</strong>结论是否成立，关键数字是否正确，哪些是真正核实过的，哪些只是重读了一遍。</li>
+      <li><strong>长期项目：</strong>决定、惯例和过去的失败在 Knowledge 中积累；大的任务交给团队，由你批准简报后启动。</li>
+      <li><strong>你自己的写作：</strong>修改论文、评审草稿、按你的提纲起草某一节、准备报告或图表。</li>
+      <li><strong>研究周边的工程工作：</strong>项目里的代码、数据分析和实验。</li>
+    </ul>
+    <h3>不是它的设计目标</h3>
+    <ul>
+      <li><strong>用几句话换一篇论文。</strong>Research Pilot 可以通过你掌控的检查点，从你的结果起草论文，但不会替你写出整篇论文。</li>
+      <li><strong>神谕。</strong>它会给出判断，有时会反对你，但权衡这些判断仍然是你的工作。</li>
+      <li><strong>无人看管的完全自主。</strong>它可以在你授权的范围内独立工作，但它是围绕一位持续参与的 PI 设计的。团队启动需要你的批准。</li>
+      <li><strong>需要防范智能体本身的环境。</strong>它的权限检查用于拦住善意使用中的失误，而不是防住一个试图绕过检查的模型。</li>
+      <li><strong>在不同模型上完全一致、按剧本执行的行为。</strong>在固定的约定之内，我们把方法的选择交给模型，所以两个模型可能用不同的方式处理同一个任务。如果你的工作需要固定流程，请写进请求或项目规则。明确的实验协议属于约定，模型会遵守。</li>
+    </ul>
+    <h3>怎样用得更好</h3>
+    <ul>
+      <li>说清你的目标，而不只是你想到的方法。模型被要求把两者分开。</li>
+      <li>它向你提出具体问题时，告诉它你知道的东西，包括从未写进论文的那些。</li>
+      <li>欢迎它提出不同意见。它被允许这样做。</li>
+      <li>如果你的工作区属于某个学科，就选择它；跨学科的工作保持 Core。</li>
+      <li>让 Knowledge 积累起来，并把需要一直遵守的惯例批准为项目规则。</li>
+      <li>遇到一个新的难题，开一个新的对话，避免之前的上下文影响判断。</li>
+    </ul>
+
+    <h2 id="unknowns">9. 我们还不知道的事</h2>
+    <p>我们的测试证明指令送到了，但不衡量研究质量，而衡量研究质量很难。假设一个模型花了三天，得出结论：原来的问题不值得研究。另一个模型做了十个实验，写出一份漂亮的报告。哪一个研究做得更好？任务完成率可能给出完全相反的答案。</p>
+    <p>所以我们把两件事分开。一是基础设施：保存、回放和比较不同模型、不同指令下的研究过程，并保留原始证据。二是一个本身就值得研究的问题：怎样评价 AI 对开放性科研的贡献。我们不指望很快得到一个统一的分数。最终我们想评价的不只是模型，而是 PI、模型和 Research Pilot 作为一个整体的研究能力。如果一次对话让 PI 产生了一个重要的新想法，即使这个想法是 PI 自己提出的，也算成功。</p>
+    <p>成本很重要，我们也会报告它，但它不是第一标准。一种做法如果成本高一倍，却解决了别的做法解决不了的问题，可能正是最值得保留的。</p>
+    <p>学科档案经过一段时间的真实使用后，我们会重新评估：它怎样影响新工作区里最初的几次对话，是否减少了遗漏的检查，在 Knowledge 积累起来之后是否仍然有帮助，是否干扰了普通任务。结果会在这里报告。</p>
+
+    <div class="post-end">
+      <p>如果你用 Research Pilot 处理一个困难的问题，它帮上了忙，或者以一种有意思的方式失败了，欢迎在 GitHub 上告诉我们。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/daidong/DIR-Agent/releases/latest">下载 Research Pilot</a>
+        <a class="btn btn-ghost" href="https://github.com/daidong/DIR-Agent/issues">提交 issue</a>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand small"><img src="../../../assets/icon.svg" alt="" width="22" height="22"><span>Research Pilot</span></div>
+    <nav aria-label="页脚链接">
+      <a href="../">博客</a>
+      <a href="../../">中文主页</a>
+      <a href="../../../blog/how-we-instruct-research-pilot/" lang="en" hreflang="en">English</a>
+      <a href="https://github.com/daidong/DIR-Agent">GitHub</a>
+      <a href="https://github.com/daidong/DIR-Agent/issues">Issues</a>
+    </nav>
+    <p class="muted">由特拉华大学 <a href="https://sites.google.com/udel.edu/dirlab">DIRLab</a> 开发。</p>
+    <p class="muted">Claude Code、Codex、ChatGPT、GitHub Copilot、Google Cloud 等名称归其所有者所有。Research Pilot 与 Anthropic、OpenAI、Google 和 GitHub 均无隶属关系。</p>
+  </div>
+</footer>
+<script>(function(){var n=document.querySelector(".nav");function s(){n.classList.toggle("scrolled",window.scrollY>8)}window.addEventListener("scroll",s,{passive:true});s()})();</script>
+</body>
+</html>

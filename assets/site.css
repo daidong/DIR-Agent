@@ -187,6 +187,104 @@ section .center > p:not(.kicker) { font-size: 19px; color: var(--muted); margin-
 .footer .muted a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 .footer .muted + .muted { margin-top: -8px; }
 
+/* ---------- blog ---------- */
+.nav nav a[aria-current="page"] { color: var(--ink); }
+.blog-hero { padding: 64px 0 8px; }
+.blog-hero h1 { font-size: clamp(36px, 4vw, 52px); text-wrap: balance; }
+.blog-list { padding: 28px 0 104px; }
+.post-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; }
+.post-card { background: var(--raised); border: 1px solid var(--line); border-radius: 18px; padding: 28px 30px; }
+.post-card h2 { font-size: clamp(25px, 2.5vw, 31px); margin-top: 10px; text-wrap: balance; }
+.post-card h2 a { color: var(--ink); }
+.post-card > p:not(.post-meta) { color: var(--muted); font-size: 17px; margin-top: 12px; }
+.post-card .post-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600; font-size: 15.5px; }
+.post-meta { font-size: 14.5px; color: var(--muted); }
+.post-meta a { color: var(--teal); }
+
+.post-head { max-width: 760px; margin: 0 auto; padding: 60px 0 6px; }
+.post-head .kicker a { color: var(--teal); }
+.post-head h1 { font-size: clamp(34px, 4.2vw, 52px); line-height: 1.1; text-wrap: balance; }
+.post-head .dek { font-size: 20px; line-height: 1.55; color: var(--muted); margin-top: 20px; }
+.post-head .post-meta { margin-top: 22px; }
+
+.prose { max-width: 760px; margin: 0 auto; padding: 8px 0 72px; font-size: 18px; line-height: 1.72; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.1em; }
+.prose ul, .prose ol { padding-left: 1.35em; }
+.prose li { margin: 0.4em 0; }
+.prose li::marker { color: var(--teal); }
+.prose h2 { font-size: clamp(27px, 2.8vw, 34px); margin: 2.3em 0 0.7em; scroll-margin-top: 88px; text-wrap: balance; }
+.prose h3 { font-size: 21px; margin: 1.8em 0 0.55em; }
+.prose a { text-decoration: underline; text-decoration-color: rgba(20, 106, 96, .35); text-underline-offset: 3px; }
+.prose strong { font-weight: 650; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.6em 0; }
+.prose .note { background: var(--teal-soft); border: 1px solid rgba(20, 106, 96, .2); border-radius: 12px; padding: 13px 18px; font-size: 15.5px; line-height: 1.6; }
+.prose .small { font-size: 15.5px; color: var(--muted); }
+
+.tldr { background: var(--raised); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px 8px; margin: 30px 0 30px; box-shadow: 0 10px 30px -22px rgba(60, 45, 20, .35); }
+.tldr-title, .toc-title { font: 600 13px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin: 0 0 14px !important; }
+.tldr ul { padding-left: 1.2em; font-size: 16.5px; line-height: 1.6; }
+.toc { border-left: 2px solid var(--line-strong); padding: 2px 0 2px 20px; margin: 0 0 8px; }
+.toc ol { margin: 0; padding-left: 1.3em; font-size: 16px; line-height: 1.5; columns: 2 18em; column-gap: 32px; }
+.toc li { margin: 0.25em 0; break-inside: avoid; }
+.toc a { text-decoration: none; }
+
+.prompt { margin: 1.5em 0 1.6em; background: #fffdf7; border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 0 12px 12px 0; padding: 15px 20px 4px; }
+.prompt figcaption { font: 600 12px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.prompt blockquote { margin: 0; font: 400 16.5px/1.65 var(--serif); color: var(--ink); }
+.prompt blockquote p { margin: 0 0 0.85em; }
+.prompt .gloss { font: 400 15.5px/1.7 var(--sans); color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; margin: 0 0 12px; }
+
+.bubble { margin: 1.5em 0 1.6em; }
+.bubble figcaption { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+.bubble blockquote { margin: 0; background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 14px 18px; font-size: 17px; line-height: 1.6; }
+
+.table-wrap { overflow-x: auto; margin: 1.4em 0 1.8em; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: 15.5px; line-height: 1.5; }
+.table-wrap th, .table-wrap td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.table-wrap thead th { background: var(--paper-2); font-size: 14px; font-weight: 600; }
+.table-wrap tbody tr:last-child > * { border-bottom: 0; }
+.table-wrap tbody th { font-weight: 600; white-space: nowrap; }
+.table-wrap .tbl-caption { padding: 10px 14px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); background: var(--paper-2); }
+
+.change { border: 1px solid var(--line); border-radius: 14px; background: var(--raised); padding: 18px 22px 6px; margin: 0 0 16px; }
+.change h3 { margin: 0 0 12px; font-size: 20px; }
+.change .row { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; margin: 0 0 10px; font-size: 15.5px; line-height: 1.6; }
+.change .row > span { font: 700 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 6px 0; text-align: center; align-self: start; margin-top: 2px; }
+.change .was > span { background: var(--surface); color: var(--muted); }
+.change .now > span { background: var(--teal-soft); color: var(--teal); }
+.change .was > div { color: var(--muted); }
+.change .why { font-size: 16px; line-height: 1.65; margin: 12px 0 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+
+.breakout { width: min(1040px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
+.arch { margin-top: 1.6em; margin-bottom: 2em; }
+.arch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.arch-col { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 18px; border-top: 4px solid var(--teal); }
+.arch-col.msg { border-top-color: #a26b2c; }
+.arch-col.dem { border-top-color: #4a6584; }
+.arch-title { font: 650 16px/1.3 var(--sans); margin: 0 !important; }
+.arch-note { font-size: 13.5px !important; line-height: 1.4; color: var(--muted); margin: 4px 0 12px !important; }
+.arch-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.arch-col li { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; font-size: 14px; line-height: 1.42; }
+.arch-col li b { display: block; font-size: 14.5px; font-weight: 600; }
+.arch-col li span { color: var(--muted); }
+.arch-bar { margin-top: 12px; border-radius: 12px; padding: 12px 16px; font-size: 14.5px; line-height: 1.5; }
+.arch-bar b { font-weight: 650; margin-right: 6px; }
+.arch-enforce { background: #2a241e; color: #efe8dc; }
+.arch-store { background: var(--teal); color: #fff; }
+.arch figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); text-align: center; }
+
+.post-end { border-top: 1px solid var(--line); margin-top: 3em; padding-top: 2em; }
+.post-end .cta { margin-top: 18px; }
+
+/* Chinese posts: system CJK fonts read better with more leading. */
+:lang(zh) .prose { line-height: 1.85; }
+:lang(zh) .prose h2, :lang(zh) .post-head h1, :lang(zh) .blog-hero h1, :lang(zh) .post-card h2 { letter-spacing: 0; line-height: 1.3; }
+:lang(zh) .prompt blockquote[lang="en"] { font-size: 16px; }
+
+@media (max-width: 860px) {
+  .arch-grid { grid-template-columns: 1fr; }
+}
+
 /* responsive */
 @media (max-width: 1000px) {
   .hero-grid, .feature { grid-template-columns: 1fr; gap: 36px; }
@@ -210,4 +308,14 @@ section .center > p:not(.kicker) { font-size: 19px; color: var(--muted); margin-
   .origin-rule { height: 52px; }
   .origin p br { display: none; }
   .wrap { width: min(1180px, 100% - 32px); }
+  .nav nav a.keep-mobile:not(.btn):not(.gh) { display: inline-flex; }
+  .nav nav a.hide-mobile { display: none; }
+  .breakout { width: calc(100vw - 32px); }
+  .prose { font-size: 17px; }
+  .post-card { padding: 22px; }
+  .tldr { padding: 18px 18px 6px; }
+  .change { padding: 16px 16px 4px; }
+  .change .row { grid-template-columns: 1fr; gap: 6px; }
+  .change .row > span { justify-self: start; padding: 6px 10px; }
+  .table-wrap tbody th { white-space: normal; }
 }
