@@ -259,11 +259,6 @@ section .center > p:not(.kicker) { font-size: 19px; color: var(--muted); margin-
 .post-end { border-top: 1px solid var(--line); margin-top: 3em; padding-top: 2em; }
 .post-end .cta { margin-top: 18px; }
 
-/* Chinese posts: system CJK fonts read better with more leading. */
-:lang(zh) .prose { line-height: 1.85; }
-:lang(zh) .prose h2, :lang(zh) .post-head h1, :lang(zh) .blog-hero h1, :lang(zh) .post-card h2 { letter-spacing: 0; line-height: 1.3; }
-:lang(zh) .prompt blockquote[lang="en"] { font-size: 16px; }
-
 @media (max-width: 860px) {
   .arch-grid { grid-template-columns: 1fr; }
 }
@@ -291,8 +286,6 @@ section .center > p:not(.kicker) { font-size: 19px; color: var(--muted); margin-
   .origin-rule { height: 52px; }
   .origin p br { display: none; }
   .wrap { width: min(1180px, 100% - 32px); }
-  .nav nav a.keep-mobile:not(.btn):not(.gh) { display: inline-flex; }
-  .nav nav a.hide-mobile { display: none; }
   .breakout { width: calc(100vw - 32px); }
   .prose { font-size: 17px; }
   .post-card { padding: 22px; }

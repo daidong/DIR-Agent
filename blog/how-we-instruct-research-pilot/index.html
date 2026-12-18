@@ -6,8 +6,6 @@
 <title>Why we stopped scripting how Research Pilot thinks | Research Pilot Blog</title>
 <meta name="description" content="After months of real research use—and a few expensive mistakes—we rebuilt how Research Pilot instructs models, keeps evidence honest, and handles new fields.">
 <link rel="canonical" href="https://daidong.github.io/DIR-Agent/blog/how-we-instruct-research-pilot/">
-<link rel="alternate" hreflang="en" href="https://daidong.github.io/DIR-Agent/blog/how-we-instruct-research-pilot/">
-<link rel="alternate" hreflang="zh-Hans" href="https://daidong.github.io/DIR-Agent/zh/blog/how-we-instruct-research-pilot/">
 <link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
 <link rel="apple-touch-icon" href="../../assets/icon.png">
 <meta name="theme-color" content="#f6f1e7">
@@ -60,7 +58,7 @@
     <p class="kicker"><a href="../">Blog</a></p>
     <h1>Why we stopped scripting how Research Pilot thinks</h1>
     <p class="dek">Every time a research agent went wrong, our first instinct was to add a rule. Then we mapped every instruction in the app and saw what we had actually built.</p>
-    <p class="post-meta"><time datetime="2026-12-17">December 17, 2026</time> · The Research Pilot team, DIRLab, University of Delaware · <a href="../../zh/blog/how-we-instruct-research-pilot/" lang="zh-Hans" hreflang="zh-Hans">中文版</a></p>
+    <p class="post-meta"><time datetime="2026-12-17">December 17, 2026</time> · The Research Pilot team, DIRLab, University of Delaware</p>
   </header>
 
   <div class="prose wrap">
@@ -200,15 +198,6 @@
     </ul>
     <p>The arc we are aiming for is straightforward: on day one, Research Pilot should work like a well-trained graduate student who just joined your lab (field profiles); over months, through Knowledge, it should grow into a long-term collaborator who knows your group’s protocols, dead ends, and way of thinking.</p>
 
-    <h2 id="where-it-fits">Where this design fits—and what we still don’t know</h2>
-    <p>If you are deciding whether Research Pilot is worth bringing into your own work, this architecture draws a fairly clear line.</p>
-    <p>It is at its best on hard, open research problems where you want a partner that probes your framing, checks whether “nobody has done X” survives a real search, pulls in mechanisms from adjacent fields, and comes back with an anomaly and a focused question rather than a rubber stamp. It shines when evidence must stay traceable—literature comparisons linked to exact source passages, audits of your own results where pivotal denominators get recomputed from raw data, and long-running projects where conventions, papers, and past dead ends compound in Knowledge while larger jobs run in teams whose brief you approve first. It also handles your own writing (revising drafts, reviewing manuscripts, building figures and slides, drafting from your outline or through author checkpoints) and the engineering around research.</p>
-    <p>You will get noticeably more out of it if you state your real objective rather than only the method you have in mind, answer its focused questions with the unwritten context from your own experience, invite disagreement, pick a field profile when your workspace has a clear home (or stay on Core for cross-disciplinary work), and open a fresh chat for a genuinely new puzzle so old context doesn’t anchor the answer.</p>
-    <p>It is the wrong tool if you want a finished paper generated from three sentences, an oracle whose judgments you don’t intend to weigh, or a fully unattended agent that never checks in. It is not a hardened sandbox built to contain an adversarial model. And because we leave choice of method to the model within fixed contracts, two models may tackle the same open task differently; if your work needs an identical, rigid procedure every time, put that protocol in your prompt or approve it as a project rule—an explicit protocol is a Contract, and the model keeps it.</p>
-    <p>Finally, an honest account of what we have and haven’t proved. When we landed the December instruction overhaul, the full test suite passed (3,731 passed, 8 platform-specific skipped, 0 failed), every generated copy for Claude Code and Codex matched its source, and 27 offline comparisons of model requests confirmed that cached prefixes stay stable from turn to turn. That proves the plumbing works. It does <em>not</em> prove the research got better.</p>
-    <p>Measuring whether an AI system actually improves open-ended science is itself an open research problem. Suppose one model spends three days and discovers your original question isn’t worth asking, while another runs ten experiments and writes a sleek report. Which one did better research? A task-completion benchmark could score that completely backwards. Cost matters and we track it, yet an approach that costs twice as much and cracks a problem nothing else touches may be the exact behavior worth keeping.</p>
-    <p>So we are separating the infrastructure—saving, replaying, and comparing full sessions with raw evidence intact—from the harder question of evaluating the <strong>PI + model + Research Pilot</strong> unit as a whole, where a conversation that sparks a breakthrough in the PI’s own head counts as a win. Once field profiles have seen real mileage, we will evaluate how they behave on day-one workspaces, missed domain checks, mature Knowledge bases, and ordinary unrelated tasks, and report what we actually find.</p>
-
     <div class="post-end">
       <p>If you try Research Pilot on a genuinely hard problem—and it surprises you, helps you catch something, or fails in an interesting way—we would love to hear about it on GitHub.</p>
       <div class="cta">
@@ -225,7 +214,6 @@
     <div class="brand small"><img src="../../assets/icon.svg" alt="" width="22" height="22"><span>Research Pilot</span></div>
     <nav aria-label="Footer">
       <a href="../">Blog</a>
-      <a href="../../zh/blog/how-we-instruct-research-pilot/" lang="zh-Hans" hreflang="zh-Hans">中文版</a>
       <a href="https://github.com/daidong/DIR-Agent">GitHub</a>
       <a href="https://github.com/daidong/DIR-Agent/releases">Releases</a>
       <a href="https://github.com/daidong/DIR-Agent/issues">Issues</a>
