@@ -1,0 +1,112 @@
+<!-- Research Pilot blog schematic — brand palette override: paper #f6f1e7, card #fbf8f1, tint #efe8d9, hairline #ddd2bb, ink #1b1713, muted #5a5248, teal #146a60 (primary accent), warm amber #a26b2c (secondary accent). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 442" width="920" height="442" role="img" aria-label="Before our overhaul, truthfulness rules and arbitrary scripts like searching 3 to 4 fields were all written with the same rigid force. Now instructions sit on a four-tier spectrum: Contract (never bends), Knowledge (reopenable), Method (strong default), and Preference (flexible).">
+  <defs>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .ink { fill: #1b1713; }
+      .muted { fill: #5a5248; }
+      .teal { fill: #0f544c; }
+      .amber { fill: #85541d; }
+      .white { fill: #ffffff; }
+      .b { font-weight: 600; }
+      .t15 { font-size: 15px; }
+      .t13 { font-size: 13px; }
+      .t12 { font-size: 12.2px; }
+      .t11 { font-size: 11px; letter-spacing: 0.08em; }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#146a60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="1" y="1" width="918" height="440" rx="14" fill="#fbf8f1" stroke="#ddd2bb" stroke-width="1.5"/>
+
+  <!-- Top band: Before (everything jammed into one rigid bucket) -->
+  <rect x="24" y="22" width="872" height="114" rx="10" fill="#f6f1e7" stroke="#ddd2bb" stroke-width="1.2"/>
+  <text x="42" y="45" class="amber b t11">BEFORE — METHODS AND PREFERENCES WRITTEN LIKE CONTRACTS</text>
+
+  <rect x="42" y="57" width="836" height="44" rx="8" fill="#efe8d9" stroke="#a26b2c" stroke-width="1.5"/>
+  <!-- 5 equally rigid chips -->
+  <rect x="52" y="65" width="144" height="28" rx="6" fill="#fbf8f1" stroke="#a26b2c" stroke-width="1"/>
+  <text x="124" y="83" text-anchor="middle" class="ink t12">No invented data</text>
+
+  <rect x="206" y="65" width="128" height="28" rx="6" fill="#fbf8f1" stroke="#a26b2c" stroke-width="1"/>
+  <text x="270" y="83" text-anchor="middle" class="ink t12">Authorization</text>
+
+  <rect x="344" y="65" width="160" height="28" rx="6" fill="#fbf8f1" stroke="#a26b2c" stroke-width="1"/>
+  <text x="424" y="83" text-anchor="middle" class="amber b t12">“search 3–4 fields”</text>
+
+  <rect x="514" y="65" width="146" height="28" rx="6" fill="#fbf8f1" stroke="#a26b2c" stroke-width="1"/>
+  <text x="587" y="83" text-anchor="middle" class="amber b t12">“≤ 3 candidates”</text>
+
+  <rect x="670" y="65" width="198" height="28" rx="6" fill="#fbf8f1" stroke="#a26b2c" stroke-width="1"/>
+  <text x="769" y="83" text-anchor="middle" class="amber b t12">“10-min / 30–120 line test”</text>
+
+  <text x="42" y="122" class="muted t12">Old model patches carried the same imperative weight as truthfulness—gradually capping what stronger models can do.</text>
+
+  <!-- Transition arrow -->
+  <line x1="460" y1="142" x2="460" y2="168" stroke="#146a60" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <text x="476" y="160" class="teal b t12">Separated by how tightly each binds</text>
+
+  <!-- Spectrum header bar -->
+  <text x="24" y="193" class="ink b t11">NEVER BENDS</text>
+  <line x1="126" y1="189" x2="720" y2="189" stroke="#c8bca3" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-teal)"/>
+  <text x="896" y="193" text-anchor="end" class="teal b t11">ADAPTS TO THE TASK</text>
+
+  <!-- Card 1: Contract -->
+  <rect x="24" y="208" width="206" height="210" rx="10" fill="#fbf8f1" stroke="#1b1713" stroke-width="1.6"/>
+  <rect x="24" y="208" width="206" height="6" rx="3" fill="#1b1713"/>
+  <text x="40" y="238" class="ink b t15">Contract</text>
+  <rect x="164" y="222" width="52" height="22" rx="11" fill="#1b1713"/>
+  <text x="190" y="237" text-anchor="middle" class="white b t11">FIXED</text>
+  <text x="40" y="268" class="ink t12">• Authorization &amp; scope</text>
+  <text x="40" y="290" class="ink t12">• Truthful evidence</text>
+  <text x="40" y="312" class="ink t12">• Explicit protocols</text>
+  <text x="40" y="334" class="ink t12">• Author’s thesis</text>
+  <line x1="40" y1="356" x2="214" y2="356" stroke="#ddd2bb" stroke-width="1"/>
+  <text x="40" y="378" class="muted b t12">Only you can change</text>
+  <text x="40" y="396" class="muted b t12">a contract.</text>
+
+  <!-- Card 2: Knowledge -->
+  <rect x="246" y="208" width="206" height="210" rx="10" fill="#fbf8f1" stroke="#ddd2bb" stroke-width="1.4"/>
+  <rect x="246" y="208" width="206" height="6" rx="3" fill="#a26b2c"/>
+  <text x="262" y="238" class="ink b t15">Knowledge</text>
+  <rect x="366" y="222" width="72" height="22" rx="11" fill="#f3e7d5"/>
+  <text x="402" y="237" text-anchor="middle" class="amber b t11">REOPEN</text>
+  <text x="262" y="268" class="ink t12">• Project history</text>
+  <text x="262" y="290" class="ink t12">• Past failed attempts</text>
+  <text x="262" y="312" class="ink t12">• Field conventions</text>
+  <text x="262" y="334" class="ink t12">• Tool capabilities</text>
+  <line x1="262" y1="356" x2="436" y2="356" stroke="#ddd2bb" stroke-width="1"/>
+  <text x="262" y="378" class="muted t12">Re-judge when evidence</text>
+  <text x="262" y="396" class="muted t12">or models change.</text>
+
+  <!-- Card 3: Method -->
+  <rect x="468" y="208" width="206" height="210" rx="10" fill="#eef6f4" stroke="#146a60" stroke-width="1.6"/>
+  <rect x="468" y="208" width="206" height="6" rx="3" fill="#146a60"/>
+  <text x="484" y="238" class="ink b t15">Method</text>
+  <rect x="582" y="222" width="78" height="22" rx="11" fill="#146a60"/>
+  <text x="621" y="237" text-anchor="middle" class="white b t11">DEFAULT</text>
+  <text x="484" y="268" class="ink t12">• Ablation studies</text>
+  <text x="484" y="290" class="ink t12">• Closest prior work</text>
+  <text x="484" y="312" class="ink t12">• Cross-field search</text>
+  <text x="484" y="334" class="ink t12">• Audit checklists</text>
+  <line x1="484" y1="356" x2="658" y2="356" stroke="#bfd9d4" stroke-width="1"/>
+  <text x="484" y="378" class="teal b t12">Adapt or replace when</text>
+  <text x="484" y="396" class="teal b t12">the question warrants it.</text>
+
+  <!-- Card 4: Preference -->
+  <rect x="690" y="208" width="206" height="210" rx="10" fill="#fbf8f1" stroke="#ddd2bb" stroke-width="1.4"/>
+  <rect x="690" y="208" width="206" height="6" rx="3" fill="#8c8274"/>
+  <text x="706" y="238" class="ink b t15">Preference</text>
+  <rect x="808" y="222" width="74" height="22" rx="11" fill="#ede5d2"/>
+  <text x="845" y="237" text-anchor="middle" class="muted b t11">FLEXIBLE</text>
+  <text x="706" y="268" class="ink t12">• Explanatory style</text>
+  <text x="706" y="290" class="ink t12">• Output layout</text>
+  <text x="706" y="312" class="ink t12">• Candidate count</text>
+  <text x="706" y="334" class="ink t12">• Report ordering</text>
+  <line x1="706" y1="356" x2="880" y2="356" stroke="#ddd2bb" stroke-width="1"/>
+  <text x="706" y="378" class="muted t12">Adjust to the task</text>
+  <text x="706" y="396" class="muted t12">and the researcher.</text>
+</svg>
