@@ -1,0 +1,647 @@
+#!/usr/bin/env bash
+# PiPilot meeting server: install, start and manage the transcription server
+# that PiPilot's optional Meeting tab sends audio to. Runs on a Linux computer
+# with an NVIDIA GPU, Docker and the NVIDIA Container Toolkit.
+#
+#   ./pipilot-meeting-server install            # build, download the model, start
+#   ./pipilot-meeting-server help               # every command and option
+#
+# What it sets up, and nothing else:
+#   - one Docker image, built from this folder (Dockerfile);
+#   - one data folder (default ~/.local/share/pipilot-meeting-server): the
+#     pinned speech model, the token and this script's settings, private to you;
+#   - one container, pipilot-meeting-server, on its own Docker network, with
+#     its port published on the single address you choose (this computer,
+#     Tailscale, or a private network address; never a public address).
+# The container runs as you (never root), with a read-only file system, no
+# Linux capabilities, no need to fetch anything, and only the model (read-only)
+# and the token file mounted. Every request must carry the token.
+set -Eeuo pipefail
+umask 077
+export LC_ALL=C
+
+HERE=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)
+VERSION=$(cat "$HERE/VERSION" 2>/dev/null || echo dev)
+DATA=${PIPILOT_MEETING_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/pipilot-meeting-server}
+[[ "$DATA" = /* && "$DATA" != *,* ]] || { echo 'Use a dedicated absolute data path without commas.' >&2; exit 1; }
+DATA=$(realpath -m -- "$DATA")
+CONF="$DATA/server.env"
+TOKEN_FILE="$DATA/token"
+MARKER="$DATA/.pipilot-meeting-data"
+NAME=pipilot-meeting-server
+NETWORK=pipilot-meeting
+INNER_PORT=18765
+DEFAULT_PORT=18765
+UNIT="pipilot-meeting-server.service"
+
+die() { printf 'pipilot-meeting-server: %s\n' "$*" >&2; exit 1; }
+say() { printf '%s\n' "$*"; }
+step() { printf '\n== %s\n' "$*"; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+usage() {
+  cat <<EOF
+PiPilot meeting server $VERSION
+
+Usage: pipilot-meeting-server COMMAND [options]
+
+Commands
+  install       Check this computer, build the image, download the pinned speech
+                model, create a token and start the server. Safe to run again.
+  start         Start the server (or apply changed options). Options below.
+  stop          Stop the server. The model and token stay.
+  restart       Stop and start again.
+  status        Show whether the server runs, where, and whether it answers.
+  logs [-f]     Show the server's log (no audio or transcript text is logged).
+  show-token    Print the token to paste into PiPilot.
+  set-token     Replace the token: --token VALUE, --token-file FILE or --generate.
+                Restarts the server; update the token in PiPilot afterwards.
+  autostart on|off
+                Start the server after a reboot (a systemd user service).
+  uninstall [--purge]
+                Remove the container, network, image and autostart.
+                --purge also removes the installed model, settings and token.
+  help          This text.
+
+Options for install and start
+  --bind ADDRESS    Where the server listens. Default: this computer's Tailscale
+                    address if Tailscale is running, else 127.0.0.1 (this computer
+                    only). A private-network address (10.x, 172.16-31.x,
+                    192.168.x) also works but sends audio unencrypted over that
+                    network. Public addresses and 0.0.0.0 are refused.
+  --port PORT       Default $DEFAULT_PORT.
+  --token VALUE     Use this token (visible in process listings). Prefer
+                    --token-file. Default: keep the saved one or generate one.
+  --token-file FILE Read the token from FILE instead.
+  --gpu N           Which GPU to use (default 0; see nvidia-smi).
+  --cuda FLAVOUR    cu126 or cu130. Default: chosen from the NVIDIA driver.
+  --model-from DIR  install only: copy the model from DIR (an existing copy of
+                    the same revision) instead of downloading it.
+  --memory SIZE     Memory limit of the container (default 12g).
+  --wait-address S  start only: wait up to S seconds for the --bind address to
+                    appear (used by autostart after a reboot).
+
+Environment
+  PIPILOT_MEETING_DATA  Data folder (default ~/.local/share/pipilot-meeting-server).
+  HF_ENDPOINT, HTTPS_PROXY  Used while downloading the model, if set.
+
+Use the server only inside your own network, ideally over Tailscale. Do not
+expose it to the internet.
+EOF
+}
+
+# ---------------------------------------------------------------- settings
+
+declare -A CFG=()
+CONF_KEYS="BIND PORT GPU CUDA IMAGE MEMORY CPUS REVISION MIN_FREE_GIB GPU_MEMORY_GIB"
+
+read_conf() {
+  CFG=()
+  [ -f "$CONF" ] || return 0
+  [ -f "$MARKER" ] && [ ! -L "$CONF" ] || die "not a meeting server data directory: $DATA"
+  local line key val
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in ''|'#'*) continue ;; esac
+    key=${line%%=*}; val=${line#*=}
+    case " $CONF_KEYS " in *" $key "*) ;; *) continue ;; esac
+    [[ "$val" =~ ^[A-Za-z0-9._:/@+-]*$ ]] || die "unexpected value for $key in $CONF"
+    CFG[$key]=$val
+  done < "$CONF"
+}
+
+write_conf() {
+  local tmp="$CONF.tmp.$$" key
+  {
+    printf '# pipilot-meeting-server settings; change them with `install` or `start` options.\n'
+    for key in $CONF_KEYS; do [ -n "${CFG[$key]:-}" ] && printf '%s=%s\n' "$key" "${CFG[$key]}"; done
+  } > "$tmp"
+  mv -f "$tmp" "$CONF"
+}
+
+ensure_data() {
+  # Never claim a pre-existing home, repository, or shared model cache.
+  if [ ! -f "$MARKER" ]; then
+    mkdir -p -- "$DATA"
+    [ -z "$(ls -A -- "$DATA")" ] || die "choose an empty, dedicated data folder, not $DATA"
+    printf 'PiPilot meeting server data\n' > "$MARKER"
+  fi
+  chmod 700 "$DATA"
+  [ ! -L "$DATA/models" ] || die 'models cannot be a symbolic link'
+  mkdir -p "$DATA/models"
+  # Even the download step runs unprivileged and needs a writable mount.
+  if [ "$(id -u)" -eq 0 ]; then chown 65534:65534 "$DATA/models"; fi
+}
+
+# ------------------------------------------------------------ validation
+
+valid_ipv4() {
+  local ip=$1 o
+  [[ "$ip" =~ ^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})$ ]] || return 1
+  for o in "${BASH_REMATCH[@]:1}"; do [[ $o != 0?* && $o -le 255 ]] || return 1; done
+}
+
+# Prints loopback, tailscale or private; fails for anything else.
+bind_kind() {
+  local ip=$1 a b
+  valid_ipv4 "$ip" || return 1
+  IFS=. read -r a b _ _ <<<"$ip"
+  a=$((10#$a)); b=$((10#$b))
+  if [ "$a" -eq 127 ]; then echo loopback
+  elif [ "$a" -eq 100 ] && [ "$b" -ge 64 ] && [ "$b" -le 127 ]; then echo tailscale
+  elif [ "$a" -eq 10 ] || { [ "$a" -eq 172 ] && [ "$b" -ge 16 ] && [ "$b" -le 31 ]; } || { [ "$a" -eq 192 ] && [ "$b" -eq 168 ]; }; then echo private
+  else return 1
+  fi
+}
+
+check_bind() {
+  local ip=$1 kind
+  [ "$ip" = 0.0.0.0 ] && die "0.0.0.0 would listen on every network of this computer. Choose one address with --bind: 127.0.0.1, its Tailscale address, or a private-network address."
+  kind=$(bind_kind "$ip") || die "$ip is not an address the server may listen on. Use 127.0.0.1, a Tailscale address (100.64.0.0/10) or a private-network address (10.x, 172.16-31.x, 192.168.x); never a public address."
+  printf '%s' "$kind"
+}
+
+address_present() {
+  local ip=$1
+  case "$ip" in 127.*) return 0 ;; esac
+  if [ "$(bind_kind "$ip")" = tailscale ]; then
+    have tailscale && [ "$(tailscale ip -4 2>/dev/null)" = "$ip" ] || return 1
+  fi
+  have ip || return 0
+  ip -o -4 addr show 2>/dev/null | grep -F " $ip/" >/dev/null
+}
+
+check_token() {
+  local t=$1 distinct
+  [ "${#t}" -ge 32 ] && [ "${#t}" -le 512 ] || die "the token must be 32 to 512 characters long"
+  [[ "$t" =~ ^[!-~]+$ ]] || die "the token may contain only printable ASCII characters, without spaces"
+  distinct=$(printf '%s' "$t" | fold -w1 | sort -u | wc -l)
+  [ "$distinct" -ge 8 ] || die "the token is too repetitive; leave it out to generate a random one"
+}
+
+new_token() { od -An -N32 -tx1 /dev/urandom | tr -d ' \n'; }
+
+save_token() {
+  local t=$1
+  check_token "$t"
+  printf '%s\n' "$t" > "$TOKEN_FILE.tmp.$$"
+  chmod 600 "$TOKEN_FILE.tmp.$$"
+  mv -f "$TOKEN_FILE.tmp.$$" "$TOKEN_FILE"
+  if [ "$(id -u)" -eq 0 ]; then chown 65534:65534 "$TOKEN_FILE"; chmod 400 "$TOKEN_FILE"; fi
+}
+
+# The user the container runs as: you, or nobody when run as root.
+run_as() { if [ "$(id -u)" -eq 0 ]; then echo 65534:65534; else echo "$(id -u):$(id -g)"; fi; }
+
+# --------------------------------------------------------------- checks
+
+preflight() {
+  [ "$(uname -s)" = Linux ] || die "the meeting server runs on Linux (this is $(uname -s))."
+  case "$(uname -m)" in x86_64|aarch64) ;; *) die "unsupported CPU architecture $(uname -m); x86_64 and aarch64 are supported." ;; esac
+  have docker || die "Docker is required: https://docs.docker.com/engine/install/"
+  docker info >/dev/null 2>&1 || die "cannot reach the Docker daemon. Start it, or add yourself to the docker group (then log in again)."
+  have nvidia-smi || die "no NVIDIA driver found (nvidia-smi). The server needs an NVIDIA GPU."
+}
+
+driver_major() { nvidia-smi --query-gpu=driver_version --format=csv,noheader 2>/dev/null | head -n1 | cut -d. -f1 | tr -dc 0-9; }
+
+pick_cuda() {
+  local major
+  major=$(driver_major)
+  [ -n "$major" ] || die "could not read the NVIDIA driver version from nvidia-smi."
+  if [ "$major" -ge 580 ]; then echo cu130
+  elif [ "$major" -ge 525 ]; then echo cu126
+  else die "NVIDIA driver $major is too old; version 525 or later is needed (580 or later for Blackwell GPUs)."
+  fi
+}
+
+free_gib() { df -Pk "$1" 2>/dev/null | awk 'NR==2 {printf "%d", $4/1048576}'; }
+
+check_space() {
+  local root free
+  free=$(free_gib "$DATA")
+  [ -z "$free" ] || [ "$free" -ge 6 ] || die "only ${free} GiB free for the model in $DATA; about 5 GiB is needed."
+  root=$(docker info --format '{{.DockerRootDir}}' 2>/dev/null || true)
+  if [ -n "$root" ] && [ -d "$root" ]; then
+    free=$(free_gib "$root")
+    [ -z "$free" ] || [ "$free" -ge 15 ] || die "only ${free} GiB free for Docker images in $root; about 12 GiB is needed."
+  fi
+}
+
+# ---------------------------------------------------------------- docker
+
+build_image() {
+  local image=$1 cuda=$2
+  step "Building the image $image (PyTorch for $cuda); the first build downloads a few GB"
+  docker build --build-arg "TORCH_CUDA=$cuda" --build-arg "MEETING_SERVER_VERSION=$VERSION" \
+    --label org.pipilot.meeting-server=1 -t "$image" "$HERE"
+}
+
+gpu_check() {
+  local image=$1 gpu=$2
+  step "Checking that containers can use GPU $gpu"
+  docker run --rm --gpus "device=$gpu" --user "$(run_as)" --cap-drop ALL --security-opt no-new-privileges \
+    --network none --entrypoint python "$image" -c \
+    'import sys, torch; ok = torch.cuda.is_available(); print("GPU:", torch.cuda.get_device_name(0) if ok else "none", "| CUDA", torch.version.cuda); sys.exit(0 if ok else 1)' \
+    || die "the container cannot use the GPU. Install the NVIDIA Container Toolkit and restart Docker: https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html"
+}
+
+fetch_model() {
+  local image=$1 from=${2:-}
+  local args=(--rm --user "$(run_as)" --cap-drop ALL --security-opt no-new-privileges --read-only
+    --tmpfs /tmp:rw,nosuid,nodev,size=512m --memory 6g --pids-limit 256
+    -e HF_HUB_OFFLINE=0 -e TRANSFORMERS_OFFLINE=0 -e HF_HUB_DISABLE_XET=1 -e HF_HOME=/tmp/hf
+    --mount "type=bind,src=$DATA/models,dst=/models")
+  local var
+  for var in HF_ENDPOINT HTTPS_PROXY HTTP_PROXY NO_PROXY https_proxy http_proxy no_proxy; do
+    [ -n "${!var:-}" ] && args+=(-e "$var")
+  done
+  if [ -n "$from" ]; then
+    [ -d "$from" ] || die "--model-from: $from is not a folder"
+    args+=(--network none --mount "type=bind,src=$(readlink -f "$from"),dst=/source,readonly")
+    step "Copying and checking the speech model from $from"
+    docker run "${args[@]}" --entrypoint python "$image" -m app.fetch_model --dest /models --from-dir /source
+  else
+    step "Downloading and checking the speech model (about 4 GB, once)"
+    docker run "${args[@]}" --entrypoint python "$image" -m app.fetch_model --dest /models
+  fi
+  return 0
+}
+
+# Do not reuse an unrelated bridge, or rely on a bridge as an egress firewall.
+check_network() {
+  local flags
+  flags=$(docker network inspect -f '{{index .Labels "org.pipilot.meeting-server.data"}}|{{.Driver}}|{{index .Options "com.docker.network.bridge.enable_ip_masquerade"}}|{{index .Options "com.docker.network.bridge.enable_icc"}}' "$NETWORK" 2>/dev/null) || return 1
+  [ "$flags" = "$DATA|bridge|false|false" ] || die "network $NETWORK belongs to another installation or has different settings"
+}
+
+ensure_network() {
+  check_network && return 0
+  docker network create --driver bridge \
+    --opt com.docker.network.bridge.enable_ip_masquerade=false \
+    --opt com.docker.network.bridge.enable_icc=false \
+    --label org.pipilot.meeting-server=1 --label "org.pipilot.meeting-server.data=$DATA" "$NETWORK" >/dev/null
+}
+
+# One meeting server per computer: never replace one installed from another data folder.
+check_owner() {
+  local owner
+  docker info >/dev/null 2>&1 || die 'cannot reach Docker; no installation was changed'
+  [ "$(container_state)" = absent ] && return 0
+  owner=$(docker container inspect -f '{{index .Config.Labels "org.pipilot.meeting-server.data"}}' "$NAME")
+  [ "$owner" = "$DATA" ] && return 0
+  [ -n "$owner" ] && die "this computer's meeting server was installed from $owner. Use that data folder (PIPILOT_MEETING_DATA), or remove it first: PIPILOT_MEETING_DATA=$owner $0 uninstall"
+  die "a container named $NAME already exists; check its owner before proceeding."
+}
+
+container_state() {
+  local s
+  s=$(docker container inspect -f '{{.State.Status}}' "$NAME" 2>/dev/null) || s=absent
+  printf '%s\n' "${s:-absent}"
+}
+
+# What the running container must match: settings, the image's content (a
+# rebuilt image keeps its tag) and the token.
+signature() {
+  { for key in $CONF_KEYS; do printf '%s=%s\n' "$key" "${CFG[$key]:-}"; done
+    docker image inspect -f '{{.Id}}' "${CFG[IMAGE]}" 2>/dev/null || echo no-image
+    sha256sum "$TOKEN_FILE" | cut -d' ' -f1; } | sha256sum | cut -c1-16
+}
+
+# Ask the server inside its container, with the token from its own mount.
+probe_inside() {
+  docker exec -i "$NAME" python - <<'PY' >/dev/null 2>&1
+import json, urllib.request
+token = open('/run/secrets/meeting_token').read().strip()
+req = urllib.request.Request('http://127.0.0.1:18765/v1/ready', headers={'Authorization': 'Bearer ' + token})
+assert json.load(urllib.request.urlopen(req, timeout=5))['protocol'] == 'pipilot-meeting-1'
+PY
+}
+
+# Ask through the published address, as PiPilot will (needs curl).
+probe_outside() {
+  have curl || return 2
+  printf 'Authorization: Bearer %s\n' "$(tr -d '\n' < "$TOKEN_FILE")" | \
+    curl -qfsS --noproxy '*' -m 5 -H @- "http://${CFG[BIND]}:${CFG[PORT]}/v1/ready" >/dev/null 2>&1
+}
+
+wait_ready() {
+  local i state restarts
+  step "Waiting for the server to load the model and pass its self-test"
+  for i in $(seq 1 300); do
+    state=$(container_state)
+    restarts=$(docker inspect -f '{{.RestartCount}}' "$NAME" 2>/dev/null || echo 0)
+    if [ "$state" != running ] || [ "${restarts:-0}" -gt 0 ]; then
+      docker logs --tail 40 "$NAME" >&2 2>&1 || true
+      # Do not leave a container that fails at start restarting forever.
+      docker update --restart no "$NAME" >/dev/null 2>&1 || true
+      docker stop -t 5 "$NAME" >/dev/null 2>&1 || true
+      die "the server stopped while starting (state: $state, restarts: ${restarts:-0}). The log is above."
+    fi
+    if probe_inside; then say "The server is ready."; return 0; fi
+    sleep 3
+  done
+  docker logs --tail 40 "$NAME" >&2 2>&1 || true
+  docker stop -t 5 "$NAME" >/dev/null || true
+  die "the server did not become ready in 15 minutes. The log is above."
+}
+
+run_container() {
+  local sig=$1 cpus
+  cpus=${CFG[CPUS]}
+  ensure_network
+  if [ "$(container_state)" != absent ]; then
+    check_owner
+    docker rm -f "$NAME" >/dev/null
+  fi
+  # Start only on request or via the optional unit, never implicitly on Docker restart.
+  docker run --pull never -d --name "$NAME" --restart no \
+    --label org.pipilot.meeting-server=1 --label "org.pipilot.meeting-server.config=$sig" \
+    --label "org.pipilot.meeting-server.data=$DATA" \
+    --network "$NETWORK" -p "${CFG[BIND]}:${CFG[PORT]}:$INNER_PORT" \
+    --gpus "device=${CFG[GPU]}" --user "$(run_as)" \
+    --cap-drop ALL --security-opt no-new-privileges --read-only \
+    --tmpfs /tmp:rw,noexec,nosuid,nodev,size=256m --shm-size 256m \
+    --pids-limit 256 --memory "${CFG[MEMORY]}" --memory-swap "${CFG[MEMORY]}" --cpus "$cpus" \
+    --ulimit core=0 --ipc private --log-opt max-size=10m --log-opt max-file=3 \
+    --mount "type=bind,src=$DATA/models/${CFG[REVISION]},dst=/model,readonly" \
+    --mount "type=bind,src=$TOKEN_FILE,dst=/run/secrets/meeting_token,readonly" \
+    "${CFG[IMAGE]}" --token-file /run/secrets/meeting_token --model-dir /model \
+    --smoke /model/pipilot-smoke.wav --min-free-gib "${CFG[MIN_FREE_GIB]}" \
+    --gpu-memory-gib "${CFG[GPU_MEMORY_GIB]}" >/dev/null
+}
+
+print_connection() {
+  local kind
+  kind=$(bind_kind "${CFG[BIND]}" || echo unknown)
+  say ""
+  say "PiPilot meeting server is running."
+  say "  Address: http://${CFG[BIND]}:${CFG[PORT]}"
+  # Redirected install output often goes to logs. Reveal only on explicit request.
+  say ""
+  say "In PiPilot: Settings > Meeting transcription > paste the address and the token > Test and save."
+  case "$kind" in
+    loopback) say "Only this computer can reach it. To use it from your laptop, install Tailscale on both and run: $0 start --bind <this computer's Tailscale address>" ;;
+    tailscale) say "Reachable from devices on your Tailscale network. Traffic between them is encrypted by Tailscale." ;;
+    private) say "Reachable from your private network. Audio and the token travel unencrypted on that network; Tailscale is safer." ;;
+  esac
+  say "Get the token in a private terminal: $0 show-token"
+}
+
+# --------------------------------------------------------------- options
+
+OPT_BIND="" OPT_PORT="" OPT_TOKEN="" OPT_TOKEN_FILE="" OPT_GPU="" OPT_CUDA="" OPT_MODEL_FROM="" OPT_MEMORY="" OPT_WAIT=0 OPT_GENERATE=0
+parse_opts() {
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --bind) OPT_BIND=${2:?--bind needs an address}; shift 2 ;;
+      --port) OPT_PORT=${2:?--port needs a number}; shift 2 ;;
+      --token) OPT_TOKEN=${2:?--token needs a value}; shift 2 ;;
+      --token-file) OPT_TOKEN_FILE=${2:?--token-file needs a file}; shift 2 ;;
+      --generate) OPT_GENERATE=1; shift ;;
+      --gpu) OPT_GPU=${2:?--gpu needs a number}; shift 2 ;;
+      --cuda) OPT_CUDA=${2:?--cuda needs cu126 or cu130}; shift 2 ;;
+      --model-from) OPT_MODEL_FROM=${2:?--model-from needs a folder}; shift 2 ;;
+      --memory) OPT_MEMORY=${2:?--memory needs a size such as 12g}; shift 2 ;;
+      --wait-address) OPT_WAIT=${2:?--wait-address needs seconds}; shift 2 ;;
+      -h|--help) usage; exit 0 ;;
+      *) die "unknown option $1 (see: $0 help)" ;;
+    esac
+  done
+  [ -z "$OPT_TOKEN" ] || [ -z "$OPT_TOKEN_FILE" ] || die "give --token or --token-file, not both"
+  [ -z "$OPT_TOKEN$OPT_TOKEN_FILE" ] || [ "$OPT_GENERATE" -eq 0 ] || die 'give only one token option'
+  if [ -n "$OPT_TOKEN_FILE" ]; then
+    [ -f "$OPT_TOKEN_FILE" ] && [ -r "$OPT_TOKEN_FILE" ] || die 'cannot read token file'
+    OPT_TOKEN=$(head -c 600 -- "$OPT_TOKEN_FILE")
+    check_token "$OPT_TOKEN"
+  elif [ -n "$OPT_TOKEN" ]; then check_token "$OPT_TOKEN"; fi
+  [ -z "$OPT_PORT" ] || { [[ "$OPT_PORT" =~ ^[0-9]+$ ]] && [ "$OPT_PORT" -ge 1024 ] && [ "$OPT_PORT" -le 65535 ]; } || die "--port must be a number from 1024 to 65535"
+  [ -z "$OPT_GPU" ] || [[ "$OPT_GPU" =~ ^[0-9]+$ ]] || die "--gpu must be a GPU number such as 0"
+  [ -z "$OPT_CUDA" ] || [[ "$OPT_CUDA" =~ ^cu1(26|30)$ ]] || die "--cuda must be cu126 or cu130"
+  [ -z "$OPT_MEMORY" ] || [[ "$OPT_MEMORY" =~ ^[0-9]+[mg]$ ]] || die "--memory must look like 12g"
+  [[ "$OPT_WAIT" =~ ^[0-9]+$ ]] || die "--wait-address must be a number of seconds"
+}
+
+# Options override the saved settings; the token is handled separately.
+apply_opts() {
+  local tailscale
+  [ -n "$OPT_PORT" ] && CFG[PORT]=$OPT_PORT
+  [ -n "$OPT_GPU" ] && CFG[GPU]=$OPT_GPU
+  [ -n "$OPT_MEMORY" ] && CFG[MEMORY]=$OPT_MEMORY
+  if [ -n "$OPT_BIND" ]; then CFG[BIND]=$OPT_BIND
+  elif [ -z "${CFG[BIND]:-}" ]; then
+    tailscale=$(have tailscale && tailscale ip -4 2>/dev/null | head -n1 || true)
+    if [ -n "$tailscale" ] && bind_kind "$tailscale" >/dev/null; then CFG[BIND]=$tailscale; else CFG[BIND]=127.0.0.1; fi
+  fi
+  : "${CFG[PORT]:=$DEFAULT_PORT}" "${CFG[GPU]:=0}" "${CFG[MEMORY]:=12g}" "${CFG[MIN_FREE_GIB]:=4}" "${CFG[GPU_MEMORY_GIB]:=8}"
+  local n; n=$(nproc 2>/dev/null || echo 4); [ "$n" -gt 4 ] && n=4
+  : "${CFG[CPUS]:=$n}"
+  check_bind "${CFG[BIND]}" >/dev/null
+}
+
+apply_token() {
+  if [ -n "$OPT_TOKEN" ]; then save_token "$OPT_TOKEN"
+  elif [ "$OPT_GENERATE" -eq 1 ] || [ ! -s "$TOKEN_FILE" ]; then save_token "$(new_token)"
+  fi
+}
+
+# --------------------------------------------------------------- commands
+
+cmd_install() {
+  parse_opts "$@"
+  preflight
+  check_owner
+  # Validate every option before creating anything.
+  read_conf
+  apply_opts
+  check_network || :
+  ensure_data
+  check_space
+  local cuda revision
+  cuda=${OPT_CUDA:-${CFG[CUDA]:-$(pick_cuda)}}
+  revision=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["revision"])' "$HERE/deploy/model-lock.json" 2>/dev/null \
+    || sed -n 's/.*"revision": *"\([0-9a-f]\{40\}\)".*/\1/p' "$HERE/deploy/model-lock.json" | head -n1)
+  [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || die "cannot read the model revision from deploy/model-lock.json"
+  CFG[CUDA]=$cuda CFG[REVISION]=$revision CFG[IMAGE]="pipilot-meeting-server:$VERSION-$cuda"
+  build_image "${CFG[IMAGE]}" "$cuda"
+  gpu_check "${CFG[IMAGE]}" "${CFG[GPU]}"
+  fetch_model "${CFG[IMAGE]}" "$OPT_MODEL_FROM"
+  apply_token
+  write_conf
+  start_server 0
+  print_connection
+}
+
+start_server() {
+  local wait=${1:-0} sig i
+  [ -f "$CONF" ] || die "not installed yet. Run: $0 install"
+  [ -s "$TOKEN_FILE" ] || die "no token. Run: $0 set-token --generate"
+  check_bind "${CFG[BIND]}" >/dev/null
+  [[ ${CFG[REVISION]} =~ ^[0-9a-f]{40}$ && ${CFG[IMAGE]} =~ ^pipilot-meeting-server:[a-zA-Z0-9_.-]+$ ]] || die 'unexpected model or image setting'
+  [ -f "$DATA/models/${CFG[REVISION]}/pipilot-model.json" ] || die "the model is missing or unverified. Run: $0 install"
+  if ! address_present "${CFG[BIND]}"; then
+    for i in $(seq 1 "$wait"); do address_present "${CFG[BIND]}" && break; sleep 1; done
+    address_present "${CFG[BIND]}" || die "${CFG[BIND]} is not an address of this computer (yet). Is Tailscale up? Choose another with --bind."
+  fi
+  for i in $(seq 1 "$wait"); do docker info >/dev/null 2>&1 && break; sleep 1; done
+  check_owner
+  sig=$(signature)
+  if [ "${FORCE_RESTART:-0}" = 0 ] && [ "$(container_state)" = running ] && [ "$(docker inspect -f '{{index .Config.Labels "org.pipilot.meeting-server.config"}}' "$NAME")" = "$sig" ]; then
+    probe_inside && { say "Already running at http://${CFG[BIND]}:${CFG[PORT]}"; return 0; }
+  fi
+  step "Starting the server on ${CFG[BIND]}:${CFG[PORT]}"
+  docker image inspect "${CFG[IMAGE]}" >/dev/null || die 'image missing; run install again'
+  run_container "$sig"
+  wait_ready
+  case $(probe_outside; echo $?) in
+    0) say "Answered at http://${CFG[BIND]}:${CFG[PORT]} with the token." ;;
+    1) say "Warning: the server is ready but did not answer at http://${CFG[BIND]}:${CFG[PORT]} from this computer. Check firewalls." ;;
+  esac
+}
+
+cmd_start() {
+  parse_opts "$@"
+  [ -z "$OPT_MODEL_FROM" ] && [ -z "$OPT_CUDA" ] || die "--model-from and --cuda belong to install"
+  [ -f "$CONF" ] || die "not installed yet. Run: $0 install"
+  read_conf
+  apply_opts
+  if [ "$OPT_WAIT" = 0 ]; then
+    check_owner
+    check_network || :
+    address_present "${CFG[BIND]}" || die 'bind address is not available on this computer'
+  fi
+  apply_token
+  write_conf
+  start_server "$OPT_WAIT"
+  [ -n "$OPT_TOKEN$OPT_TOKEN_FILE" ] && say "The token changed: update it in PiPilot (Settings > Meeting transcription)."
+  return 0
+}
+
+cmd_stop() {
+  check_owner
+  if [ "$(container_state)" = absent ]; then say "Not running."; return 0; fi
+  docker stop -t 15 "$NAME" >/dev/null && say "Stopped. Start again with: $0 start"
+}
+
+cmd_status() {
+  check_owner
+  read_conf
+  local state
+  state=$(container_state)
+  say "Version:  $VERSION"
+  say "Data:     $DATA"
+  [ -n "${CFG[BIND]:-}" ] && say "Address:  http://${CFG[BIND]}:${CFG[PORT]} ($(bind_kind "${CFG[BIND]}" || echo unknown))"
+  [ -n "${CFG[IMAGE]:-}" ] && say "Image:    ${CFG[IMAGE]} (GPU ${CFG[GPU]})"
+  say "Server:   $state"
+  if [ "$state" = running ]; then
+    if probe_inside; then say "Answers:  yes (with the token)"; else say "Answers:  not yet (loading, or see: $0 logs)"; fi
+  fi
+}
+
+cmd_logs() { check_owner; docker logs --tail 200 "$@" "$NAME"; }
+
+cmd_show_token() { [ -f "$MARKER" ] && [ -s "$TOKEN_FILE" ] || die "no token yet. Run: $0 install"; tr -d '\n' < "$TOKEN_FILE"; echo; }
+
+cmd_set_token() {
+  parse_opts "$@"
+  [ -n "$OPT_TOKEN$OPT_TOKEN_FILE" ] || [ "$OPT_GENERATE" -eq 1 ] || die "give --token VALUE, --token-file FILE or --generate"
+  [ -f "$CONF" ] || die "not installed yet. Run: $0 install"
+  check_owner
+  read_conf
+  check_network || :
+  apply_token
+  say "Token saved."
+  if [ "$(container_state)" = running ]; then start_server 0; fi
+  say "Update the token in PiPilot (Settings > Meeting transcription). Show it with: $0 show-token"
+}
+
+cmd_autostart() {
+  have systemctl || die "autostart needs systemd."
+  local dir="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user" self
+  self=$(readlink -f "${BASH_SOURCE[0]}")
+  if [ -e "$dir/$UNIT" ]; then
+    grep -Fxq "Environment=PIPILOT_MEETING_DATA=$DATA" "$dir/$UNIT" || die "not our unit: $dir/$UNIT"
+  elif [ "${1:-}" = off ]; then return 0; fi
+  case "${1:-}" in
+    on)
+      [ -f "$CONF" ] && [ -f "$MARKER" ] || die 'install the server first'
+      check_owner
+      [[ "$DATA$self" =~ ^[a-zA-Z0-9/_.+-]+$ ]] || die 'autostart requires simple paths without spaces or special characters'
+      mkdir -p "$dir"
+      cat > "$dir/$UNIT" <<EOF
+[Unit]
+Description=PiPilot meeting server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=PIPILOT_MEETING_DATA=$DATA
+ExecStart=$self start --wait-address 600
+ExecStop=$self stop
+TimeoutStartSec=1200
+
+[Install]
+WantedBy=default.target
+EOF
+      systemctl --user daemon-reload
+      systemctl --user enable "$UNIT" >/dev/null
+      say "Autostart is on."
+      if [ "$(loginctl show-user "$USER" -p Linger --value 2>/dev/null || echo no)" != yes ]; then
+        say "To start it before you log in after a reboot, run once: sudo loginctl enable-linger $USER"
+      fi ;;
+    off)
+      systemctl --user disable "$UNIT" >/dev/null 2>&1 || true
+      rm -f "$dir/$UNIT"
+      systemctl --user daemon-reload 2>/dev/null || true
+      say "Autostart is off." ;;
+    *) die "usage: $0 autostart on|off" ;;
+  esac
+}
+
+cmd_uninstall() {
+  local purge=0
+  [ $# -eq 0 ] || { [ $# -eq 1 ] && [ "$1" = --purge ] && purge=1; } || die 'usage: uninstall [--purge]'
+  [ -f "$MARKER" ] && [ ! -L "$DATA/models" ] || die "not a meeting server data directory: $DATA"
+  check_owner
+  read_conf
+  local network=0 image=${CFG[IMAGE]:-} revision=${CFG[REVISION]:-}
+  if check_network; then network=1; fi
+  if have systemctl; then cmd_autostart off; fi
+  if [ "$(container_state)" != absent ]; then docker rm -f "$NAME" >/dev/null; fi
+  if [ "$network" = 1 ]; then docker network rm "$NETWORK" >/dev/null; fi
+  if [[ $image == pipilot-meeting-server:* ]] && [ "$(docker image inspect -f '{{index .Config.Labels "org.pipilot.meeting-server"}}' "$image" 2>/dev/null)" = 1 ]; then
+    docker image rm "$image" >/dev/null || say 'Image still in use; left it installed.'
+  fi
+  say 'Meeting server uninstalled.'
+  if [ "$purge" -eq 1 ]; then
+    # Never recursively delete a user-supplied directory. Leave unknown files alone.
+    if [[ $revision =~ ^[0-9a-f]{40}$ ]]; then rm -rf -- "$DATA/models/$revision"; fi
+    rm -f -- "$TOKEN_FILE" "$CONF" "$MARKER"
+    rmdir -- "$DATA/models" "$DATA" 2>/dev/null || say "Kept extra files in $DATA."
+  else
+    say "The model and token stay in $DATA (delete them with: $0 uninstall --purge)."
+  fi
+}
+
+main() {
+  local cmd=${1:-help}
+  [ $# -gt 0 ] && shift
+  case "$cmd" in
+    install) cmd_install "$@" ;;
+    start) cmd_start "$@" ;;
+    stop) cmd_stop ;;
+    restart) FORCE_RESTART=1 cmd_start "$@" ;;
+    status) cmd_status ;;
+    logs) cmd_logs "$@" ;;
+    show-token) cmd_show_token ;;
+    set-token) cmd_set_token "$@" ;;
+    autostart) cmd_autostart "$@" ;;
+    uninstall) cmd_uninstall "$@" ;;
+    version|--version) say "$VERSION" ;;
+    help|-h|--help) usage ;;
+    *) die "unknown command $cmd (see: $0 help)" ;;
+  esac
+}
+
+main "$@"

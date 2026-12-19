@@ -1,0 +1,14 @@
+# Run-time dependencies of the meeting server (torch is installed first, from
+# the PyTorch index that matches the GPU driver; see Dockerfile).
+# See constraints.txt for transitive application dependencies.
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.13.5
+numpy==2.5.3
+transformers==5.17.0
+tokenizers==0.23.2
+safetensors==0.8.0
+huggingface-hub==1.32.0
+accelerate==1.13.0
+pywebrtc-audio==0.2.0
+packaging==26.3

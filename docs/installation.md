@@ -186,6 +186,10 @@ Opening a workspace can create or update integration files under `.claude/`, `.a
 
 ## 5. Optional research tools and data sources
 
+### Meeting Server (optional, separate download)
+
+The [open-source Meeting Server](../meeting-server/) runs on a Linux computer with an NVIDIA GPU. [See the setup guide and screenshots](https://daidong.github.io/DIR-Agent/meeting-server/). It is not required for any other feature. Desktop 0.8.20 does not include the Meeting integration; use a build that has **Settings → Meeting transcription**. Keep the server off the public internet.
+
 ### Reading Office files and PDFs
 
 The Mac and Linux installers include the document reader. PIAgent can read supported Office files and extract text from PDFs locally without a separate converter. Image-only scans need optical character recognition (OCR) first.

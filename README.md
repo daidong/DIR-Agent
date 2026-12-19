@@ -8,6 +8,7 @@ Run Claude Code, Codex, and the built-in PIAgent on the same papers and project 
 <p align="center">
 <a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.20"><strong>Download 0.8.20</strong></a> ·
 <a href="https://daidong.github.io/DIR-Agent/">Website</a> ·
+<a href="meeting-server/">Meeting Server</a> ·
 <a href="https://youtu.be/RheGeG1U5no">Watch the demo</a> ·
 <a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.20">Release notes</a> ·
 <a href="https://github.com/daidong/DIR-Agent/issues">Report a problem</a>
@@ -134,6 +135,14 @@ Read replies, send a follow-up, or answer a waiting team. Everything runs on you
 
 [![Watch the Research Pilot walkthrough on YouTube](docs/images/video-poster.webp)](https://youtu.be/RheGeG1U5no)
 
+## Optional: Meeting Server
+
+[PiPilot Meeting Server](meeting-server/) is a separate, **MIT-licensed** transcription server for a Linux machine with an NVIDIA GPU. It processes microphone and system audio on hardware you control and returns timestamped text. We do not host a transcription service.
+
+[Download and see the workflow](https://daidong.github.io/DIR-Agent/meeting-server/) · [Install](meeting-server/INSTALL.md) · [Server source](meeting-server/app/)
+
+The desktop integration is a preview. **Desktop 0.8.20 has no Meeting tab**; the server download does not add one. The desktop application and core agent system remain closed source.
+
 ## Download and start
 
 | Computer | Recommended package | Alternative |
@@ -150,7 +159,7 @@ Read replies, send a follow-up, or answer a waiting team. Everything runs on you
 3. **Open a folder.** A repository or an empty folder. Research data goes in `~/.pipilot`.
 4. **Ask.** Have it summarize the repo, or find papers on your question.
 
-Windows and Intel Macs are not supported yet. Download a named package: GitHub's “Source code” archives contain only this documentation. The [installation guide](docs/installation.md) covers CLI login, optional tools, API keys, upgrades, and troubleshooting.
+Windows and Intel Macs are not supported yet. Download a named package: GitHub's automatic “Source code” archives are snapshots of this public repository, not desktop installers. The [installation guide](docs/installation.md) covers CLI login, optional tools, API keys, upgrades, and troubleshooting.
 
 ## Good to know
 
@@ -179,4 +188,4 @@ Windows and Intel Macs are not supported yet. Download a named package: GitHub's
 - [What changed in 0.8.20](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.20) · [All releases](https://github.com/daidong/DIR-Agent/releases)
 - [Issues](https://github.com/daidong/DIR-Agent/issues) — include app version, OS, CPU, package type and reproduction steps. Remove credentials and private research from diagnostics before sharing.
 
-This public repository hosts application packages, documentation and community issues. The application source is maintained separately. Claude Code, Codex, ChatGPT, GitHub Copilot, Google Cloud and other names belong to their owners; Research Pilot is not affiliated with Anthropic, OpenAI, Google or GitHub.
+This repository hosts application packages, documentation, issues and the [open-source Meeting Server](meeting-server/). The [MIT license](meeting-server/LICENSE) applies to that server, not to the desktop or core agent software. Claude Code, Codex, ChatGPT, GitHub Copilot, Google Cloud and other names belong to their owners; Research Pilot is not affiliated with Anthropic, OpenAI, Google or GitHub.

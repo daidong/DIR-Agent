@@ -1,0 +1,9 @@
+# Only what the image needs: the server code, its pinned requirements and the
+# model lock. Never tokens, configuration, tests or local caches.
+*
+!app/
+!deploy/model-lock.json
+!requirements.txt
+!constraints.txt
+**/__pycache__
+**/*.pyc
