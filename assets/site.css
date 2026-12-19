@@ -189,6 +189,27 @@ section .center > p:not(.kicker) { font-size: 19px; color: var(--muted); margin-
 
 /* ---------- blog ---------- */
 .nav nav a[aria-current="page"] { color: var(--ink); }
+.nav nav .meeting-link[aria-current="page"] { color: var(--teal); text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 990px) {
+  .nav nav { gap: 14px; }
+  .nav nav a:not(.btn) { font-size: 14px; }
+  .nav nav .gh span { display: none; }
+}
+@media (max-width: 850px) {
+  .nav nav a:not(.btn):not(.gh):not(.meeting-link):not(.language-link) { display: none; }
+}
+@media (max-width: 510px) {
+  .nav .brand { font-size: 16px; gap: 6px; }
+  .nav .brand img { width: 25px; height: 25px; }
+  .nav nav { gap: 12px; }
+  .nav nav a.gh { display: none; }
+  .nav nav a.btn { font-size: 13px; padding: 9px; }
+}
+@media (max-width: 410px) {
+  .nav .nav-inner .brand span { display: none; }
+  .nav .nav-inner .brand img { width: 30px; height: 30px; }
+  .nav .nav-inner nav { gap: 18px; }
+}
 .blog-hero { padding: 64px 0 8px; }
 .blog-hero h1 { font-size: clamp(36px, 4vw, 52px); text-wrap: balance; }
 .blog-list { padding: 28px 0 104px; }
@@ -277,8 +298,6 @@ section .center > p:not(.kicker) { font-size: 19px; color: var(--muted); margin-
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }
-  .nav nav a:not(.btn):not(.gh) { display: none; }
-  .nav .gh span { display: none; }
   .hero { padding-top: 40px; }
   .lede { font-size: 18px; }
   .steps { grid-template-columns: 1fr; }

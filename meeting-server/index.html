@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Server · Self-hosted transcription | Research Pilot</title>
+<meta name="description" content="Run PiPilot Meeting Server on your own Linux GPU computer. See how Research Pilot sends audio, receives timestamped text and lets you check decisions in the transcript.">
+<link rel="canonical" href="https://daidong.github.io/DIR-Agent/meeting-server/">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<meta name="theme-color" content="#f6f1e7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Research Pilot">
+<meta property="og:title" content="Meeting Server · Self-hosted transcription">
+<meta property="og:description" content="Find the discussion behind a decision. Transcribe on a GPU you control.">
+<meta property="og:url" content="https://daidong.github.io/DIR-Agent/meeting-server/">
+<meta property="og:image" content="https://daidong.github.io/DIR-Agent/assets/img/og.png?v=2">
+<link rel="preload" href="../assets/fonts/Inter-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/Literata-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="meeting.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../" aria-label="Research Pilot home"><img src="../assets/icon.svg" alt="" width="30" height="30"><span>Research Pilot</span></a>
+    <nav aria-label="Main">
+      <a href="../#features">Features</a><a href="../#film">Demo</a><a href="../#start">Get started</a><a href="../#faq">FAQ</a>
+      <a class="meeting-link" href="./" aria-current="page">Meeting Server</a><a href="../blog/">Blog</a>
+      <a href="https://github.com/daidong/DIR-Agent/tree/main/meeting-server">GitHub</a>
+      <a class="btn btn-primary btn-small" href="#install">Install</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Open source · MIT · v0.1.0</p>
+        <h1>Meeting Server</h1>
+        <p class="lede">Transcribe research meetings on a GPU you control. Search the discussion in Research Pilot and jump back to the words behind a decision.</p>
+        <div class="cta">
+          <a class="btn btn-primary" download href="v0.1.0/pipilot-meeting-server.tar.gz">Download server source ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/daidong/DIR-Agent/tree/main/meeting-server">View on GitHub</a>
+        </div>
+        <p class="fineprint">Linux · NVIDIA GPU · Docker &nbsp; / &nbsp; <a download href="v0.1.0/pipilot-meeting-server.tar.gz.sha256">SHA-256</a></p>
+        <p class="preview"><strong>Desktop preview.</strong> The server is available now. Desktop 0.8.20 does not include the Meeting tab. Installing the server alone won’t add it.</p>
+      </div>
+      <figure class="hero-shot">
+        <a href="search.webp" aria-label="Enlarge the transcript search screenshot"><img class="hero-img" src="search.webp" width="2220" height="1520" alt="Searching for upstream shows the transcript at 0:28 alongside the summary. The matching line explains that the sensor was offline."></a>
+        <figcaption>Search results and the original passage. All screenshots use a fictional field study. Click to enlarge.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <nav class="sections" aria-label="On this page"><div class="wrap"><a href="#why">Why we built it</a><a href="#workflow">How it works</a><a href="#install">Install</a><a href="#connect">Connect</a><a href="#privacy">Privacy</a><a href="#manage">Manage</a></div></nav>
+  <section class="wrap pair" id="why">
+    <div>
+      <p class="kicker">From notes to evidence</p>
+      <h2>Why did we change the baseline?</h2>
+      <p>Weeks after a field study meeting, the notes say to use the reference station. The team remembers planning to use the upstream sensor. What changed?</p>
+      <p>Search for <strong>upstream</strong>. At <b>0:28</b>, someone reports that the sensor missed two days after a storm. At <b>0:55</b>, the team chooses the reference station and keeps the dates fixed. The time links let you check the reason separately from the decision.</p>
+      <p>That’s why we keep the transcript alongside the summary. And because a lab may not want to send recordings to a hosted transcription provider, the speech model runs on your own machine.</p>
+    </div>
+    <figure class="hero-shot"><a href="summary.webp"><img class="frame" loading="lazy" src="summary.webp" width="1094" height="1068" alt="Example summary with a note on the data gap at 0:28 and the decision at 0:55."></a><figcaption>Example notes. Use the timestamps to check the machine transcript.</figcaption></figure>
+  </section>
+  <section class="band" id="workflow">
+    <div class="wrap"><p class="kicker">Two computers, one project</p><h2>How PiPilot and the server work together</h2>
+      <ol class="flow">
+        <li><h3>01 &nbsp; Record on the desktop</h3><p>In a local project, record the microphone alone, add system sound for an online call, or import audio. The desktop saves the recording as it arrives. Get consent before recording.</p></li>
+        <li><h3>02 &nbsp; Transcribe on your GPU</h3><p>PiPilot sends up to 24 seconds of new audio per block. The server uses system audio to reduce microphone echo, runs Qwen3-ASR, and joins phrases across blocks. Text arrives in segments, not word by word.</p></li>
+        <li><h3>03 &nbsp; Review in the project</h3><p>PiPilot saves timestamped text and lets you search it, export Markdown or request a summary. Mic and System label audio sources, not people. You decide which meetings agents may search.</p></li>
+      </ol>
+      <p class="aside">A dropped reply can be replayed. If the server restarts and loses the session, the desktop may need to retranscribe from the local recording. It keeps unfinished recordings.</p>
+    </div>
+  </section>
+  <section id="install" class="wrap install">
+    <p class="kicker">On the GPU computer</p><h2>Install the server</h2>
+    <div class="columns">
+      <div><h3>Check the host</h3>
+        <ul class="ticks">
+          <li>Linux x86-64 or ARM64, NVIDIA GPU with BF16 support. Plan for at least 8 GiB of GPU memory and 20 GiB of free disk space.</li>
+          <li><a href="https://docs.docker.com/engine/install/">Docker Engine</a>, <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit</a> and a working <code>nvidia-smi</code>.</li>
+          <li>Internet access for setup. For two computers, use <a href="https://tailscale.com/download">Tailscale</a> on both and restrict access to your devices.</li>
+        </ul>
+        <p class="aside">Tested on an ARM64 NVIDIA GB10 with CUDA 13.0. The installer selects cu130 for driver major 580 or newer and cu126 for 525–579. Other hardware and driver combinations have not all been tested.</p>
+      </div>
+      <div><h3>Verify and run</h3>
+        <p>Put the <a href="v0.1.0/pipilot-meeting-server.tar.gz" download>source archive</a> and <a href="v0.1.0/pipilot-meeting-server.tar.gz.sha256" download>checksum file</a> in an empty folder. Review the <a href="https://github.com/daidong/DIR-Agent/blob/main/meeting-server/pipilot-meeting-server">launcher</a> first. It needs access to your local Docker daemon.</p>
+<pre><code>sha256sum -c pipilot-meeting-server.tar.gz.sha256 &amp;&amp;
+tar xzf pipilot-meeting-server.tar.gz &amp;&amp;
+cd pipilot-meeting-server-0.1.0 &amp;&amp;
+./pipilot-meeting-server install</code></pre>
+        <p>The installer builds the image locally, downloads the <a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf">pinned speech model</a> (about 4 GB), verifies each file and transcribes a public test sample. It prints the server address, not the token.</p>
+      </div>
+    </div>
+  </section>
+  <section id="connect" class="wrap pair">
+    <div><p class="kicker">On the desktop</p><h2>Connect a local project</h2>
+      <p>Use a desktop build with <strong>Settings → Meeting transcription</strong>. If that page is missing, wait for a desktop release with Meeting support. A subscription or a generic OpenAI endpoint cannot replace this server.</p>
+      <p>On the GPU computer, get the token in a private terminal:</p>
+<pre><code>./pipilot-meeting-server show-token</code></pre>
+      <p>Verify the address, paste it and the token into Settings, then click <strong>Test and save</strong>. PiPilot sends one second of synthetic silence, not microphone audio. A successful test makes the Meeting tab appear.</p>
+      <p>Enter project names in <strong>Vocabulary</strong> if needed. The server receives them with each block. Choose how long to keep recordings on the desktop after the transcript has been saved.</p>
+    </div>
+    <figure class="hero-shot"><a href="settings.webp"><img class="frame" loading="lazy" src="settings.webp" width="1034" height="1184" alt="Transcription settings showing the loopback address, a saved token and the button to test the connection."></a><figcaption>The example uses localhost. For a separate GPU host, use its Tailscale address.</figcaption></figure>
+  </section>
+  <section class="band" id="privacy"><div class="wrap">
+    <p class="kicker">Privacy and access</p><h2>What leaves each computer?</h2>
+    <div class="columns"><div>
+      <h3>Audio goes to your server</h3>
+      <p>The server receives the audio tracks, gaps, optional vocabulary and session metadata. It processes audio in a temporary memory-backed folder and does not archive recordings. It keeps up to eight recent replies per session for recovery until deletion, restart or 30 minutes of inactivity.</p>
+      <p>Every operation needs the token: health, readiness, upload, replay and deletion. The single-user service has no project browser or agent tools. Anyone holding the token has the same access.</p>
+    </div><div>
+      <h3>Model requests are separate</h3>
+      <p>Research Pilot does not host this transcription service. The desktop stores the transcript in your project. If you ask for a summary or use an assistant, text may go to your selected model provider. Check <strong>Agents can search this meeting</strong> before sharing.</p>
+      <p>The service container runs as a non-root user with a read-only root and limited resources. Only the model and token are bind-mounted, read-only. Inference needs no internet. The Docker bridge is not an outbound firewall.</p>
+    </div></div>
+    <p class="preview"><strong>Keep the server off the public internet.</strong> The launcher uses your Tailscale address if available, otherwise loopback. It refuses public and wildcard host addresses. On a plain LAN, HTTP sends your token and audio without encryption. A token authenticates the client, not the server.</p>
+  </div></section>
+  <section id="manage" class="wrap manage"><p class="kicker">Configuration</p><h2>Run it on your own network</h2>
+    <details open><summary>Address, port and GPU</summary><p>Run these commands from the extracted directory. With the app and server on one computer, use loopback. For remote access replace <code>127.0.0.1</code> with the GPU computer’s <code>tailscale ip -4</code> address. The default port is 18765 and the default GPU is 0.</p>
+<pre><code>./pipilot-meeting-server start --bind 127.0.0.1 --port 18765 --gpu 0</code></pre></details>
+    <details><summary>Set or rotate a token</summary><p>The installer generates a random token. To supply your own use <code>start --token-file ~/my-token</code> with a private single-line file. Use 32–512 printable ASCII characters with no spaces and at least eight distinct characters. Avoid passing secrets on the command line. Use <code>set-token --generate</code> between meetings to rotate the token, then update Settings.</p></details>
+    <details><summary>Check a connection or stop the service</summary><p>Run <code>./pipilot-meeting-server status</code> and use <code>logs</code> to inspect startup. Check that the two devices can reach each other and that the saved address and token match. A 401 means the server rejected your token. Use <code>stop</code> to stop the server. Automatic startup is off by default.</p></details>
+    <p>Read the <a href="https://github.com/daidong/DIR-Agent/blob/main/meeting-server/INSTALL.md">installation guide</a> for upgrades and removal. Only the <a href="https://github.com/daidong/DIR-Agent/tree/main/meeting-server">standalone server</a> is released under the <a href="https://github.com/daidong/DIR-Agent/blob/main/meeting-server/LICENSE">MIT license</a>. The desktop and core agents remain closed source. Model weights are downloaded separately.</p>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+  <div class="brand small"><img src="../assets/icon.svg" alt="" width="22" height="22">Research Pilot</div>
+  <nav aria-label="Footer"><a href="../">Home</a><a href="https://github.com/daidong/DIR-Agent/tree/main/meeting-server">Server source</a><a href="https://github.com/daidong/DIR-Agent/issues">Issues</a></nav>
+  <p class="muted">Developed at <a href="https://sites.google.com/udel.edu/dirlab">DIRLab</a>, <a href="https://www.udel.edu/">University of Delaware</a>.</p>
+</div></footer>
+<script>(function(){var n=document.querySelector('.nav');function s(){n.classList.toggle('scrolled',window.scrollY>8)}window.addEventListener('scroll',s,{passive:true});s()})();</script>
+</body>
+</html>
