@@ -6,11 +6,11 @@
 Run Claude Code, Codex, and the built-in PIAgent on the same papers and project notes. Answers point back to their sources.</p>
 
 <p align="center">
-<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.20"><strong>Download 0.8.20</strong></a> ·
+<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.9.0"><strong>Download 0.9.0</strong></a> ·
 <a href="https://daidong.github.io/DIR-Agent/">Website</a> ·
 <a href="meeting-server/">Meeting Server</a> ·
 <a href="https://youtu.be/RheGeG1U5no">Watch the demo</a> ·
-<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.8.20">Release notes</a> ·
+<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.9.0">Release notes</a> ·
 <a href="https://github.com/daidong/DIR-Agent/issues">Report a problem</a>
 </p>
 
@@ -26,18 +26,21 @@ Works with Claude and ChatGPT subscriptions, GitHub Copilot, Anthropic and OpenA
 <p align="center">Built at the <a href="https://sites.google.com/udel.edu/dirlab">Data Intelligence Research Lab (DIRLab)</a>, <a href="https://www.udel.edu/">University of Delaware</a>.<br>
 Free to download. Releases, docs, and issues are public in this repository.</p>
 
-![Research Pilot on the desktop and on a phone: a PIAgent conversation with a running research team, the project's Recap, and the same session continued on the phone](docs/images/hero.webp)
+![The Research Pilot desktop app with a running research team in the conversation, and the same conversation open on a phone](docs/images/hero.webp)
 
-## New in 0.8.20
+## New in 0.9.0
 
-- **Find your place.** Check the live macOS menu bar icon across workspaces, or open the tab overview on Mac and Linux.
-- **Review changes to Knowledge.** Ask the assistant to update a note or memory, then check the proposed edit before saving it.
-- **Read larger files.** Open text files up to 10 MiB. Edit Markdown over 500,000 characters in source mode. Scroll to pan an image and pinch to zoom.
-- **Start with a model.** Connect a subscription, API key or endpoint, then choose a folder. PIAgent uses context limits reported by that connection when available.
-- **Teams:** the legacy Research Run workflow is retired. Ask PIAgent for a team brief instead.
-- **To update:** from 0.8.13 or later, click **Update** at the top right. From 0.8.12 or earlier, install 0.8.20 once by hand ([Upgrade](docs/installation.md#upgrade-an-existing-installation)).
+- **Knowledge stays current.** PIAgent saves useful facts from your conversations, indexes older notes and retires records that a later decision replaced. You can undo a save or bring a record back.
+- **This uses your model plan or API credit in the background.** Choose the model, or review drafts before they are saved, in **Knowledge → Knowledge settings**.
+- **Choose a research field.** Pick one of 18 in the top bar. PIAgent then gets short reminders of what that field tends to overlook.
+- **Record and search meetings,** if you run your own [Meeting Server](https://daidong.github.io/DIR-Agent/meeting-server/).
+- **Search PubMed and Europe PMC** from a conversation, with no key to set up.
+- **Turn Markdown into a PDF** laid out like a paper, beside the original file.
+- **Handle long chats.** Find text with **Cmd+F** or **Ctrl+F**, or start fresh with only one reply.
+- **A new interface.** Text sits on paper, controls stay in ink, and the one colour marks what waits for you.
+- **To update:** from 0.8.13 or later, click **Update** at the top right. From 0.8.12 or earlier, install 0.9.0 once by hand ([Upgrade](docs/installation.md#upgrade-an-existing-installation)).
 
-[Full release notes](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.20)
+[Full release notes](https://github.com/daidong/DIR-Agent/releases/tag/v0.9.0)
 
 ## What it does
 
@@ -48,7 +51,7 @@ Click the **macOS menu bar icon** or press **Control+Option+Command+Space** to s
 - The dot blinks while work runs, unless Reduce Motion is on. It stays steady if only waiting items remain.
 - Hover to preview a reply. Click to open its tab. Change the shortcut in **Settings → General → Menu bar**.
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/waiting.webp"><img src="docs/images/waiting-live.webp" width="780" alt="Waiting for you previews a reply comparing two papers alongside conversations in three workspaces."></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/waiting.webp"><img src="docs/images/waiting-live.webp" width="780" alt="Example: the menu bar shows 3. Waiting for you previews a reply comparing two papers, alongside approvals, unread replies, running chats and recent tabs."></picture>
 
 ### Find the tab you left open.
 
@@ -67,13 +70,14 @@ Ask about a method or a baseline, and the reply quotes the text. The Paper Wiki 
 - One Paper Wiki for all your projects
 - Attach local PDFs as full text
 
-![The Literature tab with the FActScore paper open; the assistant's answer quotes the abstract, and the same sentence is highlighted in the Paper Wiki's Sources margin](docs/images/literature.webp)
+![The Literature tab with the FActScore paper open; the assistant’s answer quotes the abstract, and the same sentence appears in the Paper Wiki’s Sources margin](docs/images/literature.webp)
 
 ### Decisions stay with the project.
 
 Browse notes and memories by how you use them. Ask the **Knowledge** assistant, “Is this a duplicate?” or “File this as a resource.”
 
-- Review each proposed change before you confirm it.
+- Review each change the assistant proposes before you confirm it.
+- Undo an automatic save, or bring back a retired record.
 - Say “don't remember this” to keep something out
 
 ![The Knowledge assistant shows the changed sample count and proposes filing the note under Resources. Choose Apply change or Not now.](docs/images/knowledge-review.webp)
@@ -85,7 +89,7 @@ Claude Code and Codex run in terminal tabs next to the built-in PIAgent. All thr
 - Claude and Codex tabs appear when you install and sign in to their CLIs. To show them earlier, use **Settings → General → Always show the Claude and Codex tabs** and save.
 - PIAgent can read past Claude Code and Codex sessions
 
-![PIAgent's answer naming a Codex session and a Claude Code session, matched by numbers to their rows in Recap](docs/images/recall.webp)
+![PIAgent’s answer naming a Codex session and a Claude Code session, with both listed in Recap on the right](docs/images/recall.webp)
 
 ### Switch models mid-conversation.
 
@@ -94,7 +98,7 @@ Use a Claude, ChatGPT, or GitHub Copilot subscription you already have, an Anthr
 - Set reasoning effort per conversation
 - See how much subscription quota is left
 
-![One conversation with two replies, one written by a subscription Claude model and one by an API OpenAI model, each labelled](docs/images/models.webp)
+![One conversation with two replies, one labelled sub: claude-opus-5-5 and one labelled api: gpt-6.2-sol](docs/images/models.webp)
 
 ### Take a conversation in two directions.
 
@@ -102,7 +106,7 @@ Hover over a finished desktop PIAgent reply and choose **Fork conversation from 
 
 | Original conversation | Forked conversation |
 | --- | --- |
-| ![Original thread continuing with BM25](docs/images/fork-chat-original.webp) | ![Fork trying dense retrieval](docs/images/fork-chat-fork.webp) |
+| ![The original PIAgent conversation. After agreeing on a 300-question test split, PIAgent offers BM25 or dense retrieval; the Fork button is beside that reply. The conversation continues with BM25 and PIAgent reads eval/bm25.py.](docs/images/fork-chat-original.webp) | ![The forked PIAgent conversation in its own tab. It keeps the same history, shows Forked from Plan a retrieval evaluation for our QA set, then continues with dense retrieval and PIAgent reads eval/dense.py.](docs/images/fork-chat-fork.webp) |
 
 ### Give big jobs to a team. You approve the plan first.
 
@@ -111,11 +115,11 @@ PIAgent drafts a brief with the goal, scope, model, and permissions. Nothing run
 - Teams for research and for revising drafts
 - Answer their questions in chat or on your phone
 
-![A team brief card listing the goal, scope, model, permissions and when the team asks you, with a Start team button](docs/images/team-brief.webp)
+![A Team brief card listing the goal, scope, model, permissions and when the team asks you, with a Start team button](docs/images/team-brief.webp)
 
 ### PIAgent can use your Mac, if you allow it.
 
-For example, it can fetch a PDF from a publisher page in your signed-in Chrome. A banner in the chat has a stop button.
+For example, it can fetch a PDF from a publisher page in your signed-in Chrome. While it works, a Mac label sits beside the Stop button.
 
 - Approve for one turn or the whole conversation
 - macOS only for now
@@ -133,6 +137,8 @@ Read replies, send a follow-up, or answer a waiting team. Everything runs on you
 
 ### A 100-second tour
 
+Recorded in an earlier version. The interface looks different in 0.9.
+
 [![Watch the Research Pilot walkthrough on YouTube](docs/images/video-poster.webp)](https://youtu.be/RheGeG1U5no)
 
 ## Optional: Meeting Server
@@ -141,18 +147,18 @@ Read replies, send a follow-up, or answer a waiting team. Everything runs on you
 
 [Download and see the workflow](https://daidong.github.io/DIR-Agent/meeting-server/) · [Install](meeting-server/INSTALL.md) · [Server source](meeting-server/app/)
 
-The desktop integration is a preview. **Desktop 0.8.20 has no Meeting tab**; the server download does not add one. The desktop application and core agent system remain closed source.
+**You need desktop 0.9.0 or later.** Connect the server under **Settings → Meeting transcription**; the Meeting tab appears after a successful test. The desktop application and core agent system remain closed source.
 
 ## Download and start
 
 | Computer | Recommended package | Alternative |
 | --- | --- | --- |
-| macOS · Apple Silicon (M1 or later) | [DMG](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-mac-arm64.dmg) | [ZIP](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-mac-arm64.zip) |
-| Ubuntu/Debian · Intel / AMD 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-linux-amd64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-linux-x86_64.AppImage) |
-| Ubuntu/Debian · ARM 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-linux-arm64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-linux-arm64.AppImage) |
+| macOS · Apple Silicon (M1 or later) | [DMG](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-mac-arm64.dmg) | [ZIP](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-mac-arm64.zip) |
+| Ubuntu/Debian · Intel / AMD 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-linux-amd64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-linux-x86_64.AppImage) |
+| Ubuntu/Debian · ARM 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-linux-arm64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-linux-arm64.AppImage) |
 
 - **macOS:** open the DMG and drag Research Pilot into Applications. The app is signed and notarized by Apple.
-- **Ubuntu/Debian:** `sudo apt install ./Research-Pilot-0.8.20-linux-amd64.deb` (use the arm64 file on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
+- **Ubuntu/Debian:** `sudo apt install ./Research-Pilot-0.9.0-linux-amd64.deb` (use the arm64 file on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
 
 1. **Install.** The runtime is bundled. No Node.js, Docker, or server to set up.
 2. **Connect a model.** Use a supported Claude Code or Codex sign-in, GitHub Copilot, an API key, Google Cloud Vertex AI or an OpenAI-compatible endpoint. PIAgent cannot read a Codex sign-in stored only in the system keychain. For diagnostics, open **Settings → Setup**.
@@ -171,13 +177,13 @@ Windows and Intel Macs are not supported yet. Download a named package: GitHub's
 
 **Teams.** Drafting a brief does not start work; your **Start team** click does. Turning research results into a manuscript needs a new writing brief and another **Start team**. A finished task does not show that a scientific conclusion is correct. On Linux, team shell commands need working `bubblewrap` isolation and are refused without it.
 
-**Memory.** Ask an agent not to remember something, correct a record, or forget it. When accuracy matters, check saved summaries against the original source.
+**Memory and background use.** PIAgent reviews conversations to save memories, and it indexes the notes and memories in projects you open. Both use the model chosen in **Knowledge → Knowledge settings** and your plan or API credit. Older records are included automatically in projects with up to 1,500 of them; turn **Include older records** off to stop that. While you read or type in a chat with a Claude model, PIAgent can also refresh Claude's five-minute prompt cache, at most three times per pause. Ask an agent not to remember something, correct a record, or forget it. When accuracy matters, check saved summaries against the original source.
 
 **Also in the app:**
 
 - **Other computers:** connect one under **Settings → Servers** to open its projects from this desktop.
 - **Work modes:** pick Collaborator in the workspace mode picker, or enable the experimental Ideator, Builder, Teacher, and Policy & Records. A mode sets a starting style; it is not a sandbox and does not guarantee better answers. Changing modes can end the workspace's open sessions; the app lists them before you confirm.
-- **Domain knowledge:** reusable rules apply only after you switch a rule's **Use** on and the workspace's **Load rules in conversations** switch is on.
+- **Project rules:** in **Knowledge**, a rule applies only after you review it and turn on **Use this rule in conversations**. **Load rules in conversations** pauses all of them.
 - **Long sessions:** PIAgent compresses older conversation while keeping the full history, and stores large tool results locally.
 - **Web search:** PIAgent's general web search uses a Brave Search key under **Settings → Web search**.
 - **Phone pairing:** [setup and access controls](docs/installation.md#7-optional-follow-and-drive-sessions-from-your-phone).
@@ -185,7 +191,7 @@ Windows and Intel Macs are not supported yet. Download a named package: GitHub's
 ## Help
 
 - [Installation, configuration and troubleshooting](docs/installation.md)
-- [What changed in 0.8.20](https://github.com/daidong/DIR-Agent/releases/tag/v0.8.20) · [All releases](https://github.com/daidong/DIR-Agent/releases)
+- [What changed in 0.9.0](https://github.com/daidong/DIR-Agent/releases/tag/v0.9.0) · [All releases](https://github.com/daidong/DIR-Agent/releases)
 - [Issues](https://github.com/daidong/DIR-Agent/issues) — include app version, OS, CPU, package type and reproduction steps. Remove credentials and private research from diagnostics before sharing.
 
 This repository hosts application packages, documentation, issues and the [open-source Meeting Server](meeting-server/). The [MIT license](meeting-server/LICENSE) applies to that server, not to the desktop or core agent software. Claude Code, Codex, ChatGPT, GitHub Copilot, Google Cloud and other names belong to their owners; Research Pilot is not affiliated with Anthropic, OpenAI, Google or GitHub.

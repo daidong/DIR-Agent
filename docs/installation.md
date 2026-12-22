@@ -1,4 +1,4 @@
-# Install and configure Research Pilot 0.8.20
+# Install and configure Research Pilot 0.9.0
 
 [Back to the product overview](../README.md)
 
@@ -6,13 +6,13 @@ Use only the sections relevant to your setup. PI Agent, Claude Code and Codex ar
 
 ## 1. Choose the right download
 
-The filenames and direct links below are for **0.8.20**. For later releases, use the [latest release page](https://github.com/daidong/DIR-Agent/releases/latest) and substitute that version in the commands.
+The filenames and direct links below are for **0.9.0**. For later releases, use the [latest release page](https://github.com/daidong/DIR-Agent/releases/latest) and substitute that version in the commands.
 
 | Your computer | Recommended download | Alternative |
 |---|---|---|
-| macOS, Apple Silicon (M-series) | [mac-arm64.dmg](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-mac-arm64.dmg) | [mac-arm64.zip](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-mac-arm64.zip) |
-| Ubuntu/Debian, Intel or AMD 64-bit | [linux-amd64.deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-linux-amd64.deb) | [linux-x86_64.AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-linux-x86_64.AppImage) |
-| Ubuntu/Debian, ARM 64-bit | [linux-arm64.deb](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-linux-arm64.deb) | [linux-arm64.AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.8.20/Research-Pilot-0.8.20-linux-arm64.AppImage) |
+| macOS, Apple Silicon (M-series) | [mac-arm64.dmg](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-mac-arm64.dmg) | [mac-arm64.zip](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-mac-arm64.zip) |
+| Ubuntu/Debian, Intel or AMD 64-bit | [linux-amd64.deb](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-linux-amd64.deb) | [linux-x86_64.AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-linux-x86_64.AppImage) |
+| Ubuntu/Debian, ARM 64-bit | [linux-arm64.deb](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-linux-arm64.deb) | [linux-arm64.AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.9.0/Research-Pilot-0.9.0-linux-arm64.AppImage) |
 
 **Not sure about your CPU?** On macOS, open **Apple menu → About This Mac** and look at **Chip**. On Linux, run:
 
@@ -23,15 +23,15 @@ uname -m
 - `x86_64`: use the **amd64 deb** or **x86_64 AppImage**. These names describe the same CPU architecture.
 - `aarch64` or `arm64`: use **arm64**.
 
-**Windows is not supported.** Version 0.8.20 also does not include an Intel Mac installer. Linux installation checks were performed on Ubuntu 24.04; other distributions may need different system packages. A Linux graphical desktop session is needed for the desktop UI.
+**Windows is not supported.** Version 0.9.0 also does not include an Intel Mac installer. Linux installation checks were performed on Ubuntu 24.04; other distributions may need different system packages. A Linux graphical desktop session is needed for the desktop UI.
 
-On the release page, choose one of the six **`Research-Pilot-0.8.20-…`** assets listed above. GitHub's automatic **Source code (zip)** and **Source code (tar.gz)** entries contain the public documentation snapshot for this release; they do not contain the application source or an installer.
+On the release page, choose one of the six **`Research-Pilot-0.9.0-…`** assets listed above. GitHub's automatic **Source code (zip)** and **Source code (tar.gz)** entries contain the public documentation snapshot for this release; they do not contain the application source or an installer.
 
 ## 2. Install Research Pilot
 
 ### macOS: Apple Silicon
 
-1. Download `Research-Pilot-0.8.20-mac-arm64.dmg`.
+1. Download `Research-Pilot-0.9.0-mac-arm64.dmg`.
 2. Double-click the dmg to open it.
 3. Drag **Research Pilot** into **Applications**.
 4. Eject the mounted disk image.
@@ -50,7 +50,7 @@ For **x86_64 / amd64**:
 ```bash
 cd ~/Downloads
 sudo apt update
-sudo apt install ./Research-Pilot-0.8.20-linux-amd64.deb
+sudo apt install ./Research-Pilot-0.9.0-linux-amd64.deb
 ```
 
 For **arm64**:
@@ -58,7 +58,7 @@ For **arm64**:
 ```bash
 cd ~/Downloads
 sudo apt update
-sudo apt install ./Research-Pilot-0.8.20-linux-arm64.deb
+sudo apt install ./Research-Pilot-0.9.0-linux-arm64.deb
 ```
 
 Use **one** of these blocks. Keep the `./` before the filename: it tells apt to install the downloaded local file. Using apt also resolves the declared system dependencies.
@@ -91,22 +91,22 @@ sudo apt update
 sudo apt install libfuse2t64 zlib1g-dev
 ```
 
-On older Ubuntu releases, the FUSE package is named `libfuse2` rather than `libfuse2t64`. The 0.8.20 arm64 AppImage additionally requires `zlib1g-dev` because its bundled runtime looks for `libz.so`; installing `zlib1g` alone does not provide that filename.
+On older Ubuntu releases, the FUSE package is named `libfuse2` rather than `libfuse2t64`. The 0.9.0 arm64 AppImage additionally requires `zlib1g-dev` because its bundled runtime looks for `libz.so`; installing `zlib1g` alone does not provide that filename.
 
 Then make the downloaded file executable and run it. For **x86_64**:
 
 ```bash
 cd ~/Downloads
-chmod +x Research-Pilot-0.8.20-linux-x86_64.AppImage
-./Research-Pilot-0.8.20-linux-x86_64.AppImage
+chmod +x Research-Pilot-0.9.0-linux-x86_64.AppImage
+./Research-Pilot-0.9.0-linux-x86_64.AppImage
 ```
 
 For **arm64**:
 
 ```bash
 cd ~/Downloads
-chmod +x Research-Pilot-0.8.20-linux-arm64.AppImage
-./Research-Pilot-0.8.20-linux-arm64.AppImage
+chmod +x Research-Pilot-0.9.0-linux-arm64.AppImage
+./Research-Pilot-0.9.0-linux-arm64.AppImage
 ```
 
 If startup fails specifically because of Chromium's sandbox on Ubuntu 24.04, prefer the deb. An AppImage fallback is to append `--no-sandbox` to the launch command; this disables Chromium's sandbox for that launch.
@@ -114,7 +114,7 @@ If startup fails specifically because of Chromium's sandbox on Ubuntu 24.04, pre
 If FUSE is unavailable, you can extract the AppImage and run its contents. For example, in a directory where you want to keep the application:
 
 ```bash
-/path/to/Research-Pilot-0.8.20-linux-arm64.AppImage --appimage-extract
+/path/to/Research-Pilot-0.9.0-linux-arm64.AppImage --appimage-extract
 ./squashfs-root/research-pilot
 ```
 
@@ -188,7 +188,14 @@ Opening a workspace can create or update integration files under `.claude/`, `.a
 
 ### Meeting Server (optional, separate download)
 
-The [open-source Meeting Server](../meeting-server/) runs on a Linux computer with an NVIDIA GPU. [See the setup guide and screenshots](https://daidong.github.io/DIR-Agent/meeting-server/). It is not required for any other feature. Desktop 0.8.20 does not include the Meeting integration; use a build that has **Settings → Meeting transcription**. Keep the server off the public internet.
+The [open-source Meeting Server](../meeting-server/) runs on a Linux computer with an NVIDIA GPU. [See the setup guide and screenshots](https://daidong.github.io/DIR-Agent/meeting-server/). It is not required for any other feature. You need desktop 0.9.0 or later.
+
+1. Install the server, then run `./pipilot-meeting-server show-token` in a private terminal on that computer.
+2. In Research Pilot, open **Settings → Meeting transcription**. Enter the address and token, then click **Test and save**. The Meeting tab appears in local projects after a successful test.
+3. Allow the microphone when macOS asks. To record system sound, you need macOS 14.2 or later and permission under **System Settings → Privacy & Security → Screen & System Audio Recording → System Audio Recording Only**. On Linux, recording system sound has not been verified: use the microphone or import a recording.
+4. Make a short test recording before an important meeting, and get consent before you record people.
+
+Keep the server off the public internet.
 
 ### Reading Office files and PDFs
 
@@ -211,6 +218,7 @@ Enter these values in **Settings → Literature**, then click **Save**. The name
 | Recommended first | **OpenAlex API key** (`OPENALEX_API_KEY`) | Supports broad literature search, paper metadata, and finding open-access locations. A free key increases the daily request budget and enables usage tracking; anonymous access has a smaller budget. | Create an [OpenAlex account and copy its API key](https://openalex.org/settings/api). See [OpenAlex authentication and limits](https://help.openalex.org/api/authentication/). |
 | Recommended alongside OpenAlex | **OpenAlex contact email** (`PIPILOT_OPENALEX_MAILTO`) | Enter a valid contact email. Research Pilot sends it with OpenAlex requests and also uses it to enable **Unpaywall** lookup for open-access DOI PDFs. Without an email, the Unpaywall step is skipped. This is an email address, not an API key, and does not replace the OpenAlex key. | Use your own contact email; no separate Unpaywall key is needed. |
 | Recommended for regular literature searches | **Semantic Scholar API key** (`SEMANTIC_SCHOLAR_API_KEY`) | Supports paper discovery and metadata enrichment with authenticated access. Anonymous requests share more constrained access and may be throttled. | Request a key from the [Semantic Scholar API page](https://www.semanticscholar.org/product/api); approved keys are delivered by email. See its [API access guidance](https://webflow.semanticscholar.org/product/api). |
+| Optional, for frequent biomedical searches | **NCBI API key** (`NCBI_API_KEY`) | Raises the PubMed limit from 3 to 10 requests per second. PubMed and Europe PMC work without a key. | Create a key in [NCBI account settings](https://account.ncbi.nlm.nih.gov/settings/). |
 | Useful for ML/AI researchers | **Hugging Face token** (`HF_TOKEN`) | Authenticates searches of Hugging Face Papers, a curated ML/AI paper source. Anonymous search remains available subject to provider limits. This field is for paper discovery, not model inference. | Create a token in [Hugging Face settings](https://huggingface.co/settings/tokens). Paper search does not need repository write access; see the [token permissions guide](https://huggingface.co/docs/hub/en/security-tokens). |
 | Useful for additional full-text coverage | **Paperclip API key** (`PAPERCLIP_API_KEY`) | Enables Research Pilot's Paperclip resolver for DOI, PubMed, and PMC identifiers. Without it, Paperclip is skipped; arXiv and supported open-access DOI retrieval can still work. Coverage varies by paper. | Sign in to [Paperclip API Keys](https://paperclip.gxl.ai/keys) and create a key. |
 
