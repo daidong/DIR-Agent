@@ -8,15 +8,13 @@
 <link rel="canonical" href="https://daidong.github.io/DIR-Agent/meeting-server/">
 <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
 <link rel="apple-touch-icon" href="../assets/icon.png">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#e9ecea">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Research Pilot">
 <meta property="og:title" content="Meeting Server · Self-hosted transcription">
 <meta property="og:description" content="Find the discussion behind a decision. Transcribe on a GPU you control.">
 <meta property="og:url" content="https://daidong.github.io/DIR-Agent/meeting-server/">
-<meta property="og:image" content="https://daidong.github.io/DIR-Agent/assets/img/og.png?v=2">
-<link rel="preload" href="../assets/fonts/Inter-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/Literata-Variable-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:image" content="https://daidong.github.io/DIR-Agent/assets/img/og.png?v=3">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="meeting.css">
 </head>
@@ -45,7 +43,7 @@
           <a class="btn btn-ghost" href="https://github.com/daidong/DIR-Agent/tree/main/meeting-server">View on GitHub</a>
         </div>
         <p class="fineprint">Linux · NVIDIA GPU · Docker &nbsp; / &nbsp; <a download href="v0.1.0/pipilot-meeting-server.tar.gz.sha256">SHA-256</a></p>
-        <p class="preview"><strong>Desktop preview.</strong> The server is available now. Desktop 0.8.20 does not include the Meeting tab. Installing the server alone won’t add it.</p>
+        <p class="preview"><strong>Needs desktop 0.9.0 or later.</strong> Installing the server alone doesn’t add the Meeting tab. It appears after you connect the server in Settings.</p>
       </div>
       <figure class="hero-shot">
         <a href="search.webp" aria-label="Enlarge the transcript search screenshot"><img class="hero-img" src="search.webp" width="2220" height="1520" alt="Searching for upstream shows the transcript at 0:28 alongside the summary. The matching line explains that the sensor was offline."></a>
@@ -62,7 +60,7 @@
       <p>Search for <strong>upstream</strong>. At <b>0:28</b>, someone reports that the sensor missed two days after a storm. At <b>0:55</b>, the team chooses the reference station and keeps the dates fixed. The time links let you check the reason separately from the decision.</p>
       <p>That’s why we keep the transcript alongside the summary. And because a lab may not want to send recordings to a hosted transcription provider, the speech model runs on your own machine.</p>
     </div>
-    <figure class="hero-shot"><a href="summary.webp"><img class="frame" loading="lazy" src="summary.webp" width="1094" height="1068" alt="Example summary with a note on the data gap at 0:28 and the decision at 0:55."></a><figcaption>Example notes. Use the timestamps to check the machine transcript.</figcaption></figure>
+    <figure class="hero-shot"><a href="summary.webp"><img class="frame" loading="lazy" src="summary.webp" width="1116" height="1094" alt="Example summary with a note on the data gap at 0:28 and the decision at 0:55."></a><figcaption>Example notes. Use the timestamps to check the machine transcript.</figcaption></figure>
   </section>
   <section class="band" id="workflow">
     <div class="wrap"><p class="kicker">Two computers, one project</p><h2>How PiPilot and the server work together</h2>
@@ -97,13 +95,13 @@ cd pipilot-meeting-server-0.1.0 &amp;&amp;
   </section>
   <section id="connect" class="wrap pair">
     <div><p class="kicker">On the desktop</p><h2>Connect a local project</h2>
-      <p>Use a desktop build with <strong>Settings → Meeting transcription</strong>. If that page is missing, wait for a desktop release with Meeting support. A subscription or a generic OpenAI endpoint cannot replace this server.</p>
+      <p>In Research Pilot 0.9.0 or later, open <strong>Settings → Meeting transcription</strong>. On a Mac, system sound needs macOS 14.2 or later and permission under <strong>System Audio Recording Only</strong>. On Linux, recording system sound hasn’t been verified: use the microphone or import a file. Make a short test recording before an important meeting. A subscription or a generic OpenAI endpoint cannot replace this server.</p>
       <p>On the GPU computer, get the token in a private terminal:</p>
 <pre><code>./pipilot-meeting-server show-token</code></pre>
       <p>Verify the address, paste it and the token into Settings, then click <strong>Test and save</strong>. PiPilot sends one second of synthetic silence, not microphone audio. A successful test makes the Meeting tab appear.</p>
       <p>Enter project names in <strong>Vocabulary</strong> if needed. The server receives them with each block. Choose how long to keep recordings on the desktop after the transcript has been saved.</p>
     </div>
-    <figure class="hero-shot"><a href="settings.webp"><img class="frame" loading="lazy" src="settings.webp" width="1034" height="1184" alt="Transcription settings showing the loopback address, a saved token and the button to test the connection."></a><figcaption>The example uses localhost. For a separate GPU host, use its Tailscale address.</figcaption></figure>
+    <figure class="hero-shot"><a href="settings.webp"><img class="frame" loading="lazy" src="settings.webp" width="1024" height="1154" alt="Transcription settings showing the loopback address, a saved token and the button to test the connection."></a><figcaption>The example uses localhost. For a separate GPU host, use its Tailscale address.</figcaption></figure>
   </section>
   <section class="band" id="privacy"><div class="wrap">
     <p class="kicker">Privacy and access</p><h2>What leaves each computer?</h2>
@@ -131,6 +129,5 @@ cd pipilot-meeting-server-0.1.0 &amp;&amp;
   <nav aria-label="Footer"><a href="../">Home</a><a href="https://github.com/daidong/DIR-Agent/tree/main/meeting-server">Server source</a><a href="https://github.com/daidong/DIR-Agent/issues">Issues</a></nav>
   <p class="muted">Developed at <a href="https://sites.google.com/udel.edu/dirlab">DIRLab</a>, <a href="https://www.udel.edu/">University of Delaware</a>.</p>
 </div></footer>
-<script>(function(){var n=document.querySelector('.nav');function s(){n.classList.toggle('scrolled',window.scrollY>8)}window.addEventListener('scroll',s,{passive:true});s()})();</script>
 </body>
 </html>

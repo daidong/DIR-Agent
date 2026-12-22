@@ -4,11 +4,6 @@
   var REPO = "daidong/DIR-Agent";
   var LATEST = "https://github.com/" + REPO + "/releases/latest";
 
-  // Sticky nav border once the page scrolls.
-  var nav = document.querySelector(".nav");
-  var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
   // ---- which download fits this visitor -------------------------------------
   function detect() {
     var ua = navigator.userAgent || "";

@@ -12,7 +12,7 @@
 <main><section class="hero"><div class="wrap hero-grid"><div><p class="kicker">Research Pilot</p><h1>查文献、写论文，<em>随时回到原文。</em></h1>
 <p class="lede">PI Agent（应用内叫 PIAgent）是 Research Pilot 内置的科研助手。你可以让它比较几篇论文的方法，点开引用核对原文，再和 Claude Code、Codex 在同一个项目里修改草稿。</p>
 <div class="cta"><a class="btn btn-primary btn-large" href="https://github.com/daidong/DIR-Agent/releases/latest">下载 Research Pilot</a><a class="btn btn-ghost btn-large" href="../#film">观看演示</a></div><p class="fineprint">支持 Apple 芯片的 Mac，以及 x86-64 和 ARM64 的 Ubuntu / Debian。</p></div>
-<figure class="hero-shot"><img class="hero-img" src="../assets/img/literature.webp" width="2000" height="1251" alt="文献工作台中，PIAgent 的回答引用了论文摘要，右侧同时标出对应原文。"></figure></div></section>
+<figure class="hero-shot"><img class="hero-img" src="../assets/img/literature.webp" width="2000" height="1251" alt="文献工作台中，PIAgent 的回答引用了论文摘要，右侧的来源栏列出同一段原文。"></figure></div></section>
 <section class="origin"><div class="wrap narrow"><h2>写文献综述时，怎么用？</h2><p>例如，两篇论文都报告了准确率提升。先让 PI Agent 列出它们使用的数据集、基线和评估指标，再从回答打开引用段落。如果实验条件不同，就不要把两个数字写成直接比较。你可以把这个判断留在项目笔记里，改稿时再查。</p><p>研究问题、论点和结论由作者决定。科研助手帮助整理证据、检查引用和修改表达，不替你决定一篇论文应该主张什么。</p></div></section>
 <section class="features" aria-label="工作台新功能"><div class="wrap">
   <article class="feature" id="waiting-for-you">
@@ -38,17 +38,25 @@
       <p>在 Mac 上按 <strong>Cmd+Shift+T</strong>，在 Linux 上按 <strong>Ctrl+Shift+T</strong>，就能一起查看当前工作区打开的对话和文件。</p>
       <ul class="ticks"><li>按名称、文件路径或对话内容筛选，直接打开或关闭标签页。</li><li>可打开最大 10 MiB 的文本文件。查看图片时，滚动平移，双指捏合缩放。</li></ul>
     </div>
-    <figure class="shot"><a href="../assets/img/tab-overview.webp"><img src="../assets/img/tab-overview.webp" width="2080" height="1264" loading="lazy" alt="总览里有两个文件和四个对话，其中一个在运行，一个等待批准，一个有新回复。"></a></figure>
+    <figure class="shot"><a href="../assets/img/tab-overview.webp"><img src="../assets/img/tab-overview.webp" width="2080" height="1440" loading="lazy" alt="总览里有两个文件和四个对话，其中一个在运行，一个等待批准，一个有新回复。"></a></figure>
   </article>
   <article class="feature">
     <div class="feature-copy">
       <p class="kicker">项目知识</p>
       <h3>把笔记留给下次用。</h3>
-      <p>在 Knowledge 里按用途找笔记和记忆。你可以问助手“这条记录重复了吗？”，也可以让它帮忙归类。每次只改一条，等你确认后才保存。</p>
+      <p>在 Knowledge 里按用途找笔记和记忆。你可以问助手“这条记录重复了吗？”，也可以让它帮忙归类。每次只改一条，等你确认后才保存。PIAgent 自动保存的记忆可以撤销，停用的记录也能恢复。</p>
       <p>例如，数据集更新了。请助手修改笔记里的样本数，把笔记归入“资源”，再核对卡片上标出的新旧数字。</p>
     </div>
-    <figure class="shot"><a href="../assets/img/knowledge-review.webp"><img src="../assets/img/knowledge-review.webp" width="2520" height="1596" loading="lazy" alt="Knowledge 助手列出样本数的变化，并建议将笔记归入资源，等待用户确认。"></a></figure>
+    <figure class="shot"><a href="../assets/img/knowledge-review.webp"><img src="../assets/img/knowledge-review.webp" width="2520" height="1622" loading="lazy" alt="Knowledge 助手列出样本数的变化，并建议将笔记归入资源，等待用户确认。"></a></figure>
   </article>
 </div></section>
+<section class="new" id="new"><div class="wrap"><div class="center narrow"><p class="kicker">0.9 新增</p><h2>知识库会自己跟上项目。</h2>
+<p>PIAgent 会从对话里保存有用的事实，给旧笔记建索引，并停用已经过时的记录。这些工作在后台进行，消耗你的模型订阅额度或 API 费用。在 Knowledge settings 里可以选模型，也可以改成先审后存。</p></div>
+<ul class="steps">
+  <li><h3>选择学科</h3><p>在顶栏从 18 个学科里选一个。PIAgent 会收到简短的提醒，说明这个学科容易忽略什么。</p></li>
+  <li><h3>会议转写</h3><p>录制或导入会议，再在项目里搜索。需要自己运行 <a href="../meeting-server/" hreflang="en">Meeting Server</a>（英文）。</p></li>
+  <li><h3>Markdown 转 PDF</h3><p>点 <strong>Export PDF</strong>，把草稿排成论文样式。PDF 存在原文件旁边。</p></li>
+  <li><h3>从一条回复重新开始</h3><p>只带走这一条回复，开一个新对话，前面的历史都不带。</p></li>
+</ul></div></section>
 <section class="origin"><div class="wrap narrow"><h2>第一次使用</h2><p>先连接订阅、API 或自己的模型服务，再选项目文件夹。如果接入渠道提供上下文上限，PIAgent 会按该渠道的上限计算可用空间。安装并登录 Claude Code 或 Codex 后，对应的标签页会自动出现。</p></div></section></main>
 <footer class="footer"><div class="wrap footer-inner"><nav aria-label="相关链接"><a href="../">产品主页（英文）</a><a href="https://github.com/daidong/DIR-Agent/blob/main/docs/installation.md">安装指南</a><a href="https://github.com/daidong/DIR-Agent">GitHub 项目</a></nav></div></footer></body></html>

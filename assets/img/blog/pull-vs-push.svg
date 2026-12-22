@@ -1,84 +1,84 @@
-<!-- Research Pilot blog schematic — brand palette override: paper #f6f1e7, card #fbf8f1, tint #efe8d9, hairline #ddd2bb, ink #1b1713, muted #5a5248, teal #146a60 (primary accent), warm amber #a26b2c (secondary accent). -->
+<!-- Research Pilot blog schematic — brand palette override: paper #e9ecea, card #fbfaf6, tint #e9ecea, hairline #d9dfdc, ink #1b221f, muted #454e4a, teal #252e2a (primary accent), warm amber #727976 (secondary accent). -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 356" width="920" height="356" role="img" aria-label="Why field profiles are separate from skills: a skill is pulled only when the model remembers to load a procedure, whereas a field profile is pushed once as a short Host notice for opt-in workspaces, catching day-one blind spots before Knowledge compounds over months.">
   <defs>
     <style>
-      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-      .ink { fill: #1b1713; }
-      .muted { fill: #5a5248; }
-      .teal { fill: #0f544c; }
-      .amber { fill: #85541d; }
-      .white { fill: #ffffff; }
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .ink { fill: #1b221f; }
+      .muted { fill: #454e4a; }
+      .teal { fill: #1b221f; }
+      .amber { fill: #454e4a; }
+      .white { fill: #fbfaf6; }
       .b { font-weight: 600; }
       .t13 { font-size: 13px; }
       .t12 { font-size: 12.2px; }
       .t11 { font-size: 11px; letter-spacing: 0.06em; }
     </style>
     <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#8c8274" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#5a635f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
     <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#146a60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#252e2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
 
   <!-- Outer frame -->
-  <rect x="1" y="1" width="918" height="354" rx="14" fill="#fbf8f1" stroke="#ddd2bb" stroke-width="1.5"/>
+  <rect x="1" y="1" width="918" height="354" rx="14" fill="#fbfaf6" stroke="#d9dfdc" stroke-width="1.5"/>
 
   <!-- Lane 1: Skill (pulled) -->
-  <rect x="22" y="22" width="876" height="114" rx="10" fill="#f6f1e7" stroke="#ddd2bb" stroke-width="1.2"/>
-  <rect x="38" y="38" width="136" height="30" rx="15" fill="#ede5d2" stroke="#c8bca3" stroke-width="1"/>
+  <rect x="22" y="22" width="876" height="114" rx="10" fill="#e9ecea" stroke="#d9dfdc" stroke-width="1.2"/>
+  <rect x="38" y="38" width="136" height="30" rx="15" fill="#e9ecea" stroke="#a9b2ad" stroke-width="1"/>
   <text x="106" y="57" text-anchor="middle" class="ink b t12">Skill (pulled)</text>
   <text x="38" y="90" class="muted t12">Description enters</text>
   <text x="38" y="106" class="muted t12">every system prompt</text>
 
-  <rect x="194" y="42" width="182" height="66" rx="8" fill="#fbf8f1" stroke="#c8bca3" stroke-width="1.2"/>
+  <rect x="194" y="42" width="182" height="66" rx="8" fill="#fbfaf6" stroke="#a9b2ad" stroke-width="1.2"/>
   <text x="285" y="68" text-anchor="middle" class="ink b t13">Model recognizes</text>
   <text x="285" y="87" text-anchor="middle" class="muted t12">a task needs a workflow</text>
 
-  <line x1="376" y1="75" x2="404" y2="75" stroke="#8c8274" stroke-width="1.6" marker-end="url(#arr-muted)"/>
+  <line x1="376" y1="75" x2="404" y2="75" stroke="#5a635f" stroke-width="1.6" marker-end="url(#arr-muted)"/>
 
-  <rect x="410" y="42" width="160" height="66" rx="8" fill="#fbf8f1" stroke="#c8bca3" stroke-width="1.2"/>
+  <rect x="410" y="42" width="160" height="66" rx="8" fill="#fbfaf6" stroke="#a9b2ad" stroke-width="1.2"/>
   <text x="490" y="68" text-anchor="middle" class="ink b t13">Calls load_skill</text>
   <text x="490" y="87" text-anchor="middle" class="muted t12">loads full procedure</text>
 
-  <line x1="570" y1="75" x2="598" y2="75" stroke="#8c8274" stroke-width="1.6" marker-end="url(#arr-muted)"/>
+  <line x1="570" y1="75" x2="598" y2="75" stroke="#5a635f" stroke-width="1.6" marker-end="url(#arr-muted)"/>
 
-  <rect x="604" y="42" width="278" height="66" rx="8" fill="#f8efe2" stroke="#a26b2c" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <rect x="604" y="42" width="278" height="66" rx="8" fill="#f1f0eb" stroke="#727976" stroke-width="1.3" stroke-dasharray="4 3"/>
   <text x="743" y="68" text-anchor="middle" class="amber b t13">Blind spot: forgetting to check</text>
   <text x="743" y="87" text-anchor="middle" class="muted t12">If it doesn’t remember, it never opens it</text>
 
   <!-- Lane 2: Field profile (pushed) -->
-  <rect x="22" y="152" width="876" height="114" rx="10" fill="#eef6f4" stroke="#146a60" stroke-width="1.6"/>
-  <rect x="38" y="168" width="136" height="30" rx="15" fill="#146a60"/>
+  <rect x="22" y="152" width="876" height="114" rx="10" fill="#e9ecea" stroke="#252e2a" stroke-width="1.6"/>
+  <rect x="38" y="168" width="136" height="30" rx="15" fill="#252e2a"/>
   <text x="106" y="187" text-anchor="middle" class="white b t12">Profile (pushed)</text>
   <text x="38" y="220" class="teal t12">Opt-in per workspace;</text>
   <text x="38" y="236" class="teal b t12">0 bytes for Core</text>
 
-  <rect x="194" y="172" width="182" height="66" rx="8" fill="#fbf8f1" stroke="#146a60" stroke-width="1.3"/>
+  <rect x="194" y="172" width="182" height="66" rx="8" fill="#fbfaf6" stroke="#252e2a" stroke-width="1.3"/>
   <text x="285" y="198" text-anchor="middle" class="ink b t13">One [Host notice]</text>
   <text x="285" y="217" text-anchor="middle" class="muted t12">Profile ≤ 1,500 chars</text>
 
-  <line x1="376" y1="205" x2="404" y2="205" stroke="#146a60" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="376" y1="205" x2="404" y2="205" stroke="#252e2a" stroke-width="1.6" marker-end="url(#arr-teal)"/>
 
-  <rect x="410" y="172" width="160" height="66" rx="8" fill="#fbf8f1" stroke="#146a60" stroke-width="1.3"/>
+  <rect x="410" y="172" width="160" height="66" rx="8" fill="#fbfaf6" stroke="#252e2a" stroke-width="1.3"/>
   <text x="490" y="198" text-anchor="middle" class="ink b t13">Already in view</text>
   <text x="490" y="217" text-anchor="middle" class="muted t12">no extra tool call</text>
 
-  <line x1="570" y1="205" x2="598" y2="205" stroke="#146a60" stroke-width="1.6" marker-end="url(#arr-teal)"/>
+  <line x1="570" y1="205" x2="598" y2="205" stroke="#252e2a" stroke-width="1.6" marker-end="url(#arr-teal)"/>
 
-  <rect x="604" y="172" width="278" height="66" rx="8" fill="#146a60"/>
+  <rect x="604" y="172" width="278" height="66" rx="8" fill="#252e2a"/>
   <text x="743" y="198" text-anchor="middle" class="white b t13">Catches day-one domain traps</text>
-  <text x="743" y="217" text-anchor="middle" fill="#d7ede9" class="t12">salt vs. parent · mAh/g denominator</text>
+  <text x="743" y="217" text-anchor="middle" fill="#d9dfdc" class="t12">salt vs. parent · mAh/g denominator</text>
 
   <!-- Bottom arc: Day 1 -> Months of work -->
-  <rect x="22" y="282" width="876" height="50" rx="10" fill="#f6f1e7" stroke="#ddd2bb" stroke-width="1.2"/>
-  <rect x="36" y="294" width="58" height="26" rx="6" fill="#146a60"/>
+  <rect x="22" y="282" width="876" height="50" rx="10" fill="#e9ecea" stroke="#d9dfdc" stroke-width="1.2"/>
+  <rect x="36" y="294" width="58" height="26" rx="6" fill="#252e2a"/>
   <text x="65" y="311" text-anchor="middle" class="white b t12">Day 1</text>
   <text x="106" y="311" class="ink t12">Field profile catches traps in a fresh workspace</text>
 
-  <line x1="414" y1="307" x2="458" y2="307" stroke="#146a60" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+  <line x1="414" y1="307" x2="458" y2="307" stroke="#252e2a" stroke-width="1.8" marker-end="url(#arr-teal)"/>
 
-  <rect x="470" y="294" width="72" height="26" rx="6" fill="#1b1713"/>
+  <rect x="470" y="294" width="72" height="26" rx="6" fill="#1b221f"/>
   <text x="506" y="311" text-anchor="middle" class="white b t12">Months</text>
   <text x="554" y="311" class="ink t12">Knowledge compounds your lab’s protocols &amp; lessons</text>
 </svg>
