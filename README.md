@@ -6,11 +6,11 @@
 Run Claude Code, Codex, and the built-in PIAgent on the same papers and project notes. Answers point back to their sources.</p>
 
 <p align="center">
-<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.9.1"><strong>Download 0.9.1</strong></a> ·
+<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.9.2"><strong>Download 0.9.2</strong></a> ·
 <a href="https://daidong.github.io/DIR-Agent/">Website</a> ·
 <a href="meeting-server/">Meeting Server</a> ·
 <a href="https://youtu.be/RheGeG1U5no">Watch the demo</a> ·
-<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.9.1">Release notes</a> ·
+<a href="https://github.com/daidong/DIR-Agent/releases/tag/v0.9.2">Release notes</a> ·
 <a href="https://github.com/daidong/DIR-Agent/issues">Report a problem</a>
 </p>
 
@@ -30,7 +30,7 @@ Free to download. Releases, docs, and issues are public in this repository.</p>
 
 ## New in 0.9
 
-**0.9.1 fixes** **Open Folder…** in a window that already shows a project, windows that closed without asking about unsaved files, and meeting recordings that stopped although you chose **Cancel**. [All fixes in 0.9.1](https://github.com/daidong/DIR-Agent/releases/tag/v0.9.1)
+**0.9.2** connects to a meeting server at any `http` or `https` address, such as one on your campus network. **0.9.1** fixed **Open Folder…** in a window that already shows a project, windows that closed without asking about unsaved files, and meeting recordings that stopped although you chose **Cancel**. [All fixes in 0.9.1](https://github.com/daidong/DIR-Agent/releases/tag/v0.9.1)
 
 - **Knowledge stays current.** PIAgent saves useful facts from your conversations, indexes older notes and retires records that a later decision replaced. You can undo a save or bring a record back.
 - **This uses your model plan or API credit in the background.** Choose the model, or review drafts before they are saved, in **Knowledge → Knowledge settings**.
@@ -40,7 +40,7 @@ Free to download. Releases, docs, and issues are public in this repository.</p>
 - **Turn Markdown into a PDF** laid out like a paper, beside the original file.
 - **Handle long chats.** Find text with **Cmd+F** or **Ctrl+F**, or start fresh with only one reply.
 - **A new interface.** Text sits on paper, controls stay in ink, and the one colour marks what waits for you.
-- **To update:** from 0.8.13 or later, click **Update** at the top right. From 0.8.12 or earlier, install 0.9.1 once by hand ([Upgrade](docs/installation.md#upgrade-an-existing-installation)).
+- **To update:** from 0.8.13 or later, click **Update** at the top right. From 0.8.12 or earlier, install 0.9.2 once by hand ([Upgrade](docs/installation.md#upgrade-an-existing-installation)).
 
 [Everything new in 0.9.0](https://github.com/daidong/DIR-Agent/releases/tag/v0.9.0)
 
@@ -155,12 +155,12 @@ Recorded in an earlier version. The interface looks different in 0.9.
 
 | Computer | Recommended package | Alternative |
 | --- | --- | --- |
-| macOS · Apple Silicon (M1 or later) | [DMG](https://github.com/daidong/DIR-Agent/releases/download/v0.9.1/Research-Pilot-0.9.1-mac-arm64.dmg) | [ZIP](https://github.com/daidong/DIR-Agent/releases/download/v0.9.1/Research-Pilot-0.9.1-mac-arm64.zip) |
-| Ubuntu/Debian · Intel / AMD 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.9.1/Research-Pilot-0.9.1-linux-amd64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.9.1/Research-Pilot-0.9.1-linux-x86_64.AppImage) |
-| Ubuntu/Debian · ARM 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.9.1/Research-Pilot-0.9.1-linux-arm64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.9.1/Research-Pilot-0.9.1-linux-arm64.AppImage) |
+| macOS · Apple Silicon (M1 or later) | [DMG](https://github.com/daidong/DIR-Agent/releases/download/v0.9.2/Research-Pilot-0.9.2-mac-arm64.dmg) | [ZIP](https://github.com/daidong/DIR-Agent/releases/download/v0.9.2/Research-Pilot-0.9.2-mac-arm64.zip) |
+| Ubuntu/Debian · Intel / AMD 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.9.2/Research-Pilot-0.9.2-linux-amd64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.9.2/Research-Pilot-0.9.2-linux-x86_64.AppImage) |
+| Ubuntu/Debian · ARM 64-bit | [deb](https://github.com/daidong/DIR-Agent/releases/download/v0.9.2/Research-Pilot-0.9.2-linux-arm64.deb) | [AppImage](https://github.com/daidong/DIR-Agent/releases/download/v0.9.2/Research-Pilot-0.9.2-linux-arm64.AppImage) |
 
 - **macOS:** open the DMG and drag Research Pilot into Applications. The app is signed and notarized by Apple.
-- **Ubuntu/Debian:** `sudo apt install ./Research-Pilot-0.9.1-linux-amd64.deb` (use the arm64 file on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
+- **Ubuntu/Debian:** `sudo apt install ./Research-Pilot-0.9.2-linux-amd64.deb` (use the arm64 file on ARM). AppImages on Ubuntu 24.04 may need `libfuse2t64`; the arm64 AppImage also needs `zlib1g-dev`.
 
 1. **Install.** The runtime is bundled. No Node.js, Docker, or server to set up.
 2. **Connect a model.** Use a supported Claude Code or Codex sign-in, GitHub Copilot, an API key, Google Cloud Vertex AI or an OpenAI-compatible endpoint. PIAgent cannot read a Codex sign-in stored only in the system keychain. For diagnostics, open **Settings → Setup**.
@@ -193,7 +193,7 @@ Windows and Intel Macs are not supported yet. Download a named package: GitHub's
 ## Help
 
 - [Installation, configuration and troubleshooting](docs/installation.md)
-- [What changed in 0.9.1](https://github.com/daidong/DIR-Agent/releases/tag/v0.9.1) · [All releases](https://github.com/daidong/DIR-Agent/releases)
+- [What changed in 0.9.2](https://github.com/daidong/DIR-Agent/releases/tag/v0.9.2) · [All releases](https://github.com/daidong/DIR-Agent/releases)
 - [Issues](https://github.com/daidong/DIR-Agent/issues) — include app version, OS, CPU, package type and reproduction steps. Remove credentials and private research from diagnostics before sharing.
 
 This repository hosts application packages, documentation, issues and the [open-source Meeting Server](meeting-server/). The [MIT license](meeting-server/LICENSE) applies to that server, not to the desktop or core agent software. Claude Code, Codex, ChatGPT, GitHub Copilot, Google Cloud and other names belong to their owners; Research Pilot is not affiliated with Anthropic, OpenAI, Google or GitHub.
